@@ -16,6 +16,8 @@ def main():
  errors=[];all_links=[];sources=[('L01',ROOT/'scripts/slides.json',ROOT/'lesson-exercises.json',ROOT/'AP_CSP_L01_Bits_and_Binary.html')]
  for folder in sorted((ROOT/'lessons').glob('L*')):
   m=json.loads((folder/'meta.json').read_text());sources.append((m['id'],folder/'slides.json',folder/'exercises.json',ROOT/m['filename']))
+ practice=json.loads((ROOT/'scripts/snakify.json').read_text())
+ assert set(practice).issubset({s[0] for s in sources})
  for ident,sp,qp,target in sources:
   slides=json.loads(sp.read_text());ex=json.loads(qp.read_text());qs=ex['questions']
   assert len(slides)==23 and len(qs)==12,(ident,'counts')
@@ -26,6 +28,11 @@ def main():
    a,b=map(int,m.groups());assert a==end and b>a,(ident,i,'time');end=b
    for href in Page(s['html']).links:all_links.append((target,href))
   assert end==90,(ident,end)
+  for item in practice.get(ident,[]):
+   assert item['slides'] and set(item['slides'])<=set(range(1,len(slides)+1)),(ident,item)
+   assert item['questions'] and set(item['questions'])<={q['id'] for q in qs},(ident,item)
+   assert item['chapterUrl'].startswith('https://snakify.org/en/lessons/')
+   assert item['url'].startswith(item['chapterUrl']+'problems/'),(ident,item)
   for q in qs:
    assert q.get('answer') and q.get('explanation'),(ident,q['id'])
    if q['type'] in ('mcq','multi'):
@@ -56,6 +63,7 @@ def main():
    aliases.update(x.removeprefix('workspace-') for x in page.ids if x.startswith('workspace-'))
    if target.name.startswith('AP_CSP_L'):
     aliases.update(['guide','homework','slides']+[f'slide-{n}' for n in range(1,24)])
+    aliases.update(f'homework-Q{n}' for n in range(1,13))
    if target.name=='Chapter_7_Create_Workspace.html':aliases.update(f'C0{n}' for n in range(1,7))
    if target.name=='Chapter_8_Quiz.html':aliases.update(['diagnostic','algorithms','mixed'])
    # These hash routes are declared by the corresponding lab UI; they are not DOM ids.

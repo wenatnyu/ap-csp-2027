@@ -6,6 +6,12 @@ Create课前讲解和工具练习另排，不计入正式九小时。第八章�
 
 **[在线课程目录](https://wenatnyu.github.io/ap-csp-2027/)** · [总体课程规划](COURSE_PLAN.md) · [下载八章离线包](https://github.com/wenatnyu/ap-csp-2027/archive/refs/heads/main.zip)
 
+## 课堂演示与 Python 选练
+
+30 课均为独立网页课件。点击页码选页，左右键翻页，F 全屏投影，N 查看教师备注。投影时只显示当页教学内容和翻页栏。可在 Homework 逐题展开解析或打印学生卷。
+
+[Snakify 练习对照表](https://wenatnyu.github.io/ap-csp-2027/Snakify_Practice.html)按课次和编程知识点关联 28 道 Python 练习。选择课件页码或作业题号可回到相应位置。学生先用 AP 伪代码思考，再联网打开 Snakify 做选练，成绩不计入本站作业。关联数据在 `scripts/snakify.json` 中，重新构建时会同步更新对照表和每课的链接。
+
 ## 全课程审校与补充调查（2026-09-13）
 
 [审校报告与35项考纲对应](https://wenatnyu.github.io/ap-csp-2027/Course_Audit.html)列出具体页、题目、活动及教学边界。修订包括题干与解析、开放题评分、列表复制/统计算法、布尔等价改写、数据工具操作及实验器数值保护；本轮受影响的9课作业与答案PDF同步重建。

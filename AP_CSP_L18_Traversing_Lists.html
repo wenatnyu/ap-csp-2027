@@ -1,23 +1,295 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP CSP · Lesson 18 · Traversing Lists</title><style>:root{--ink:#193148;--muted:#647381;--blue:#225a83;--paper:#fcfcfa;--line:#cdd6dd;--tint:#eef3f6;--gold:#876527;--accent:#d3ad62;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--sans:Inter,"Helvetica Neue","PingFang SC",Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);background:#e8edf0}button,select,input{font:inherit}button,a,summary,select{touch-action:manipulation}button,select{border:1px solid var(--line);background:white;color:var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--blue);background:#edf3f7}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bc861e;outline-offset:3px}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.35;cursor:default}a{color:var(--blue);text-underline-offset:3px}header.appbar{height:60px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:20px}.brand{font-weight:800;letter-spacing:.03em}.brand small{font-weight:400;margin-left:14px;color:var(--muted)}.tabs{display:flex;gap:4px}.tabs button{border:0;background:transparent;border-radius:0;padding:20px 16px;font-size:14px;color:var(--ink)}.tabs button.active{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}#slides-view{height:calc(100dvh - 60px);position:relative}.viewport{position:absolute;inset:0 0 63px;overflow:hidden}.slide{width:1440px;height:810px;position:absolute;left:50%;top:50%;transform-origin:50% 50%;background:var(--paper);box-shadow:0 14px 40px #1c33431a;padding:56px 76px;overflow:hidden;border-top:7px solid var(--ink)}.slide.dark{background:var(--ink);color:white;border-top-color:var(--accent)}.slide .eyebrow{font-size:18px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 16px}.slide.dark .eyebrow{color:#d6b474}.slide h1{font-size:94px;line-height:1.05;letter-spacing:-.045em;margin:26px 0;font-weight:750}.slide h2{font-size:52px;line-height:1.08;letter-spacing:-.025em;margin:0 0 26px}.slide h3{font-size:28px;margin:0 0 16px}.slide p,.slide li{font-size:27px;line-height:1.42;margin:0 0 16px}.slide li{padding-left:6px;margin-bottom:13px}.slide ul,.slide ol{padding-left:28px;margin:0}.slide .lead{font-size:33px;line-height:1.4;max-width:1020px}.slide .small{font-size:21px;line-height:1.4}.slide .muted{color:var(--muted)}.slide.dark .muted{color:#c0cfdb}.slide .zh{color:var(--gold);font-size:19px;display:block;margin:8px 0 20px}.slide.dark .zh{color:#dbbe86}.slide .big{font-size:66px;font-weight:700;line-height:1.2}.mono{font-family:var(--mono);letter-spacing:.035em}.columns{display:grid;grid-template-columns:1fr 1fr;gap:62px}.rule{border-top:2px solid var(--line);padding-top:24px;margin-top:25px}.equation{font-size:43px!important;line-height:1.4!important;margin:24px 0!important}.callout{border-left:5px solid var(--accent);padding:10px 0 10px 22px;margin:22px 0}.callout p:last-child{margin-bottom:0}.foot{position:absolute;left:76px;right:76px;bottom:26px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:16px;color:var(--muted)}.dark .foot{border-color:#557080;color:#c1ced9}.slide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:27px}.slide th{text-align:left;font-size:19px;color:var(--muted);font-weight:600}.slide td,.slide th{padding:13px 16px;border-bottom:1px solid var(--line)}.slide .bit-table td,.slide .bit-table th{text-align:center}.slide .bit-table th{font-size:25px}.slide .bit-table td{font:40px var(--mono);color:var(--blue)}.slide details{margin:20px 0}.slide summary{font-size:22px;color:var(--blue);cursor:pointer;width:fit-content;max-width:100%}.slide details .answer{font-size:24px;line-height:1.4;padding:14px 20px;background:var(--tint);margin-top:12px;border-left:3px solid var(--blue)}.slide details .answer p{font-size:24px;margin-bottom:8px}.slide details .answer p:last-child{margin-bottom:0}.slide .answer li{font-size:24px;margin-bottom:6px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px 38px}.options p{padding:12px 0;border-bottom:1px solid var(--line);margin:0;font-size:26px}.slide .code{white-space:pre-wrap;font:28px/1.6 var(--mono);background:var(--tint);padding:24px;margin:20px 0}.bit-controls{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:24px 0}.bit-controls label{display:block;text-align:center;font-size:23px;color:var(--muted);margin-bottom:8px}.bit-controls button{width:100%;font:42px var(--mono);padding:18px 8px;border-width:2px}.bit-controls button[aria-pressed=true]{background:var(--blue)}.demo-bottom{display:flex;align-items:center;gap:30px}.demo-bottom output{font-size:37px;font-weight:700;font-family:var(--mono)}.demo-bottom button{font-size:19px}#bit-sum{margin:20px 0}.toolbar{position:absolute;bottom:0;width:100%;height:63px;background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:15px}.toolbar .group{display:flex;align-items:center;gap:8px}.toolbar select{max-width:360px;font-size:14px}.toolbar button{font-size:14px}.counter{font-size:13px;color:var(--muted);min-width:58px;text-align:center}.progress{position:absolute;top:0;left:0;height:2px;background:var(--blue);transition:width .2s}.notes{position:absolute;z-index:10;right:22px;bottom:78px;width:min(650px,90vw);max-height:40vh;overflow:auto;padding:24px 26px;background:#fffbee;border:1px solid #ccb87f;box-shadow:0 9px 40px #24374422;font-size:17px;line-height:1.6}.notes h3{margin:0 0 12px;font-size:15px;letter-spacing:.06em}.notes p{margin:0}.sheet{max-width:1060px;margin:30px auto;padding:46px 58px;background:white;line-height:1.55}.sheet h1{font-size:34px;letter-spacing:-.025em;margin:0 0 6px}.sheet h2{font-size:23px;margin:32px 0 12px}.sheet h3{font-size:18px;margin:0 0 8px}.sheet .sub{color:var(--muted);font-size:15px;margin:4px 0 18px}.sheet table{border-collapse:collapse;width:100%;font-size:15px}.sheet td,.sheet th{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.sheet th{background:var(--tint)}.sheet-tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 26px}.sheet-tools a{display:inline-block;padding:9px 14px;border:1px solid var(--line);text-decoration:none;border-radius:4px;font-size:14px}.identity{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font-size:15px;margin:16px 0 24px}.question{padding:22px 0;border-bottom:1px solid var(--line);break-inside:avoid}.question .qhead{display:flex;justify-content:space-between;gap:20px;font-size:16px}.question .qhead span{white-space:nowrap;color:var(--muted);font-size:14px}.question p{white-space:pre-wrap;font-size:17px;margin:10px 0}.hw-options{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:16px}.hw-options div{display:flex;gap:8px;align-items:flex-start}.response-line{border-bottom:1px solid #b7bfc5;height:26px}.working{margin:15px 0 10px}.question details{margin-top:15px}.question summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}.hw-answer{background:var(--tint);padding:14px 18px;font-size:15px;margin-top:12px}.hw-answer p{font-size:15px;margin:7px 0}.hw-answer ul{padding-left:20px;margin:8px 0}.teacher-note{border-left:3px solid var(--accent);padding-left:18px}.sources{font-size:14px}.sources li{margin:12px 0}.tagline{font-size:14px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}[hidden]{display:none!important}.reading #slides-view{height:auto}.reading .viewport{position:static;overflow:auto;padding:24px}.reading .slide{position:relative;left:auto;top:auto;width:min(1100px,100%);height:auto;min-height:650px;margin:auto;transform:none!important;padding:42px 40px 85px}.reading .slide h1{font-size:72px}.reading .slide h2{font-size:40px}.reading .slide p,.reading .slide li{font-size:23px}.reading .toolbar{position:sticky;bottom:0}.reading .foot{left:40px;right:40px}.reading .notes{position:fixed}.reading .slide .big{font-size:50px}.reading .bit-controls{gap:7px}.reading .bit-controls button{font-size:30px}.reading .slide .bit-table td{font-size:32px}
-@media(max-width:720px){header.appbar{padding:0 12px}.brand small{display:none}.tabs button{padding:21px 9px;font-size:13px}.toolbar{padding:0 10px;gap:4px}.toolbar select{max-width:130px}.toolbar button{padding:8px;font-size:12px}.toolbar .hide-small{display:none}.sheet{margin:12px;padding:24px 20px}.sheet h1{font-size:27px}.hw-options{grid-template-columns:1fr}.sheet table{font-size:13px}.sheet td,.sheet th{padding:8px}.reading .viewport{padding:12px}.reading .slide{padding:30px 22px 90px}.reading .slide h1{font-size:49px}.reading .slide h2{font-size:33px}.reading .slide p,.reading .slide li{font-size:20px}.reading .columns{grid-template-columns:1fr;gap:20px}.reading .equation{font-size:27px!important}.reading .bit-controls button{font-size:24px;padding:12px 0}.reading .bit-controls label{font-size:16px}.reading .foot{left:22px;right:22px;font-size:12px}.reading .slide td{font-size:19px;padding:9px}.reading .options{grid-template-columns:1fr}.reading .demo-bottom{flex-wrap:wrap;gap:12px}.reading .demo-bottom output{font-size:25px}.reading .slide table{font-size:18px}}
-@media print{@page{size:A4;margin:14mm}body{background:white;color:black}header.appbar,.sheet-tools,.toolbar,.notes,.no-print{display:none!important}.sheet{max-width:none;margin:0;padding:0}.sheet h1{font-size:18pt}.sheet h2{font-size:13pt;margin:15pt 0 7pt}.sheet .sub{font-size:9pt;color:black}.identity{font-size:9pt;padding:6pt 0;margin:9pt 0}.question{padding:9pt 0;border-color:#777}.question .qhead{font-size:10pt}.question p{font-size:10pt;margin:6pt 0}.question .qhead span{font-size:9pt;color:black}.hw-options{font-size:9.5pt;gap:5pt 14pt}.response-line{height:19pt;border-color:#aaa}.question details{display:none!important}.print-answers .question details{display:block!important}.print-answers summary{display:none}.print-answers .hw-answer{display:block;background:white;padding:0;color:black;font-size:9pt}.print-answers .working{display:none}.hw-answer p{font-size:9pt}.sheet table{font-size:9pt}.sheet th{background:white}.sheet a{color:black}.question[data-id=Q7],.question[data-id=Q10]{break-before:page}.print-answers .question[data-id=Q7],.print-answers .question[data-id=Q10]{break-before:auto}#slides-view{height:auto}.viewport{position:static;overflow:visible}.slide{position:relative;left:0;top:0;width:100%;height:auto;min-height:240mm;transform:none!important;box-shadow:none;padding:15mm 5mm;color:black!important;background:white!important}.slide h2{font-size:24pt}.slide h1{font-size:40pt}.slide p,.slide li{font-size:14pt}.slide .foot{left:5mm;right:5mm}.slide .eyebrow,.slide .zh,.slide.dark .muted{color:black}.slide details{display:none}.slide button{border:1px solid black;color:black!important;background:white!important}.sources{font-size:9pt}}
-#guide-view h3{margin:30px 0 10px}
-@media screen and (max-width:720px){.toolbar{height:102px;flex-wrap:wrap;padding:8px 12px;align-content:center;gap:7px}.toolbar .progress+.group{width:100%}.toolbar .group:last-child{margin-left:auto}.toolbar select{flex:1;max-width:none;min-width:0}.toolbar .counter{min-width:46px}.viewport{bottom:102px}.reading .slide table{display:block;overflow-x:auto}.reading .slide .mono{overflow-wrap:anywhere}.reading .slide .bit-table td,.reading .slide .bit-table th{font-size:18px;padding:9px}.reading .slide .foot{gap:12px}.reading .slide .foot span{max-width:60%}}
-@media screen and (max-width:720px){.toolbar .group{min-width:0}.toolbar .progress+.group{flex:0 0 100%}.toolbar select{width:0}}
-.brand a{color:var(--ink);text-decoration:none}.brand a:hover{text-decoration:underline}
-@media screen and (max-width:720px){.sheet table{display:block;overflow-x:auto;max-width:100%}.sheet{overflow-wrap:anywhere}.reading .slide .code{font-size:18px;overflow-wrap:anywhere}.sheet .hw-options{overflow-wrap:anywhere}}
-/* Concept diagrams remain inline so every lesson works offline. */
-.visual{margin:18px 0;max-width:100%;min-width:0}.visual svg{display:block;width:100%;height:auto}.visual figcaption{font-size:19px;line-height:1.4;color:var(--muted);margin-top:8px}.visual:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.visual-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0}.slide .visual-note{font-size:21px;line-height:1.4}.concept-flow{display:flex;align-items:center;gap:18px}.concept-card{padding:20px 24px;background:var(--tint);border-top:3px solid var(--blue);border-radius:5px}.concept-card h3{margin-bottom:10px}.concept-card p:last-child{margin-bottom:0}
-@media screen and (max-width:720px){.reading .visual{overflow-x:auto;padding-bottom:8px}.reading .visual svg{min-width:660px}.reading .visual figcaption{font-size:16px}.reading .visual-row{grid-template-columns:1fr;gap:18px}.reading .concept-flow{flex-wrap:wrap}.reading .concept-card{padding:18px}.reading .visual::before{content:'Diagram · swipe to explore / 横向滑动查看图解';display:block;font-size:13px;color:var(--muted);margin-bottom:8px}}
-@media print{.visual{break-inside:avoid}.visual figcaption{font-size:10pt}.visual svg{max-width:100%}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP CSP · Lesson 18 · Traversing Lists</title><style>/* Common reading surface for classroom slides and independent practice. */
+:root {
+  --type:#1c2431; --subtle:#566173; --accent:#344ec1; --teal:#007466;
+  --warm:#a04814; --heading:#182d54; --hairline:#e0e4eb; --width:min(1120px,90vw);
+  font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  color:var(--type); background:white; -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,figure,pre,ol,ul {margin:0}
+h1,h2,h3 {font-weight:600;line-height:1.16;letter-spacing:-.028em;color:var(--heading);text-wrap:balance}
+button,select,summary {cursor:pointer;font:inherit}
+button,select {border:0;background:none;color:inherit;padding:0}
+button {min-height:40px}
+a,button,summary {color:var(--accent);text-decoration:none;text-underline-offset:.22em}
+a:hover,button:enabled:hover,summary:hover {text-decoration:underline}
+button:disabled {opacity:.35;cursor:default}
+:focus-visible,.position:focus-within {outline:2px solid var(--accent);outline-offset:3px}
+:where(ol,ul) {padding-inline-start:1.35em}
+li::marker {color:var(--accent);font-weight:600}
+li+li {margin-top:.32em}
+strong,b {font-weight:600}
+.appbar,#slides-view {width:var(--width);margin:auto}
+.appbar,.tabs,.reader-options,.pager,.sheet-tools,.homework-heading,.qhead,.demo-bottom,.snakify>div {
+  display:flex;align-items:center;gap:1.4em;
+}
+.appbar {min-height:65px;border-bottom:1px solid var(--hairline);font-size:15px}
+.brand {font-size:1.1em;font-weight:650;color:var(--heading);white-space:nowrap;letter-spacing:-.02em}
+.brand::after {content:"/";margin-left:1.15em;font-weight:400;color:#a3abb9}
+#lesson-picker {min-width:0;width:min(31vw,340px);text-overflow:ellipsis;color:var(--subtle);min-height:42px}
+.tabs {margin-left:auto;align-self:stretch;white-space:nowrap}
+.tabs>* {color:var(--subtle);padding:0 .05em}
+.tabs button {height:100%;border-bottom:2px solid transparent;padding-top:2px}
+.tabs button[aria-pressed=true] {color:var(--accent);border-color:currentColor;font-weight:600}
+.tabs a {color:var(--teal)}
+#deck {container-type:inline-size;background:white}
+.viewport {display:flex;align-items:center;min-height:clamp(370px,100dvh - 216px,660px);padding:2.4rem 0}
+.slide {width:100%;min-width:0;line-height:1.4;font-size:clamp(19px,2.08cqi,32px);overflow-wrap:anywhere}
+.slide h1,.opening h2 {font-size:2.08em;letter-spacing:-.034em}
+.slide h2 {font-size:1.72em}
+.slide h3 {font-size:1.1em}
+.slide :is(h1,h2)+* {margin-top:.9em}
+.slide>:not(:first-child),.slide :is(.columns,.visual-row)>div>*+* {margin-top:.72em}
+.slide .task-type {font-size:max(.56em,13px);font-weight:600;color:var(--warm);letter-spacing:.05em}
+.slide .task-type+h2 {margin-top:.32em}
+.slide .prompt,.opening .big {color:var(--teal);font-size:1.18em;line-height:1.34;text-wrap:pretty}
+.opening .visual {margin-top:1.25em}
+.slide .zh,.small,figcaption,.sub,.subtitle,.references {color:var(--subtle)}
+.slide .zh,.slide .small,.visual-note {font-size:.87em}
+.slide .lead,.equation {font-size:1.12em}
+.slide strong,.concept-card h3 {color:var(--accent)}
+.slide .big,.slide .equation,.slide .callout,.concept-card:nth-child(2) h3 {color:var(--teal);font-weight:550}
+.slide .big {font-size:1.65em}
+.slide .callout {border-inline-start:3px solid #86c6b9;padding-left:.8em}
+.slide .callout strong {color:var(--teal)}
+.slide .columns,.slide .visual-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8em!important}
+.slide :is(.columns,.visual-row)>* {min-width:0}
+.options {font-size:.96em}
+.slide .answer,.hw-answer {padding:.45em 0 0;color:var(--teal)}
+.slide .answer strong,.hw-answer b {color:var(--teal)}
+summary {width:fit-content;font-weight:500}
+.slide summary {font-size:max(16px,.86em)}
+summary::marker {font-size:.75em}
+pre,code,.mono,.code,#bit-value {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre,.code {white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;background:#f6f8fb;padding:.65em 1em!important;
+  line-height:1.34!important;font-size:.9em!important;color:var(--heading);font-variant-ligatures:none}
+pre.code strong {font-weight:600}
+.mono {font-variant-ligatures:none;color:var(--heading)}
+table {width:100%;border-collapse:collapse;line-height:1.35}
+.slide table {font-size:.9em!important}
+th,td {text-align:left;vertical-align:top;padding:.38em .5em!important;border-bottom:1px solid var(--hairline);overflow-wrap:anywhere}
+th {color:var(--heading);font-weight:600;border-bottom-color:#a9b6ce}
+.bit-table :is(th,td) {text-align:center}
+.visual {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.visual svg {display:block;width:100%;height:auto;margin-inline:auto}
+.visual.compact svg {max-width:26em}
+.visual figcaption {font-size:.8em;line-height:1.3;margin-top:.35em}
+.visual svg :where([fill="#193148"]):not([data-demo-active]) {fill:var(--heading)}
+.visual svg :where([fill="#225a83"]):not([data-demo-active]) {fill:var(--accent)}
+.visual svg :where([fill="#28766f"]):not([data-demo-active]) {fill:var(--teal)}
+.visual svg :where([fill="#647381"]):not([data-demo-active]) {fill:var(--subtle)}
+.visual svg rect[fill="#fcfcfa"]:not([data-demo-active]) {fill:#fafbfe;stroke-width:1.35}
+.bit-controls {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4em;text-align:center}
+.bit-controls label {font-size:.85em;color:var(--subtle)}
+.bit-controls button {width:100%;font-size:1.3em;padding:.3em 0;margin-top:.18em;border:1px solid #b6c0dc;border-radius:5px}
+.bit-controls button[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+.demo-bottom {gap:1em;flex-wrap:wrap}
+#bit-value {color:var(--teal);font-size:1.2em}
+.snakify {font-size:max(.78em,15px);line-height:1.4}
+.snakify>div {flex-wrap:wrap;gap:.25em 1.25em}
+.snakify a:first-child {color:var(--teal)}
+.snakify a:last-child {font-weight:550}
+.snakify p {margin-top:.22em;color:var(--subtle)}
+/* Keep projection controls out of the teaching material. */
+.toolbar {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1em;
+  min-height:60px;border-top:1px solid var(--hairline);font-size:15px;flex-shrink:0}
+.reference {color:var(--subtle);font-size:13px;line-height:1.4;display:flex;gap:.12em .8em;flex-wrap:wrap}
+#timing {font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager {gap:.6em}
+.pager button {font-size:30px;width:42px;line-height:1}
+.position {position:relative;display:flex;gap:.65em;align-items:center;height:40px;font-variant-numeric:tabular-nums}
+.position::after {content:"";border:solid var(--subtle);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:5px;height:5px;margin-top:-3px}
+#jump {position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#fullscreen {justify-self:end;white-space:nowrap}
+.reader-options,.sheet-tools {font-size:15px;flex-wrap:wrap;gap:.3em 1.55em}
+.reader-options>* {color:var(--subtle)}
+.reader-options [aria-pressed=true] {color:var(--accent);font-weight:600}
+#notes {margin:1em 0;max-width:52em;line-height:1.8}
+#notes h3 {margin-bottom:.4em;font-size:1em}
+.references {font-size:14px;margin:.65em 0 2.5em}
+.references summary {color:inherit}
+.references p {margin-top:.6em}
+.reading #deck:not(:fullscreen,[data-window-mode]) .slide {font-size:clamp(21px,2.48cqi,30px);line-height:1.55}
+#deck:is(:fullscreen,[data-window-mode]) {position:fixed;inset:0;width:100%;height:100dvh;display:flex;flex-direction:column;
+  padding-inline:6vw;overflow:auto;z-index:10;background:white}
+body:has(#deck[data-window-mode]) {overflow:hidden}
+@media (min-width:721px) {
+  #deck:is(:fullscreen,[data-window-mode]) .viewport {position:relative;flex:1;min-height:0;overflow:clip;padding:0}
+  #deck:is(:fullscreen,[data-window-mode]) .slide {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}
+}
+/* Homework and teacher guide. */
+.sheet {width:min(880px,90vw);margin:2.7em auto 5em;overflow-wrap:anywhere}
+.sheet h1 {font-size:clamp(28px,3.4vw,43px)}
+.sheet :is(h2,h3) {margin:1.4em 0 .6em}
+.sheet :is(p,ul,ol,pre,table) {margin-top:.72em}
+.sheet .tagline,.homework-heading span {color:var(--teal);font-size:.95em;font-weight:550;margin-bottom:.5em}
+.homework-heading,.qhead {justify-content:space-between;gap:.35em;flex-wrap:wrap}
+.homework-heading span {margin-bottom:0}
+.sheet .subtitle {font-size:1.2em;margin:.3em 0 .7em}
+.sheet-tools {border-bottom:1px solid var(--hairline);padding-bottom:.5em}
+.sheet-tools a {color:var(--teal)}
+.instructions,.practice-note,.sheet .sub {font-size:.92em}
+.practice-note {color:var(--subtle)}
+.question {padding:1.35em 0;border-top:1px solid var(--hairline);scroll-margin-top:1em}
+#questions {margin-top:1.3em}
+.question:focus {outline:0}
+.question:target {border-top-color:var(--accent)}
+.qhead b {color:var(--heading);font-size:1.08em}
+.qhead span {color:var(--warm);font-size:.92em}
+.question>p,.hw-options span,.hw-answer :is(b,p) {white-space:pre-wrap}
+.hw-options>div {display:flex;gap:.8em;margin:.35em 0}
+.hw-options b {color:var(--accent)}
+.question details,.question .snakify {margin-top:.8em}
+.hw-answer p {margin-top:.3em}
+.question summary {font-size:.94em}
+.working {display:none}
+@media (max-width:940px) {
+  .appbar {flex-wrap:wrap;gap:0 1.2em;padding-top:.6em}
+  #lesson-picker {flex:1}
+  .tabs {width:100%;margin-left:0}
+  .tabs button {height:46px}
+  .toolbar {min-height:56px}
+  .visual svg {min-width:var(--diagram-min,0)}
+  .opening .visual.compact svg {min-width:0}
+  .visual.wide::after {content:"↔  Scroll to see the full diagram";display:block;position:sticky;left:0;
+    margin-top:.45em;color:var(--subtle);font-size:13px;text-align:center}
+}
+@media (max-width:720px) {
+  .tabs {justify-content:space-between;gap:.55em;font-size:clamp(13px,3.6vw,15px)}
+  .tabs>* {padding-inline:0}
+  .viewport {min-height:0;display:block;padding:1.65rem 0;flex:1}
+  .slide h1,.opening h2 {font-size:1.8em}
+  .slide h2 {font-size:1.53em}
+  .slide .columns,.slide .visual-row {grid-template-columns:1fr;gap:.9em!important}
+  .slide .lead,.slide .prompt {font-size:1.05em}
+  .slide .big {font-size:1.35em}
+  .slide .code,.slide pre {font-size:clamp(14px,4vw,17px)!important;padding:.75em!important}
+  .slide table,.sheet table {font-size:15px!important}
+  th,td {padding:.35em .28em!important}
+  .slide table:has(tr>:nth-child(5)) {display:block;overflow-x:auto}
+  .slide table:has(tr>:nth-child(5)) :is(td,th) {min-width:3.3em;overflow-wrap:normal}
+  .bit-controls {gap:4px}
+  .bit-controls label {font-size:14px}
+  .bit-controls button {font-size:21px}
+  .demo-bottom {gap:.25em .95em;font-size:16px}
+  .toolbar {grid-template-columns:1fr auto;gap:.15em .5em;padding:.55em 0;font-size:14px}
+  .reference {grid-column:1/-1;justify-content:space-between;font-size:12px}
+  .pager {gap:.35em}
+  .pager button {width:32px}
+  .reader-options,.sheet-tools {gap:.2em 1em;font-size:14px}
+  .sheet {margin-top:1.75em}
+  #deck:is(:fullscreen,[data-window-mode]) {padding-inline:5vw}
+}
+@media print {
+  @page {margin:12mm}
+  :root {font:10.5pt/1.28 Arial,sans-serif}
+  * {background:white!important;color:black!important;box-shadow:none!important}
+  .appbar,.reader-options,.toolbar,.references,.notes,.sheet-tools,.practice-note,.snakify,.question summary,
+  body:not(.print-answers) .question details {display:none!important}
+  .sheet,#slides-view {width:100%;margin:0}
+  .sheet h1 {font-size:16pt}
+  .sheet :is(p,ul,ol,pre,table),.hw-options>div {margin-top:.25em}
+  .question {padding:.55em 0;break-inside:avoid}
+  .working {display:block;margin-top:.6em}
+  .response-line {height:6.6mm;border-bottom:.5pt solid #bbb}
+  .print-answers .working {display:none}
+  .question details {margin:0}
+  .viewport {display:block;min-height:0;padding:0}
+  .slide {font-size:15pt}
+  .visual svg {min-width:0}
+}
+
+/* Supplementary controls sit outside the horizontally scrollable figure. */
+.slide .demo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  row-gap: .3em;
+  color: #566173;
+  font-size: max(16px, .86em);
+  line-height: 1.35;
+}
+.slide .demo-actions button {
+  min-height: 44px;
+  padding: .15em 0;
+  font: inherit;
+  font-weight: 500;
+  color: #344ec1;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slide .demo-actions button:is(:hover:not(:disabled), [aria-pressed=true]) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.slide .demo-actions button[aria-pressed=true] { color: #182d54; font-weight: 600; }
+.slide .demo-actions button:disabled { opacity: .52; color: #566173; cursor: default; }
+.slide .demo-actions button:focus-visible { outline: 2px solid #344ec1; outline-offset: 3px; }
+.slide .demo-actions output {
+  color: #007466;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .slide .demo-actions { column-gap: 1em; }
+  .slide .demo-actions output { width: 100%; }
+}
+@media print {
+  .slide .demo-actions { display: none; }
+}
 </style></head>
 <body>
-<header class="appbar"><div class="brand"><a href="Chapter_4.html" aria-label="Chapter 4 overview">AP CSP</a> <small>Chapter 4 / Lesson 18</small></div><nav class="tabs" aria-label="Lesson materials"><button data-view="slides" class="active" aria-pressed="true">Slides</button><button data-view="homework" aria-pressed="false">Homework</button><button data-view="guide" aria-pressed="false">Teacher Guide</button></nav></header>
+<header class="appbar">
+  <a class="brand" href="index.html">AP CSP</a>
+  <select id="lesson-picker" aria-label="Choose a lesson"><optgroup label="Chapter 1"><option value="AP_CSP_L01_Bits_and_Binary.html">01 · Bits &amp; Binary</option><option value="AP_CSP_L02_Computing_Innovations.html">02 · Computing Innovations</option><option value="AP_CSP_L03_Variables_and_Sequence.html">03 · Variables &amp; Sequence</option><option value="AP_CSP_L04_Test_and_Improve.html">04 · Test &amp; Improve</option></optgroup><optgroup label="Chapter 2"><option value="AP_CSP_L05_Sampling_and_Representation.html">05 · Sampling &amp; Representation</option><option value="AP_CSP_L06_Compression.html">06 · Compression</option><option value="AP_CSP_L07_Data_Quality.html">07 · Data Quality &amp; Cleaning</option><option value="AP_CSP_L08_Data_Analysis.html">08 · Data Analysis &amp; Evidence</option></optgroup><optgroup label="Chapter 3"><option value="AP_CSP_L09_Expressions_and_Strings.html">09 · Expressions &amp; Strings</option><option value="AP_CSP_L10_Boolean_Logic.html">10 · Boolean Logic</option><option value="AP_CSP_L11_Selection.html">11 · Selection</option><option value="AP_CSP_L12_Nested_Decisions.html">12 · Nested Decisions</option><option value="AP_CSP_L13_Counted_Loops.html">13 · Counted Loops</option><option value="AP_CSP_L14_Conditional_Loops.html">14 · Conditional Loops</option><option value="AP_CSP_L15_Randomness_and_Simulation.html">15 · Randomness &amp; Simulation</option><option value="AP_CSP_L16_Chapter_3_Project.html">16 · Study Goal Tracker</option></optgroup><optgroup label="Chapter 4"><option value="AP_CSP_L17_Lists_and_Abstraction.html">17 · Lists &amp; Abstraction</option><option value="AP_CSP_L18_Traversing_Lists.html" selected>18 · Traversing Lists</option><option value="AP_CSP_L19_Procedures_and_Libraries.html">19 · Procedures &amp; Libraries</option><option value="AP_CSP_L20_Searching_Algorithms.html">20 · Searching Algorithms</option><option value="AP_CSP_L21_Robot_Algorithms.html">21 · Robot Algorithms</option><option value="AP_CSP_L22_Algorithm_Limits_and_Project.html">22 · Efficiency &amp; Project</option></optgroup><optgroup label="Chapter 5"><option value="AP_CSP_L23_Systems_and_Networks.html">23 · Systems &amp; Networks</option><option value="AP_CSP_L24_Packets_and_Routing.html">24 · Packets &amp; Routing</option><option value="AP_CSP_L25_Fault_Tolerance.html">25 · Fault Tolerance</option><option value="AP_CSP_L26_Parallel_and_Distributed.html">26 · Parallel &amp; Distributed</option></optgroup><optgroup label="Chapter 6"><option value="AP_CSP_L27_Impacts_and_Digital_Divide.html">27 · Impacts &amp; Digital Divide</option><option value="AP_CSP_L28_Bias_and_Crowdsourcing.html">28 · Bias &amp; Crowdsourcing</option><option value="AP_CSP_L29_Privacy_and_Security.html">29 · Privacy &amp; Security</option><option value="AP_CSP_L30_Responsible_Computing.html">30 · Responsible Computing</option></optgroup></select>
+  <nav class="tabs" aria-label="Lesson materials">
+    <button data-view="slides" aria-pressed="true">Slides</button>
+    <button data-view="homework" aria-pressed="false">Homework</button>
+<a href="Snakify_Practice.html#L18">Snakify</a>
+    <button data-view="guide" aria-pressed="false">Teacher Guide</button>
+  </nav>
+</header>
 <main>
-<section id="slides-view" aria-label="Classroom slides"><div class="viewport"><article class="slide" id="slide"></article></div><aside class="notes" id="notes" hidden><h3>TEACHER NOTES <span style="font-weight:400">/ N to close</span></h3><p id="note-text"></p></aside><footer class="toolbar"><div class="progress" id="progress"></div><div class="group"><button id="previous" aria-label="Previous slide">←</button><span class="counter" id="counter" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button><select id="jump" aria-label="Go to slide"></select></div><div class="group"><button id="notes-toggle" aria-pressed="false">Notes <span class="hide-small">N</span></button><button id="reading-toggle" aria-pressed="false">Reading view</button><button id="fullscreen" class="hide-small">Fullscreen</button></div></footer></section>
-<section id="homework-view" hidden class="sheet"><div class="tagline">Lesson 18 / Practice</div><h1>Traversing Lists</h1><p class="sub">30 marks · About 40 minutes</p><p class="sub">Original AP-style multiple choice and classroom written practice. Marks are for this assignment.</p><div class="sheet-tools"><button id="all-answers">Show all answers</button><button id="print-student">Print questions</button><button id="print-key">Print with answers</button><a href="output/pdf/AP_CSP_L18_Homework.pdf" target="_blank">Student PDF</a><a href="output/pdf/AP_CSP_L18_Answer_Key.pdf" target="_blank">Answer Key PDF</a></div><div class="identity">Name: ____________________ &nbsp; Class: __________ &nbsp; Date: __________ &nbsp; Score: ______ / 30</div><p class="sub">Q5: select exactly TWO. FOR EACH visits each element value in order. Keep the source list unchanged; append matches to a new list. Code braces go on separate lines.</p><div id="questions"></div></section>
+<section id="slides-view" aria-label="Classroom slides">
+  <div id="deck">
+    <div class="viewport"><article class="slide" id="slide"></article></div>
+    <footer class="toolbar">
+      <div class="reference"><span id="code"></span><span id="timing"></span></div>
+      <div class="pager">
+        <button id="previous" aria-label="Previous slide">‹</button>
+        <label class="position"><span id="counter" aria-live="polite"></span><select id="jump" aria-label="Go to slide"></select></label>
+        <button id="next" aria-label="Next slide">›</button>
+      </div>
+      <button id="fullscreen" aria-pressed="false" title="F">Full screen</button>
+    </footer>
+  </div>
+  <nav class="reader-options" aria-label="Lesson options">
+    <a href="Chapter_4.html">Chapter 4</a>
+    <a href="Chapter_4_Algorithms_Lab.html">Lab</a>
+    <button id="notes-toggle" aria-pressed="false" aria-controls="notes" title="N">Teacher notes</button>
+    <button id="reading-toggle" aria-pressed="false">Reading view</button>
+  </nav>
+  <aside class="notes" id="notes" lang="zh-CN" hidden>
+    <h3 id="note-tag"></h3><p id="note-text"></p>
+  </aside>
+  <details class="references"><summary>Sources and references</summary>
+    <p>Course and Exam Description · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=72" target="_blank" rel="noopener">3.2 Data Abstraction</a> · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=85" target="_blank" rel="noopener">3.9 Developing Algorithms</a> · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=87" target="_blank" rel="noopener">3.10 Lists</a></p>
+    <p><a href="Course_Audit.html#coverage">Course coverage</a> · <a href="Official_Exam_Resources.html">Official questions and scoring guides</a></p>
+    <p>Use the arrow keys to change slides, F for full screen and N for teacher notes. Select the page number to jump to a slide.</p>
+  </details>
+</section>
+<section id="homework-view" hidden class="sheet">
+  <div class="homework-heading"><h1>Homework 18</h1><span>30 marks · 40 min</span></div>
+  <p class="subtitle">Traversing Lists</p>
+  <div class="sheet-tools"><button id="all-answers">Show all answers</button><button id="print-student">Print questions</button><button id="print-key">Print with answers</button><a href="output/pdf/AP_CSP_L18_Homework.pdf" target="_blank" rel="noopener">Student PDF</a><a href="output/pdf/AP_CSP_L18_Answer_Key.pdf" target="_blank" rel="noopener">Answer Key PDF</a></div>
+  <p class="sub">Original AP-style practice · Classroom marks</p><p class="instructions">Q5: select exactly TWO. FOR EACH visits each element value in order. Keep the source list unchanged; append matches to a new list. Code braces go on separate lines.</p>
+<p class="practice-note">Try the AP question first. For optional Python practice, choose a linked exercise or browse this lesson on <a href="Snakify_Practice.html#L18">Snakify</a>.</p>
+  <div id="questions"></div>
+</section>
 <section id="guide-view" hidden class="sheet"><div class="tagline">Teacher Guide</div><h1>Lesson 18 · Traversing Lists</h1><p class="sub">遍历列表 · 23 slides · 90 minutes · 25-minute Session Filter &amp; Total</p><p><a href="Chapter_4_Algorithms_Lab.html#traversal" target="_blank" rel="noopener">Traversal lab</a> · <a href="index.html">课程目录</a></p>
 <h3>目标与边界</h3><p>前置L17列表和第三章循环、条件。学生要能按照列表顺序解释FOR EACH的每次赋值，维护总和、求非空列表平均与最大/最小值，建立新筛选列表，并对重复、阈值与空列表写出预期。筛选代码必须保持源列表不变；不教遍历时删除、并行遍历、嵌套列表或列表别名。</p>
 <h3>官方对齐</h3><table><tr><th>条目</th><th>本课覆盖</th></tr><tr><td>AAP-2.O.1–3，Topic3.10，PDF89/印刷82</td><td>完整遍历、迭代与FOR EACH按序赋当前元素值；提及部分遍历概念但不实现提前退出搜索。</td></tr><tr><td>AAP-2.O.4</td><td>求和与total/LENGTH平均；从首元素初始化最大值，修改比较与候选变量得到最小值。平均与极值使用非空数值列表，求和/筛选另测试空列表。</td></tr><tr><td>AAP-2.N.1，AAP-1.D</td><td>APPEND/LENGTH与集合抽象用于构建结果；同一个遍历支持变化长度。</td></tr><tr><td>AAP-2.H；CRD-2.E/I/J</td><td>复习IF在循环内筛选，测试阈值/空列表、诊断初始化错误与修订。</td></tr></table><p>线性搜索AAP-2.O.5在后续专题讲；本课不把“遍历完所有元素”与“找到目标后停止”混为一谈。当前官方参考表说明FOR EACH把元素值逐一赋给item。语言对遍历时修改源列表可能有特殊规则，本课的明确设计约束是保持源不变，向独立新列表APPEND。</p>
@@ -42,45 +314,291 @@ DISPLAY(LENGTH(selected))</pre></details>
 <h3>误区与支持</h3><ul><li>把item当索引：用[40,70,20]读值；不要写sessions[item]。</li><li>每轮重设total：用纸上已处理前缀说明丢掉了什么。</li><li>总次数等于值：在[8,8,8]中区分3元素与数值8。</li><li>去重当筛选：每个30对应一次活动，符合条件便各自保留。</li><li>空列表必须读首项：FOR EACH自动零次访问，无需读a[1]。</li><li>平均数默认空列表也可求：必须满足非空前提或先检查长度&gt;0；空列表的sum=0不代表mean=0。</li></ul><p>支架是minutes/total/selected三列表；先追踪三个元素再写程序。延伸可修改goal并预测新的selected，或把“每个匹配值+1”与LENGTH(selected)作比较，说明何时相同。不要加入尚未教的过程定义或复杂数据结构。</p>
 <h3>作业与出口</h3><p>12题/30教师分，Q5恰选2；代码题保留8或10行，括号单独成行。每题4评分点独立计，接受等价正确结构但不能改变源列表。出口2次、循环前、[]。达到后进入L19过程抽象；本节把计算过程练熟，为L22封装计数过程作准备。</p><h3>Sources</h3><p>核查日期：2026-09-11。题目、图解与活动原创；当前官方参考表封面标记2026，不称其为2027版。</p><ul class="sources"><li><a href="https://apcentral.collegeboard.org/courses/ap-computer-science-principles" target="_blank" rel="noopener">College Board · AP CSP course</a></li><li><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf" target="_blank" rel="noopener">Official CED · Effective Fall 2023</a> · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=89" target="_blank">Local relevant pages</a></li><li><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf" target="_blank" rel="noopener">Official reference sheet · 2026 cover</a></li></ul><p class="teacher-note"><a href="Chapter_4.html">← Chapter 4 overview</a> · <a href="Chapter_4_Algorithms_Lab.html">Interactive lab</a></p></section>
 </main>
-<script>const slides = [{"title": "Traversing Lists", "tag": "LESSON 18", "time": "0–2 min", "code": "Chapter 4 · Data & Reusable Algorithms", "html": "<p class=\"lead\">AP Computer Science Principles<\/p><h1>Traversing<br>Lists<\/h1><p class=\"zh\">遍历 · 累加器 · 筛选<\/p><p class=\"small\">Build a Session Filter &amp; Total · 90 minutes<\/p>", "note": "今天把上一课列表与第三章循环组合。程序会逐个读元素并汇总，还会生成一个新的筛选结果列表；保持原列表不变。", "kind": "dark"}, {"title": "Retrieve the list model", "tag": "RETRIEVAL", "time": "2–6 min", "code": "AAP-1.D · AAP-2.N", "html": "<ol><li>For a ← [30, 30, 10], what is LENGTH(a)?<\/li><li>What does APPEND(a, 20) change?<\/li><li>Does reading a[2] remove that element?<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\"><strong>3; adds 20 at the end and increases length to 4; no.<\/strong><\/div><\/details>", "note": "再次确认重复值各占元素位置。APPEND题从初始列表进行，读取题只问操作性质，不让上下文状态歧义。"}, {"title": "One traversal, several useful results", "tag": "GOALS", "time": "6–8 min", "code": "AAP-2.O.1–4", "html": "<ol><li>Trace FOR EACH in list order.<\/li><li>Compute a sum, count and nonempty-list mean.<\/li><li>Find a maximum or minimum from the first element.<\/li><li>Filter into a new list; test duplicates and an empty source.<\/li><\/ol>", "note": "遍历不等于排序或去重。求和与筛选允许空列表；平均值、最大值与最小值示例有明确非空数值列表前提。第12页示范最大值，第13页改成最小值。线性搜索在L20继续。"}, {"title": "FOR EACH visits values in order", "tag": "CONCEPT", "time": "8–12 min", "code": "AAP-2.O.1–3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A left-to-right traversal visits each of three list values once.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">4<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">7<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">2<\/text><path d=\"M410 80H458\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M456 73L470 80L456 87Z\" fill=\"#225a83\"/><path d=\"M735 80H783\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M781 73L795 80L781 87Z\" fill=\"#225a83\"/><\/svg><\/figure><pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">FOR EACH item IN a\n{\n  DISPLAY(item)\n}<\/pre><details><summary>Show answer<\/summary><div class=\"answer\">For a = [4, 7, 2], the output values are <strong>4, 7, 2<\/strong>, in that order.<\/div><\/details>", "note": "先设a为图中列表再追踪。每次item得到当前元素的值，然后执行一次循环体；不是让item从1数到长度。所有大括号单独成行。"}, {"title": "The loop variable is an element value", "tag": "CONCEPT", "time": "12–16 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Indices1,2,3 label values40,70,20; the loop variable takes the values, not the indices.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">40<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">70<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">20<\/text><\/svg><\/figure><p class=\"lead\">FOR EACH minutes IN sessions<\/p><p>Does minutes take 1, 2, 3 or 40, 70, 20?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>40, 70, 20.<\/strong> Do not use sessions[minutes] to mean the current element.<\/div><\/details>", "note": "用值明显不同于索引的例子避免偶然答对。若写sessions[minutes]会尝试访问40等非法索引。这里直接使用minutes，不教循环中改源列表。"}, {"title": "An accumulator remembers progress", "tag": "CONCEPT", "time": "16–20 min", "code": "AAP-2.O.4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An accumulator starts at0 and updates by adding the next element on each visit.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Before traversal<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total ← 0<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Each visit<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total ← total + item<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">After traversal<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">one total<\/text><\/svg><\/figure><p>Initialize once before the loop, then update inside it.<\/p><details><summary>Show why zero works<\/summary><div class=\"answer\">Zero is the starting total because no values have been processed yet.<\/div><\/details>", "note": "用已处理前缀解释total，初始空前缀和为0。初始化如果放在循环体内会每次丢失之前进度，后面用诊断题检验。"}, {"title": "Trace the changing total", "tag": "CONCEPT", "time": "20–24 min", "code": "AAP-2.O.3–4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"After visiting4, then7, then2, three checkpoints ask for the accumulated totals.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Visit 4<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Then visit 7<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Then visit 2<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><\/svg><\/figure><p>Start with total = 0. Each visit adds the current value.<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>4 → 11 → 13.<\/strong> The final total includes each occurrence once.<\/div><\/details>", "note": "本页让学生写中间状态，不能只报最后13。值顺序会改变中间和，但在本次数值相加任务中不会改变最终和；不要推广到所有算法。"}, {"title": "Count, sum and mean answer different questions", "tag": "CONCEPT", "time": "24–28 min", "code": "AAP-2.O.4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Mean uses the sum divided by the number of elements, for a nonempty numeric list.\" viewBox=\"0 0 1200 145\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Entry count<\/text><text x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">LENGTH(values)<\/text><rect x=\"415\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Total<\/text><text x=\"600\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">sum of values<\/text><rect x=\"815\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1000\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Mean · average<\/text><text x=\"1000\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">total / LENGTH(values)<\/text><\/svg><\/figure><p>For <strong>[10, 30, 20]<\/strong>, predict the count, total and mean.<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>3 entries; total 60; mean 20.<\/strong> Only divide when LENGTH(values) &gt; 0.<\/div><\/details>", "note": "先区分数量与数值总和，再用total/LENGTH计算平均值。每个重复出现的值也计入分母。这里非空保证除数3不为0；空列表可以求和为0，但没有按此定义得到的平均值，不应返回0冒充平均。第7页已建立求和代码思想，Q9要求写完整求和与平均。"}, {"title": "Filter by appending matches", "tag": "CONCEPT", "time": "28–32 min", "code": "AAP-2.O · AAP-2.N", "html": "<pre class=\"code\" style=\"font-size:24px;line-height:1.25;padding:18px 24px\">selected ← []\nFOR EACH minutes IN sessions\n{\n  IF (minutes ≥ 30)\n  {\n    APPEND(selected, minutes)\n  }\n}<\/pre><details><summary>Show answer<\/summary><div class=\"answer\">Only matching values are appended to <strong>selected<\/strong>. Their original order is preserved.<\/div><\/details>", "note": "循环前建空结果列表，每次条件真时追加当前值。源sessions没有任何写操作；不要把REMOVE放进遍历，避免跳项和语言差异。这里循环体内有IF，是既有知识的组合。"}, {"title": "Duplicates are visited separately", "tag": "CONCEPT", "time": "32–36 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Both30-minute entries occupy distinct positions and each satisfies a threshold of30.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#f4ecd9\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">30<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#f4ecd9\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">30<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">10<\/text><\/svg><\/figure><p>Filter values ≥ 30 from [30, 30, 10].<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>[30, 30].<\/strong> This is filtering, not deduplication.<\/div><\/details>", "note": "两个30如果代表两次活动，保留重复很关键。区别唯一值数量1与合格活动次数2。图用位置说明为什么同值也需访问两次。"}, {"title": "An empty list makes zero visits", "tag": "CONCEPT", "time": "36–39 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An empty source has zero loop visits; initial accumulator and result list remain unchanged.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Source<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">[]<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Body executions<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">0<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Initial state kept<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total: 0<\/text><\/svg><\/figure><p>If selected starts as [], what is it after this traversal?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>[]<\/strong>, with length 0. No element is read.<\/div><\/details>", "note": "空列表FOR EACH循环体零次执行，不会尝试取第1项。total0和selected[]都保留初始值。若后续求平均还须防止除0，本节不要求该功能。"}, {"title": "Find the maximum in a nonempty list", "tag": "CONCEPT", "time": "39–42 min", "code": "AAP-2.O.4 · AAP-2.M.2", "html": "<div class=\"visual-row\"><pre class=\"code\" style=\"font-size:24px;line-height:1.2;padding:16px;margin:12px 0\">values ← [-5, -2, -9]\nlargest ← values[1]\nFOR EACH item IN values\n{\n  IF(item &gt; largest)\n  {\n    largest ← item\n  }\n}\nDISPLAY(largest)<\/pre><div><figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked maximum trace: visiting minus five, minus two and minus nine leaves largest at minus five, minus two and minus two.\" viewBox=\"0 0 560 260\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" font-size=\"26\" fill=\"#225a83\" font-weight=\"700\">Visit → largest so far<\/text><rect x=\"35\" y=\"48\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−5 → −5<\/text><rect x=\"35\" y=\"113\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"148\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−2 → −2<\/text><rect x=\"35\" y=\"178\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"213\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−9 → −2<\/text><\/svg><\/figure><p class=\"small\">Start with an actual element. Keep the largest value seen so far.<\/p><\/div><\/div><p class=\"small\">Worked example. Precondition: a nonempty numeric list.<\/p>", "note": "3分钟worked example。初始化values[1]使候选一定来自列表，不能用0处理任意数值列表。逐个比较-5、-2、-9：largest为-5、-2、-2，最终显示-2。每轮结束候选都是已经访问元素中的最大值。第1元素也再比较一次，结果不变且循环仍正确。此处不修改源列表、不排序、不用新的MAX内建。空列表没有values[1]，不运行此版本。"}, {"title": "Adapt the same traversal to a minimum", "tag": "CONCEPT", "time": "42–44 min", "code": "AAP-2.O.4 · AAP-2.M.1–2", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A minimum algorithm starts from a list element and updates its current candidate while traversing.\" viewBox=\"0 0 1200 145\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Initialize<\/text><text x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">smallest ← values[1]<\/text><rect x=\"415\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Each visit<\/text><text x=\"600\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">keep the smaller value<\/text><rect x=\"815\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1000\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Finish<\/text><text x=\"1000\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">one minimum<\/text><\/svg><\/figure><p>Use <strong>[-5, -2, -9]<\/strong>. Rename largest to smallest throughout the previous code. Which comparison changes, and what is the final result?<\/p><details><summary>Show answer<\/summary><div class=\"answer\">Use <strong>item &lt; smallest<\/strong>; the final minimum is <strong>−9<\/strong>. Initializing from the first element also works for all-positive lists.<\/div><\/details>", "note": "2分钟迁移：在上一页完整程序中把所有largest改为smallest，把>改成<，最终显示-9。最大与最小都从首元素初始化；用0找[-5,-2,-9]的最大会错得0，用0找[4,7]的最小也会错得0。这说明初始化必须依据数据而非随意常数。列表仍保持原样，新的长度无需改写逐项语句。代码改写在Q12继续检查。"}, {"title": "Session Filter & Total", "tag": "LAB SETUP", "time": "44–49 min", "code": "AAP-2.O · AAP-2.N", "html": "<p class=\"lead\"><a href=\"Chapter_4_Algorithms_Lab.html#traversal\" target=\"_blank\" rel=\"noopener\">Open Chapter 4 Lab → Traversal<\/a><\/p><p>For a fictional session list, find total minutes and build a new list of sessions at least goal minutes long.<\/p><p class=\"small\">Set list literals and goal in code; no INPUT queue is required.<\/p>", "note": "主输入[20,30,45,10]，goal30，均为合成数值。展示总分钟、匹配列表及它的长度，避免只显示最后元素。"}, {"title": "1 · Plan the loop state", "tag": "FILTER & TOTAL · 5 MINUTES", "time": "49–54 min", "code": "AAP-2.O", "html": "<ol><li>Set sessions and goal.<\/li><li>Initialize total to 0 and selected to [].<\/li><li>For each value, add it to total.<\/li><li>If the value ≥ goal, append it to selected.<\/li><li>Display the total, selected and its length.<\/li><\/ol><details><summary>Show planning support<\/summary><div class=\"answer\">Only <strong>total<\/strong> and <strong>selected<\/strong> accumulate results; sessions stays unchanged.<\/div><\/details>", "note": "5分钟画状态表列minutes/total/selected，比画笼统流程更有助于后续debug。注意总和是所有活动的和，不是仅合格活动的和。 所有统计读取源sessions，筛选只APPEND到新selected；不在FOR EACH中插入/删除源。最大最小与平均值是课前段已学的独立数值算法，本项目保留求和筛选及空列表测试。"}, {"title": "2 · Build and label the results", "tag": "FILTER & TOTAL · 9 MINUTES", "time": "54–63 min", "code": "AAP-2.O · AAP-2.N", "html": "<pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">sessions ← [20, 30, 45, 10]\ngoal ← 30\ntotal ← 0\nselected ← []<\/pre><p>Add the traversal. Display source, total, selected and LENGTH(selected) after the loop.<\/p><details><summary>Show one placement hint<\/summary><div class=\"answer\"><span class=\"mono\">total ← total + minutes<\/span> belongs inside the loop and outside the IF.<\/div><\/details>", "note": "保留9分钟编写，只有放置提示而非完整解答。总和更新若放IF内部会得到75而非105；输出若放循环内会多次显示，题目要求最终结果。"}, {"title": "3 · Test normal, duplicate and empty inputs", "tag": "FILTER & TOTAL · 6 MINUTES", "time": "63–69 min", "code": "CRD-2.J · AAP-2.O", "html": "<p>Keep goal = 30. Predict before running:<\/p><ol><li>[20, 30, 45, 10]<\/li><li>[30, 30, 0]<\/li><li>[]<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\">Total / selected / count:<br><strong>105 / [30, 45] / 2<br>60 / [30, 30] / 2<br>0 / [] / 0<\/strong><\/div><\/details>", "note": "三个测试覆盖阈值等于、低于和高于，重复与空列表。逐例从头初始化，不能沿用上轮total或selected；再核对源列表完全不变。"}, {"title": "4 · Revise using the first wrong checkpoint", "tag": "FILTER & TOTAL · 5 MINUTES", "time": "69–74 min", "code": "CRD-2.E/J", "html": "<ol><li>Compare source and result lists.<\/li><li>Locate the first wrong accumulator update.<\/li><li>Fix and re-run all three cases.<\/li><li>Save code, tests and a reason to preserve the source.<\/li><\/ol><details><summary>Show a revision note<\/summary><div class=\"answer\">Example: “I moved total ← 0 before FOR EACH so each visit keeps the previous sum.”<\/div><\/details>", "note": "要求解释改动如何影响状态，不只说“把代码移了”。若全部通过，可改善标签或说明测试覆盖，记录真实反馈。"}, {"title": "Diagnose a reset inside the loop", "tag": "DEBUG", "time": "74–78 min", "code": "AAP-2.O · CRD-2.I", "html": "<pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">FOR EACH item IN [4, 7, 2]\n{\n  total ← 0\n  total ← total + item\n}\nDISPLAY(total)<\/pre><p>What is displayed? How do you compute the full sum?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>2.<\/strong> Move total ← 0 before the loop; the full sum is 13.<\/div><\/details>", "note": "FOR EACH直接列表字面值用于概念代码，若实验室暂只接受变量则先设a。程序非空示例允许读total；另提醒空列表且初始化在循环内会连total都未建立。"}, {"title": "One traversal, one visit per occurrence", "tag": "ORIGINAL AP-STYLE", "time": "78–82 min", "code": "AAP-2.O.3", "html": "<p>How many times does the body run for [8, 8, 8]?<\/p><div class=\"options\"><p>A. 1<\/p><p>B. 2<\/p><p>C. 3<\/p><p>D. 8<\/p><\/div><details><summary>Show answer<\/summary><div class=\"answer\"><strong>C.<\/strong> There are three elements, even though their values are equal.<\/div><\/details>", "note": "原创题检查长度与值、重复访问区分，不以数组中的数8作为次数。"}, {"title": "Choose exactly two correct designs", "tag": "ORIGINAL AP-STYLE", "time": "82–85 min", "code": "AAP-2.O · AAP-2.N", "html": "<div class=\"options\"><p>A. Initialize total before traversing.<\/p><p>B. Remove nonmatches from the source during FOR EACH.<\/p><p>C. Append matches to a new list.<\/p><p>D. Start by reading source[1], even when empty.<\/p><\/div><details><summary>Show answer<\/summary><div class=\"answer\"><strong>A and C.<\/strong> These support a stable traversal, including empty sources.<\/div><\/details>", "note": "B违反本课保持源列表不变的设计约束；不讨论其他语言具体迭代器行为。D访问空列表第1项非法。"}, {"title": "Keep the algorithm and evidence", "tag": "CONSOLIDATION", "time": "85–87 min", "code": "12 original questions · 30 classroom marks", "html": "<p class=\"lead\">Save your three tests and unchanged source lists.<\/p><ul><li>Homework: trace each accumulator after every visit.<\/li><li>Explain when zero visits occur.<\/li><li>Next: name and reuse a process with parameters.<\/li><\/ul>", "note": "下一课过程会让阈值和输入成为可重复使用的参数，最后章项目把列表循环封装。不要先发L22整段项目解答。"}, {"title": "Exit ticket", "tag": "EXIT", "time": "87–90 min", "code": "AAP-2.O", "html": "<ol><li>For [5, 5], how many visits occur?<\/li><li>Where should a total start at 0?<\/li><li>Filter values ≥ 10 from [].<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\"><strong>2; before the loop; [].<\/strong><\/div><\/details>", "note": "三项各1分。若能手算但不知初始化位置，回到状态表问第一次访问前存了什么。出口题独立作答。"}];
+<script>// Small, self-contained overlays on the lesson's original SVGs. Each fresh
+// slide starts with the worked example or prediction prompt in the lesson.
+function mountSlideDemo(lessonId, slideNumber, slideElement) {
+  const setup = {
+    'L05:6': sampling,
+    'L18:7': accumulator,
+    'L20:8': binarySearch,
+    'L25:6': network
+  }[lessonId + ':' + slideNumber];
+  if (!setup) return;
+  const figure = slideElement.querySelector('figure.visual');
+  const svg = figure?.querySelector('svg');
+  if (!svg || svg.hasAttribute('data-demo')) return;
+  svg.dataset.demo = lessonId;
+  const controls = document.createElement('div');
+  controls.className = 'demo-actions';
+  controls.setAttribute('role', 'group');
+  figure.after(controls);
+  const blue = '#344ec1', teal = '#007466', warm = '#a04814';
+  setup();
+
+  function button(label, action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.addEventListener('click', action);
+    controls.append(btn);
+    return btn;
+  }
+
+  function status() {
+    const output = document.createElement('output');
+    output.setAttribute('aria-live', 'polite');
+    output.setAttribute('aria-atomic', 'true');
+    controls.append(output);
+    return output;
+  }
+
+  function paint(node, attrs) {
+    node.setAttribute('data-demo-active', '');
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+
+  function trace(name, labels, render) {
+    controls.setAttribute('aria-label', name);
+    let step = 0;
+    const back = button('Back', () => draw(step - 1));
+    const next = button(labels[0], () => draw(step + 1));
+    const reset = button('Reset', () => draw(0));
+    const report = status();
+    function draw(n) {
+      step = n;
+      back.disabled = reset.disabled = !step;
+      next.disabled = step === labels.length;
+      next.textContent = labels[step] || 'Done';
+      report.textContent = render(step);
+    }
+    draw(0);
+  }
+
+  function sampling() {
+    controls.setAttribute('aria-label', 'Sampling interval');
+    controls.append('Interval');
+    const normal = button('1 s', () => select(false));
+    const dense = button('0.5 s', () => select(true));
+    const report = status();
+    const baseLabel = svg.getAttribute('aria-label');
+    const wave = svg.querySelector('path[fill="none"]');
+    const brackets = [...svg.querySelectorAll('path[fill="none"], text')]
+      .filter(el => el !== wave && (el.tagName === 'path' || el.textContent.includes('interval')));
+    const dots = [...svg.querySelectorAll('circle')];
+    const extra = document.createElementNS(svg.namespaceURI, 'g');
+    svg.append(extra);
+    function mark(tag, attrs) {
+      const node = document.createElementNS(svg.namespaceURI, tag);
+      extra.append(node);
+      return paint(node, attrs);
+    }
+    function sample(x, y) {
+      mark('path', {d:'M' + x + ' 187V' + y, stroke:teal, 'stroke-dasharray':'6 5', 'stroke-width':3});
+      const style = {r:8, fill:'#d3ad62', stroke:'#182d54', 'stroke-width':2};
+      mark('circle', {...style, cx:x, cy:y});
+      mark('text', {x, y:220, 'text-anchor':'middle', 'font-size':28, fill:'#182d54'})
+        .textContent = ((x - 90) / 340) + ' s';
+    }
+    // The illustration's x-coordinate increases along the entire curve.
+    // Locate its measured y at each half second without altering the signal.
+    for (const dot of dots) paint(dot, {fill:'#d3ad62', stroke:'#182d54'});
+    for (const x of [260,600,940]) {
+      let low = 0, high = wave.getTotalLength();
+      for (let i = 0; i < 18; i++) {
+        const mid = (low + high) / 2;
+        if (wave.getPointAtLength(mid).x < x) low = mid;
+        else high = mid;
+      }
+      sample(x, wave.getPointAtLength(high).y);
+    }
+    for (let x = 90; x < 1110; x += 170) {
+      mark('path', {d:'M' + x + ' 238v14h170v-14', stroke:teal, 'stroke-width':2, fill:'none'});
+      mark('text', {x:x+85, y:283, 'text-anchor':'middle', 'font-size':25, fill:teal})
+        .textContent = '0.5 s';
+    }
+    function select(half) {
+      normal.setAttribute('aria-pressed', String(!half));
+      dense.setAttribute('aria-pressed', String(half));
+      for (const b of brackets) b.style.display = half ? 'none' : '';
+      extra.style.display = half ? '' : 'none';
+      svg.setAttribute('aria-label', half
+        ? 'The same signal is measured every half second from 0 to 3 seconds, including both endpoints.'
+        : baseLabel);
+      report.textContent = half ? '2 samples per second' : '1 sample per second';
+    }
+    select(false);
+  }
+
+  function accumulator() {
+    const values = [4, 7, 2];
+    const cells = [...svg.querySelectorAll('rect')];
+    const totals = [...svg.querySelectorAll('text')].filter(t => t.textContent === 'total = ?');
+    const caption = svg.getAttribute('aria-label');
+    trace('Running total', values.map(value => 'Add ' + value), step => {
+      let total = 0, previous = 0;
+      cells.forEach((cell, i) => {
+        const done = i < step;
+        if (done) { previous = total; total += values[i]; }
+        paint(cell, {stroke:done ? teal : '#c2cadd', fill:step === i+1 ? '#eff8f6' : '#fff'});
+        paint(totals[i], {fill:done ? teal : '#566173'}).textContent = 'total = ' + (done ? total : '?');
+      });
+      svg.setAttribute('aria-label', step ? totals.map((t,i) => 'Visit ' + values[i] + ', ' + t.textContent).join('. ') : caption);
+      return step ? previous + ' + ' + values[step - 1] + ' = ' + total : 'No visits yet';
+    });
+  }
+
+  function binarySearch() {
+    const cells = [...svg.querySelectorAll('rect')];
+    const [title, ...numbers] = svg.querySelectorAll('text');
+    const labels = [title.textContent, 'Candidates at indices 5–7', 'Index 6 holds the target 34'];
+    const baseLabel = svg.getAttribute('aria-label');
+    trace('Binary search for 34', ['Narrow range', 'Check middle'], step => {
+      title.textContent = labels[step];
+      cells.forEach((cell,i) => {
+        const excluded = step > 0 && i < 4;
+        const middle = (step === 0 && i === 3) || (step === 2 && i === 5);
+        const ink = excluded ? '#717988' : step === 2 && middle ? teal : blue;
+        paint(cell, {stroke:excluded ? '#d6dce7' : ink, 'stroke-width':middle ? 5 : 2,
+          fill:middle ? (step === 2 ? '#d9f3ec' : '#eaf0ff') : '#fff'});
+        paint(numbers[i*2], {fill:ink});
+        paint(numbers[i*2+1], {fill:excluded ? '#717988' : '#182d54'});
+      });
+      svg.setAttribute('aria-label', step ? labels[step] + '. Remaining values 27, 34 and 50.' : baseLabel);
+      return ['First check · 19', '27, 34, 50 remain', 'Found in 2 checks'][step];
+    });
+  }
+
+  function network() {
+    controls.setAttribute('aria-label', 'Network link A–C');
+    const lines = [...svg.querySelectorAll('line')];
+    const cross = paint(svg.querySelector('path'), {stroke:warm, 'stroke-width':5});
+    const caption = slideElement.querySelector('.visual-note');
+    const original = caption.textContent;
+    caption.setAttribute('aria-live', 'polite');
+    let failed = true;
+    const toggle = button('Restore A–C', () => { failed = !failed; draw(); });
+    const report = status();
+    function draw() {
+      // Diagram edge order: SA, SB, AC, AD, BD, CT, DT, CD.
+      const path = failed ? [0,3,6] : [0,2,5];
+      lines.forEach((line,i) => {
+        const onPath = path.includes(i), down = failed && i === 2;
+        paint(line, {stroke:down ? warm : onPath ? teal : '#8794a9',
+          'stroke-width':onPath ? 8 : 3, 'stroke-dasharray':down ? '10 8' : 'none'});
+      });
+      cross.style.display = failed ? '' : 'none';
+      toggle.textContent = failed ? 'Restore A–C' : 'Disconnect A–C';
+      report.textContent = failed ? 'S → A → D → T' : 'S → A → C → T';
+      caption.textContent = failed ? original : 'All links are available. S–A–C–T is one working route.';
+      svg.setAttribute('aria-label', 'Six-node network. ' + caption.textContent);
+    }
+    draw();
+  }
+}
+
+const slides = [{"title": "Traversing Lists", "tag": "LESSON 18", "time": "0–2 min", "code": "Chapter 4 · Data & Reusable Algorithms", "html": "<h1>Traversing Lists<\/h1><p class=\"prompt\">Can one pass through a list find the total and keep only the longer sessions?<\/p><figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Values flow through one traversal into total and selected results.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Source<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">[20,30,45,10]<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Traverse<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">FOR EACH<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Results<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total + selected<\/text><\/svg><\/figure><p class=\"zh\">遍历 · 累加器 · 筛选<\/p>", "note": "今天把上一课列表与第三章循环组合。程序会逐个读元素并汇总，还会生成一个新的筛选结果列表；保持原列表不变。", "kind": "opening"}, {"title": "Retrieve the list model", "tag": "RETRIEVAL", "time": "2–6 min", "code": "AAP-1.D · AAP-2.N", "html": "<ol><li>For a ← [30, 30, 10], what is LENGTH(a)?<\/li><li>What does APPEND(a, 20) change?<\/li><li>Does reading a[2] remove that element?<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\"><strong>3; adds 20 at the end and increases length to 4; no.<\/strong><\/div><\/details>", "note": "再次确认重复值各占元素位置。APPEND题从初始列表进行，读取题只问操作性质，不让上下文状态歧义。"}, {"title": "One traversal, several useful results", "tag": "GOALS", "time": "6–8 min", "code": "AAP-2.O.1–4", "html": "<ol><li>Trace FOR EACH in list order.<\/li><li>Compute a sum, count and nonempty-list mean.<\/li><li>Find a maximum or minimum from the first element.<\/li><li>Filter into a new list; test duplicates and an empty source.<\/li><\/ol>", "note": "遍历不等于排序或去重。求和与筛选允许空列表；平均值、最大值与最小值示例有明确非空数值列表前提。第12页示范最大值，第13页改成最小值。线性搜索在L20继续。"}, {"title": "FOR EACH visits values in order", "tag": "CONCEPT", "time": "8–12 min", "code": "AAP-2.O.1–3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A left-to-right traversal visits each of three list values once.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">4<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">7<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">2<\/text><path d=\"M410 80H458\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M456 73L470 80L456 87Z\" fill=\"#225a83\"/><path d=\"M735 80H783\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M781 73L795 80L781 87Z\" fill=\"#225a83\"/><\/svg><\/figure><pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">FOR EACH item IN a\n{\n  DISPLAY(item)\n}<\/pre><details><summary>Show answer<\/summary><div class=\"answer\">For a = [4, 7, 2], the output values are <strong>4, 7, 2<\/strong>, in that order.<\/div><\/details>", "note": "先设a为图中列表再追踪。每次item得到当前元素的值，然后执行一次循环体；不是让item从1数到长度。所有大括号单独成行。"}, {"title": "The loop variable is an element value", "tag": "CONCEPT", "time": "12–16 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Indices1,2,3 label values40,70,20; the loop variable takes the values, not the indices.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">40<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">70<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">20<\/text><\/svg><\/figure><p class=\"lead\">FOR EACH minutes IN sessions<\/p><p>Does minutes take 1, 2, 3 or 40, 70, 20?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>40, 70, 20.<\/strong> Do not use sessions[minutes] to mean the current element.<\/div><\/details>", "note": "用值明显不同于索引的例子避免偶然答对。若写sessions[minutes]会尝试访问40等非法索引。这里直接使用minutes，不教循环中改源列表。"}, {"title": "An accumulator remembers progress", "tag": "CONCEPT", "time": "16–20 min", "code": "AAP-2.O.4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An accumulator starts at0 and updates by adding the next element on each visit.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Before traversal<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total ← 0<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Each visit<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total ← total + item<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">After traversal<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">one total<\/text><\/svg><\/figure><p>Initialize once before the loop, then update inside it.<\/p><details><summary>Show why zero works<\/summary><div class=\"answer\">Zero is the starting total because no values have been processed yet.<\/div><\/details>", "note": "用已处理前缀解释total，初始空前缀和为0。初始化如果放在循环体内会每次丢失之前进度，后面用诊断题检验。"}, {"title": "Trace the changing total", "tag": "CONCEPT", "time": "20–24 min", "code": "AAP-2.O.3–4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"After visiting4, then7, then2, three checkpoints ask for the accumulated totals.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Visit 4<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Then visit 7<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Then visit 2<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total = ?<\/text><\/svg><\/figure><p>Start with total = 0. Each visit adds the current value.<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>4 → 11 → 13.<\/strong> The final total includes each occurrence once.<\/div><\/details>", "note": "本页让学生写中间状态，不能只报最后13。值顺序会改变中间和，但在本次数值相加任务中不会改变最终和；不要推广到所有算法。"}, {"title": "Count, sum and mean answer different questions", "tag": "CONCEPT", "time": "24–28 min", "code": "AAP-2.O.4", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Mean uses the sum divided by the number of elements, for a nonempty numeric list.\" viewBox=\"0 0 1200 145\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Entry count<\/text><text x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">LENGTH(values)<\/text><rect x=\"415\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Total<\/text><text x=\"600\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">sum of values<\/text><rect x=\"815\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1000\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Mean · average<\/text><text x=\"1000\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">total / LENGTH(values)<\/text><\/svg><\/figure><p>For <strong>[10, 30, 20]<\/strong>, predict the count, total and mean.<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>3 entries; total 60; mean 20.<\/strong> Only divide when LENGTH(values) &gt; 0.<\/div><\/details>", "note": "先区分数量与数值总和，再用total/LENGTH计算平均值。每个重复出现的值也计入分母。这里非空保证除数3不为0；空列表可以求和为0，但没有按此定义得到的平均值，不应返回0冒充平均。第7页已建立求和代码思想，Q9要求写完整求和与平均。"}, {"title": "Filter by appending matches", "tag": "CONCEPT", "time": "28–32 min", "code": "AAP-2.O · AAP-2.N", "html": "<pre class=\"code\" style=\"font-size:24px;line-height:1.25;padding:18px 24px\">selected ← []\nFOR EACH minutes IN sessions\n{\n  IF (minutes ≥ 30)\n  {\n    APPEND(selected, minutes)\n  }\n}<\/pre><details><summary>Show answer<\/summary><div class=\"answer\">Only matching values are appended to <strong>selected<\/strong>. Their original order is preserved.<\/div><\/details>", "note": "循环前建空结果列表，每次条件真时追加当前值。源sessions没有任何写操作；不要把REMOVE放进遍历，避免跳项和语言差异。这里循环体内有IF，是既有知识的组合。"}, {"title": "Duplicates are visited separately", "tag": "CONCEPT", "time": "32–36 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Both30-minute entries occupy distinct positions and each satisfies a threshold of30.\" viewBox=\"0 0 1200 140\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"275.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">1<\/text><rect x=\"150\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#f4ecd9\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"275.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">30<\/text><text x=\"600.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">2<\/text><rect x=\"475\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#f4ecd9\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"600.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">30<\/text><text x=\"925.0\" y=\"33\" text-anchor=\"middle\" font-size=\"25\" fill=\"#28766f\" font-weight=\"700\">3<\/text><rect x=\"800\" y=\"45\" width=\"250\" height=\"70\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"925.0\" y=\"91\" text-anchor=\"middle\" font-size=\"32\" fill=\"#193148\" font-weight=\"700\">10<\/text><\/svg><\/figure><p>Filter values ≥ 30 from [30, 30, 10].<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>[30, 30].<\/strong> This is filtering, not deduplication.<\/div><\/details>", "note": "两个30如果代表两次活动，保留重复很关键。区别唯一值数量1与合格活动次数2。图用位置说明为什么同值也需访问两次。"}, {"title": "An empty list makes zero visits", "tag": "CONCEPT", "time": "36–39 min", "code": "AAP-2.O.3", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An empty source has zero loop visits; initial accumulator and result list remain unchanged.\" viewBox=\"0 0 1200 155\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15.0\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"193.33333333333334\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Source<\/text><text x=\"193.33333333333334\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">[]<\/text><path d=\"M378.6666666666667 75.0H401.6666666666667\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M399.6666666666667 68.0L413.6666666666667 75.0L399.6666666666667 82.0Z\" fill=\"#225a83\"/><rect x=\"421.6666666666667\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600.0\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Body executions<\/text><text x=\"600.0\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">0<\/text><path d=\"M785.3333333333334 75.0H808.3333333333334\" stroke=\"#225a83\" stroke-width=\"3\"/><path d=\"M806.3333333333334 68.0L820.3333333333334 75.0L806.3333333333334 82.0Z\" fill=\"#225a83\"/><rect x=\"828.3333333333334\" y=\"12\" width=\"356.6666666666667\" height=\"126\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1006.6666666666667\" y=\"49\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\" font-weight=\"700\">Initial state kept<\/text><text x=\"1006.6666666666667\" y=\"104\" text-anchor=\"middle\" font-size=\"29\" fill=\"#193148\" font-weight=\"700\">total: 0<\/text><\/svg><\/figure><p>If selected starts as [], what is it after this traversal?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>[]<\/strong>, with length 0. No element is read.<\/div><\/details>", "note": "空列表FOR EACH循环体零次执行，不会尝试取第1项。total0和selected[]都保留初始值。若后续求平均还须防止除0，本节不要求该功能。"}, {"title": "Find the maximum in a nonempty list", "tag": "CONCEPT", "time": "39–42 min", "code": "AAP-2.O.4 · AAP-2.M.2", "html": "<div class=\"visual-row\"><pre class=\"code\" style=\"font-size:24px;line-height:1.2;padding:16px;margin:12px 0\">values ← [-5, -2, -9]\nlargest ← values[1]\nFOR EACH item IN values\n{\n  IF(item &gt; largest)\n  {\n    largest ← item\n  }\n}\nDISPLAY(largest)<\/pre><div><figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked maximum trace: visiting minus five, minus two and minus nine leaves largest at minus five, minus two and minus two.\" viewBox=\"0 0 560 260\" style=\"font-family:Arial,Helvetica,sans-serif\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" font-size=\"26\" fill=\"#225a83\" font-weight=\"700\">Visit → largest so far<\/text><rect x=\"35\" y=\"48\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−5 → −5<\/text><rect x=\"35\" y=\"113\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"148\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−2 → −2<\/text><rect x=\"35\" y=\"178\" width=\"490\" height=\"50\" rx=\"8\" fill=\"#fcfcfa\" stroke=\"#28766f\" stroke-width=\"2\"/><text x=\"280\" y=\"213\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\">−9 → −2<\/text><\/svg><\/figure><p class=\"small\">Start with an actual element. Keep the largest value seen so far.<\/p><\/div><\/div><p class=\"small\">Worked example. Precondition: a nonempty numeric list.<\/p>", "note": "3分钟worked example。初始化values[1]使候选一定来自列表，不能用0处理任意数值列表。逐个比较-5、-2、-9：largest为-5、-2、-2，最终显示-2。每轮结束候选都是已经访问元素中的最大值。第1元素也再比较一次，结果不变且循环仍正确。此处不修改源列表、不排序、不用新的MAX内建。空列表没有values[1]，不运行此版本。"}, {"title": "Adapt the same traversal to a minimum", "tag": "CONCEPT", "time": "42–44 min", "code": "AAP-2.O.4 · AAP-2.M.1–2", "html": "<figure class=\"visual\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A minimum algorithm starts from a list element and updates its current candidate while traversing.\" viewBox=\"0 0 1200 145\" style=\"font-family:Arial,Helvetica,sans-serif\"><rect x=\"15\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Initialize<\/text><text x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">smallest ← values[1]<\/text><rect x=\"415\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"600\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Each visit<\/text><text x=\"600\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">keep the smaller value<\/text><rect x=\"815\" y=\"12\" width=\"370\" height=\"118\" rx=\"10\" fill=\"#fcfcfa\" stroke=\"#225a83\" stroke-width=\"2\"/><text x=\"1000\" y=\"48\" text-anchor=\"middle\" font-size=\"25\" fill=\"#225a83\">Finish<\/text><text x=\"1000\" y=\"98\" text-anchor=\"middle\" font-size=\"28\" fill=\"#193148\" font-weight=\"700\">one minimum<\/text><\/svg><\/figure><p>Use <strong>[-5, -2, -9]<\/strong>. Rename largest to smallest throughout the previous code. Which comparison changes, and what is the final result?<\/p><details><summary>Show answer<\/summary><div class=\"answer\">Use <strong>item &lt; smallest<\/strong>; the final minimum is <strong>−9<\/strong>. Initializing from the first element also works for all-positive lists.<\/div><\/details>", "note": "2分钟迁移：在上一页完整程序中把所有largest改为smallest，把>改成<，最终显示-9。最大与最小都从首元素初始化；用0找[-5,-2,-9]的最大会错得0，用0找[4,7]的最小也会错得0。这说明初始化必须依据数据而非随意常数。列表仍保持原样，新的长度无需改写逐项语句。代码改写在Q12继续检查。"}, {"title": "Session Filter & Total", "tag": "LAB SETUP", "time": "44–49 min", "code": "AAP-2.O · AAP-2.N", "html": "<p class=\"lead\"><a href=\"Chapter_4_Algorithms_Lab.html#traversal\" target=\"_blank\" rel=\"noopener\">Open Chapter 4 Lab → Traversal<\/a><\/p><p>For a fictional session list, find total minutes and build a new list of sessions at least goal minutes long.<\/p><p class=\"small\">Set list literals and goal in code; no INPUT queue is required.<\/p>", "note": "主输入[20,30,45,10]，goal30，均为合成数值。展示总分钟、匹配列表及它的长度，避免只显示最后元素。"}, {"title": "1 · Plan the loop state", "tag": "FILTER & TOTAL · 5 MINUTES", "time": "49–54 min", "code": "AAP-2.O", "html": "<ol><li>Set sessions and goal.<\/li><li>Initialize total to 0 and selected to [].<\/li><li>For each value, add it to total.<\/li><li>If the value ≥ goal, append it to selected.<\/li><li>Display the total, selected and its length.<\/li><\/ol><details><summary>Show planning support<\/summary><div class=\"answer\">Only <strong>total<\/strong> and <strong>selected<\/strong> accumulate results; sessions stays unchanged.<\/div><\/details>", "note": "5分钟画状态表列minutes/total/selected，比画笼统流程更有助于后续debug。注意总和是所有活动的和，不是仅合格活动的和。 所有统计读取源sessions，筛选只APPEND到新selected；不在FOR EACH中插入/删除源。最大最小与平均值是课前段已学的独立数值算法，本项目保留求和筛选及空列表测试。"}, {"title": "2 · Build and label the results", "tag": "FILTER & TOTAL · 9 MINUTES", "time": "54–63 min", "code": "AAP-2.O · AAP-2.N", "html": "<pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">sessions ← [20, 30, 45, 10]\ngoal ← 30\ntotal ← 0\nselected ← []<\/pre><p>Add the traversal. Display source, total, selected and LENGTH(selected) after the loop.<\/p><details><summary>Show one placement hint<\/summary><div class=\"answer\"><span class=\"mono\">total ← total + minutes<\/span> belongs inside the loop and outside the IF.<\/div><\/details>", "note": "保留9分钟编写，只有放置提示而非完整解答。总和更新若放IF内部会得到75而非105；输出若放循环内会多次显示，题目要求最终结果。"}, {"title": "3 · Test normal, duplicate and empty inputs", "tag": "FILTER & TOTAL · 6 MINUTES", "time": "63–69 min", "code": "CRD-2.J · AAP-2.O", "html": "<p>Keep goal = 30. Predict before running:<\/p><ol><li>[20, 30, 45, 10]<\/li><li>[30, 30, 0]<\/li><li>[]<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\">Total / selected / count:<br><strong>105 / [30, 45] / 2<br>60 / [30, 30] / 2<br>0 / [] / 0<\/strong><\/div><\/details>", "note": "三个测试覆盖阈值等于、低于和高于，重复与空列表。逐例从头初始化，不能沿用上轮total或selected；再核对源列表完全不变。"}, {"title": "4 · Revise using the first wrong checkpoint", "tag": "FILTER & TOTAL · 5 MINUTES", "time": "69–74 min", "code": "CRD-2.E/J", "html": "<ol><li>Compare source and result lists.<\/li><li>Locate the first wrong accumulator update.<\/li><li>Fix and re-run all three cases.<\/li><li>Save code, tests and a reason to preserve the source.<\/li><\/ol><details><summary>Show a revision note<\/summary><div class=\"answer\">Example: “I moved total ← 0 before FOR EACH so each visit keeps the previous sum.”<\/div><\/details>", "note": "要求解释改动如何影响状态，不只说“把代码移了”。若全部通过，可改善标签或说明测试覆盖，记录真实反馈。"}, {"title": "Diagnose a reset inside the loop", "tag": "DEBUG", "time": "74–78 min", "code": "AAP-2.O · CRD-2.I", "html": "<pre class=\"code\" style=\"font-size:25px;line-height:1.25;padding:18px 24px\">FOR EACH item IN [4, 7, 2]\n{\n  total ← 0\n  total ← total + item\n}\nDISPLAY(total)<\/pre><p>What is displayed? How do you compute the full sum?<\/p><details><summary>Show answer<\/summary><div class=\"answer\"><strong>2.<\/strong> Move total ← 0 before the loop; the full sum is 13.<\/div><\/details>", "note": "FOR EACH直接列表字面值用于概念代码，若实验室暂只接受变量则先设a。程序非空示例允许读total；另提醒空列表且初始化在循环内会连total都未建立。"}, {"title": "One traversal, one visit per occurrence", "tag": "ORIGINAL AP-STYLE", "time": "78–82 min", "code": "AAP-2.O.3", "html": "<p>How many times does the body run for [8, 8, 8]?<\/p><div class=\"options\"><p>A. 1<\/p><p>B. 2<\/p><p>C. 3<\/p><p>D. 8<\/p><\/div><details><summary>Show answer<\/summary><div class=\"answer\"><strong>C.<\/strong> There are three elements, even though their values are equal.<\/div><\/details>", "note": "原创题检查长度与值、重复访问区分，不以数组中的数8作为次数。"}, {"title": "Choose exactly two correct designs", "tag": "ORIGINAL AP-STYLE", "time": "82–85 min", "code": "AAP-2.O · AAP-2.N", "html": "<div class=\"options\"><p>A. Initialize total before traversing.<\/p><p>B. Remove nonmatches from the source during FOR EACH.<\/p><p>C. Append matches to a new list.<\/p><p>D. Start by reading source[1], even when empty.<\/p><\/div><details><summary>Show answer<\/summary><div class=\"answer\"><strong>A and C.<\/strong> These support a stable traversal, including empty sources.<\/div><\/details>", "note": "B违反本课保持源列表不变的设计约束；不讨论其他语言具体迭代器行为。D访问空列表第1项非法。"}, {"title": "Keep the algorithm and evidence", "tag": "CONSOLIDATION", "time": "85–87 min", "code": "12 original questions · 30 classroom marks", "html": "<p class=\"lead\">Save your three tests and unchanged source lists.<\/p><ul><li>Homework: trace each accumulator after every visit.<\/li><li>Explain when zero visits occur.<\/li><li>Next: name and reuse a process with parameters.<\/li><\/ul>", "note": "下一课过程会让阈值和输入成为可重复使用的参数，最后章项目把列表循环封装。不要先发L22整段项目解答。"}, {"title": "Exit ticket", "tag": "EXIT", "time": "87–90 min", "code": "AAP-2.O", "html": "<ol><li>For [5, 5], how many visits occur?<\/li><li>Where should a total start at 0?<\/li><li>Filter values ≥ 10 from [].<\/li><\/ol><details><summary>Show answer<\/summary><div class=\"answer\"><strong>2; before the loop; [].<\/strong><\/div><\/details>", "note": "三项各1分。若能手算但不知初始化位置，回到状态表问第一次访问前存了什么。出口题独立作答。"}];
 const exercises = {"title": "AP CSP — Lesson 18 Homework: Traversing Lists", "durationMinutes": 40, "totalMarks": 30, "notice": "All questions are original. Q1–Q6 are AP-style practice, not official AP questions. Q7–Q12 and all marks are teacher-designed. Q5 earns one mark only for both correct choices and no others. Q5: select exactly TWO. FOR EACH visits each element value in order. Keep the source list unchanged; append matches to a new list. Code braces go on separate lines.", "questions": [{"id": "Q1", "type": "mcq", "marks": 1, "topic": "Retrieval: list indexing", "prompt": "For a ← [9, 4, 4], what is a[2]?", "options": [{"label": "A", "text": "9"}, {"label": "B", "text": "4"}, {"label": "C", "text": "2"}, {"label": "D", "text": "3"}], "answer": "B", "explanation": "B uses 1-based index 2. A is first; C confuses index and value; D is the length.", "lines": 0}, {"id": "Q2", "type": "mcq", "marks": 1, "topic": "FOR EACH value", "prompt": "FOR EACH item IN [10, 30, 20] assigns which values to item in order?", "options": [{"label": "A", "text": "1, 2, 3"}, {"label": "B", "text": "3, 2, 1"}, {"label": "C", "text": "10, 30, 20"}, {"label": "D", "text": "10, 20, 30"}], "answer": "C", "explanation": "C follows element order. A and B use indices. D sorts without an instruction.", "lines": 0}, {"id": "Q3", "type": "mcq", "marks": 1, "topic": "Accumulator placement", "prompt": "Where should total ← 0 be placed to sum an entire list?", "options": [{"label": "A", "text": "Inside IF after each match"}, {"label": "B", "text": "After displaying the total"}, {"label": "C", "text": "At the end of every visit"}, {"label": "D", "text": "Before the traversal"}], "answer": "D", "explanation": "D initializes once. A and C repeatedly discard progress. B initializes too late.", "lines": 0}, {"id": "Q4", "type": "mcq", "marks": 1, "topic": "Duplicates", "prompt": "How many loop-body executions occur for FOR EACH item IN [6, 6, 6]?", "options": [{"label": "A", "text": "3"}, {"label": "B", "text": "1"}, {"label": "C", "text": "6"}, {"label": "D", "text": "0"}], "answer": "A", "explanation": "A counts three elements. B deduplicates without permission. C confuses values with count. D ignores the elements.", "lines": 0}, {"id": "Q5", "type": "multi", "marks": 1, "topic": "Stable filtering", "prompt": "Which TWO statements match this lesson’s filter design? Select exactly TWO answers.", "options": [{"label": "A", "text": "Remove nonmatches from the source during traversal."}, {"label": "B", "text": "Initialize a separate result as []."}, {"label": "C", "text": "Append each matching occurrence to that result."}, {"label": "D", "text": "Sort the source automatically before filtering."}], "answer": "B and C", "explanation": "B and C build a stable separate result. A changes the traversed source and violates the design. D adds an unrequested sort; filtering preserves source order here.", "lines": 0}, {"id": "Q6", "type": "mcq", "marks": 1, "topic": "Empty traversal", "prompt": "total starts at 0, then each value in [] is added to it. What is the final total?", "options": [{"label": "A", "text": "An invalid index is always accessed"}, {"label": "B", "text": "1"}, {"label": "C", "text": "The last element"}, {"label": "D", "text": "0"}], "answer": "D", "explanation": "D remains initialized 0 because there are no visits. A assumes indexed access not present. B invents an increment. C refers to a nonexistent element.", "lines": 0}, {"id": "Q7", "type": "written", "marks": 4, "topic": "Trace a sum", "prompt": "Start total=0. Add each value in [5, 10, 5] during FOR EACH. Give (a) total after visit 1, (b) after visit 2, (c) after visit 3, and (d) the number of visits.", "answer": "(a) 5; (b) 15; (c) 20; (d) 3.", "explanation": "(a) 5; (b) 15; (c) 20; (d) 3.", "rubric": [{"marks": 1, "criterion": "After first visit 5."}, {"marks": 1, "criterion": "After second visit 15."}, {"marks": 1, "criterion": "After third visit 20."}, {"marks": 1, "criterion": "Three visits, including both 5 occurrences."}], "lines": 7, "minLines": 7}, {"id": "Q8", "type": "written", "marks": 4, "topic": "Trace filtering", "prompt": "Start selected=[]. For each value in [12, 30, 30, 45], append it when value ≥ 30. Give selected after each of the four visits.", "answer": "After visits 1–4: []; [30]; [30, 30]; [30, 30, 45].", "explanation": "After visits 1–4: []; [30]; [30, 30]; [30, 30, 45].", "rubric": [{"marks": 1, "criterion": "After 12: []."}, {"marks": 1, "criterion": "After first 30: [30]."}, {"marks": 1, "criterion": "After second 30: [30, 30]."}, {"marks": 1, "criterion": "After 45: [30, 30, 45]."}], "lines": 7, "minLines": 7}, {"id": "Q9", "type": "written", "marks": 4, "topic": "Sum and mean of a nonempty numeric list", "prompt": "Assume sessions is a nonempty numeric list. Write code to initialize total to 0, add every minutes value using FOR EACH, then calculate mean as total / LENGTH(sessions). Display the mean once after traversal.", "answer": "total ← 0\nFOR EACH minutes IN sessions\n{\n  total ← total + minutes\n}\nmean ← total / LENGTH(sessions)\nDISPLAY(mean)", "explanation": "The traversal adds every element, including duplicate occurrences. Dividing by the current element count gives the mean. The nonempty precondition ensures a nonzero denominator.", "rubric": [{"marks": 1, "criterion": "Initializes total to 0 before the loop."}, {"marks": 1, "criterion": "Uses FOR EACH over sessions and adds each current minutes value to the running total."}, {"marks": 1, "criterion": "After traversal calculates total / LENGTH(sessions), using the number of elements as denominator."}, {"marks": 1, "criterion": "Displays the resulting mean once after traversal."}], "lines": 10, "minLines": 8}, {"id": "Q10", "type": "written", "marks": 4, "topic": "Write a stable filter", "prompt": "Write code that creates selected=[] and appends each value from sessions that is at least goal. Preserve sessions and its order. sessions is numeric and goal is a number.", "answer": "selected ← []\nFOR EACH minutes IN sessions\n{\n  IF (minutes ≥ goal)\n  {\n    APPEND(selected, minutes)\n  }\n}", "explanation": "selected ← []\nFOR EACH minutes IN sessions\n{\n  IF (minutes ≥ goal)\n  {\n    APPEND(selected, minutes)\n  }\n}", "rubric": [{"marks": 1, "criterion": "Creates empty result before traversal."}, {"marks": 1, "criterion": "Traverses sessions without modifying it."}, {"marks": 1, "criterion": "Uses inclusive minutes ≥ goal condition."}, {"marks": 1, "criterion": "Appends each matching current value to selected inside the condition, preserving order."}], "lines": 10, "minLines": 10}, {"id": "Q11", "type": "written", "marks": 4, "topic": "Boundary and empty tests", "prompt": "A filter keeps values ≥ 30. Give the resulting list for (a) [29], (b) [30], (c) [31], and (d) [].", "answer": "(a) []; (b) [30]; (c) [31]; (d) [].", "explanation": "(a) []; (b) [30]; (c) [31]; (d) [].", "rubric": [{"marks": 1, "criterion": "Below threshold: []."}, {"marks": 1, "criterion": "At threshold: [30]."}, {"marks": 1, "criterion": "Above threshold: [31]."}, {"marks": 1, "criterion": "Empty input: []."}], "lines": 7, "minLines": 7}, {"id": "Q12", "type": "written", "marks": 4, "topic": "Maximum, minimum and correct initialization", "prompt": "values is [-5, -2, -9]. A maximum algorithm starts largest ← 0, visits each item, and replaces largest with item only when item > largest.\n(a) Give its faulty final largest. (b) Correct the initialization using the list.\n(c) Give the corrected maximum.\n(d) To find the minimum instead, rename largest to smallest throughout. Give the new comparison and the correct minimum.", "answer": "(a) 0. (b) largest ← values[1]. (c) -2. (d) Use item < smallest; the minimum is -9.", "explanation": "Zero is not an element and is larger than every supplied value, so the faulty algorithm never updates it. Starting with the first element works for a nonempty numeric list. Reverse the comparison to keep the smallest value.", "rubric": [{"marks": 1, "criterion": "Gives faulty final largest = 0."}, {"marks": 1, "criterion": "Uses largest ← values[1] before traversal, with the stated nonempty list."}, {"marks": 1, "criterion": "Gives corrected maximum -2."}, {"marks": 1, "criterion": "Gives item < smallest and the corresponding minimum -9."}], "lines": 8, "minLines": 7}]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
 let index = 0, currentView = 'slides', notesVisible = false, bitValue = 0;
 const reveals = new Map();
-function fit() {
-  const frame = $('.viewport');
-  const scale = Math.min((frame.clientWidth - 34) / 1440, (frame.clientHeight - 28) / 810);
-  $('#slide').style.transform = `translate(-50%,-50%) scale(${Math.max(.1,scale)})`;
+const lessonId = 'L18';
+const practice = [{"chapter": 7, "chapterTitle": "Lists", "chapterUrl": "https://snakify.org/en/lessons/lists/", "problem": "Even elements", "url": "https://snakify.org/en/lessons/lists/problems/even_elements/", "why": "Visit each value directly and keep matching values in their original order.", "questions": ["Q8", "Q10"], "slides": [9, 16]}, {"chapter": 6, "chapterTitle": "While loop", "chapterUrl": "https://snakify.org/en/lessons/while_loop/", "problem": "The average of the sequence", "url": "https://snakify.org/en/lessons/while_loop/problems/seq_avg/", "why": "Compare averaging a stored list with tracking a sum and count until a zero sentinel.", "questions": ["Q9"], "slides": [8]}, {"chapter": 7, "chapterTitle": "Lists", "chapterUrl": "https://snakify.org/en/lessons/lists/", "problem": "The largest element", "url": "https://snakify.org/en/lessons/lists/problems/maximal_element/", "why": "Track both the maximum and its first position, then test negative values and ties.", "questions": ["Q12"], "slides": [12, 13]}];
+const deck = $('#deck'), slide = $('#slide');
+function presenting() {
+  return document.fullscreenElement === deck || deck.hasAttribute('data-window-mode');
 }
-function saveReveals() { reveals.set(index, [...$('#slide').querySelectorAll('details')].map(x => x.open)); }
+function fit() {
+  if (currentView !== 'slides') return;
+  const project = presenting();
+  const frame = $('.viewport');
+  for (const figure of slide.querySelectorAll('figure.visual')) {
+    figure.classList.toggle('wide',figure.scrollWidth>figure.clientWidth+2);
+  }
+  const scale = project && innerWidth > 720 ? Math.min(1,(frame.clientHeight-10)/slide.offsetHeight) : 1;
+  slide.style.setProperty('--fit', Math.max(.1,scale));
+  $('#fullscreen').textContent = project ? 'Exit full screen' : 'Full screen';
+  $('#fullscreen').setAttribute('aria-pressed',String(project));
+}
+function practiceLinks(field, id) {
+  return practice.filter(row => row[field].includes(id)).map(row => {
+    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener">Snakify '+row.chapter+' · '+esc(row.chapterTitle)+'</a>';
+    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener">'+esc(row.problem)+' ↗</a>';
+    return '<aside class="snakify"><div>'+chapter+problem+'</div>'+
+      (field==='questions' ? '<p>'+esc(row.why)+'</p>' : '')+'</aside>';
+  }).join('');
+}
+function saveReveals() {
+  reveals.set(index, Array.from(slide.querySelectorAll('details'), d=>d.open));
+}
 function renderSlide() {
   const s = slides[index];
-  $('#slide').className = 'slide' + (s.kind ? ' ' + s.kind : '');
-  $('#slide').innerHTML = `<div class="eyebrow">${s.tag}</div>${s.kind === 'dark' ? '' : `<h2>${s.title}</h2>`}${s.html}<div class="foot"><span>AP CSP · ${s.code}</span><span>${s.time} &nbsp; / &nbsp; ${String(index+1).padStart(2,'0')}</span></div>`;
-  $('#counter').textContent = `${index+1} / ${slides.length}`;
+  slide.className = index===0 ? 'slide opening' : 'slide';
+  const title = s.kind==='opening' ? '' : '<h2>'+esc(s.title)+'</h2>';
+  slide.innerHTML = title+s.html+practiceLinks('slides',index+1);
+  $('#counter').textContent = (index+1)+' / '+slides.length;
   $('#jump').value = index;
-  $('#previous').disabled = index === 0;
-  $('#next').disabled = index === slides.length-1;
-  $('#progress').style.width = `${(index+1)/slides.length*100}%`;
+  $('#previous').disabled = index===0;
+  $('#next').disabled = index===slides.length-1;
+  $('#code').textContent = s.code;
+  $('#timing').textContent = s.time;
+  $('#note-tag').textContent = s.tag+' · '+s.time;
   $('#note-text').textContent = s.note;
-  $('#slide').querySelectorAll('details').forEach((d,i) => d.open = reveals.get(index)?.[i] || false);
+  if (/ORIGINAL|AP.STYLE|SELECT TWO|MULTIPLE CHOICE|INVESTIGATE/i.test(s.tag)) {
+    const label = document.createElement('div');
+    label.className = 'task-type';
+    label.textContent = s.tag;
+    slide.prepend(label);
+  }
+  slide.querySelectorAll('details').forEach((d,i)=>d.open=reveals.get(index)?.[i]||false);
+  slide.querySelectorAll('pre.code').forEach(block=>{
+    if(block.children.length) return;
+    block.innerHTML=esc(block.textContent).replace(/\b(FOR EACH|IF|ELSE|REPEAT|TIMES|UNTIL|IN|RETURN|PROCEDURE|MOD|AND|OR|NOT|DISPLAY|INPUT|APPEND|INSERT|REMOVE|LENGTH|RANDOM)\b/g,'<strong>$1</strong>');
+  });
+  slide.querySelectorAll('figure svg').forEach(svg=>{
+    const {width,height}=svg.viewBox.baseVal;
+    if (!width) return;
+    const fonts=Array.from(svg.querySelectorAll('text[font-size]'),t=>parseFloat(t.getAttribute('font-size'))).filter(n=>n>0);
+    const minFont=fonts.length ? Math.min(...fonts) : 22;
+    svg.style.setProperty('--diagram-min',Math.ceil(width*14/minFont)+'px');
+    if(width<=500 || height/width>.55) svg.closest('figure').classList.add('compact');
+  });
   if ($('#bits')) renderBits();
+  if (typeof mountSlideDemo==='function') mountSlideDemo(lessonId,index+1,slide);
   fit();
 }
-function updateHash() { history.replaceState(null,'',currentView === 'slides' ? `#slide-${index+1}` : `#${currentView}`); }
-function go(n) { saveReveals(); index=Math.max(0,Math.min(slides.length-1,n)); renderSlide(); updateHash(); }
-function setView(v) {
-  currentView=v;
-  for (const name of ['slides','homework','guide']) {
-    $(`#${name}-view`).hidden = name !== v;
-    const b=$(`[data-view="${name}"]`);
-    b.classList.toggle('active',name === v);
-    b.setAttribute('aria-pressed',String(name === v));
+function go(n) {
+  saveReveals();
+  index=Math.max(0,Math.min(slides.length-1,n));
+  renderSlide();
+  history.replaceState(null,'','#slide-'+(index+1));
+  if(presenting()) deck.scrollTop=0;
+  else window.scrollTo(0,0);
+}
+function setView(name, target) {
+  if(name!=='slides' && presenting()) toggleFullscreen();
+  currentView=name;
+  for (const key of ['slides','homework','guide']) {
+    $('#'+key+'-view').hidden = name!==key;
+    $('[data-view="'+key+'"]').setAttribute('aria-pressed',String(name===key));
   }
+  const hash = target ? target.id : name==='slides' ? 'slide-'+(index+1) : name;
+  history.replaceState(null,'','#'+hash);
   window.scrollTo(0,0);
-  if(v === 'slides') fit();
-  updateHash();
+  if(name==='slides') fit();
+  if(target) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+}
+function route() {
+  const hash=location.hash.slice(1);
+  if(hash==='guide') return setView('guide');
+  if(/^homework(-Q\d+)?$/.test(hash)) return setView('homework',document.getElementById(hash));
+  const match=hash.match(/^slide-(\d+)$/);
+  if(match) go(Number(match[1])-1);
+  setView('slides');
 }
 function renderBits() {
   const weights=[128,64,32,16,8,4,2,1];
@@ -104,35 +622,57 @@ function formatValue(a) {
   return a;
 }
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details></article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
 }
 function toggleNotes() {
+  if(presenting()) return;
   notesVisible=!notesVisible;
   $('#notes').hidden=!notesVisible;
   $('#notes-toggle').setAttribute('aria-pressed',String(notesVisible));
+  if(notesVisible) $('#notes').scrollIntoView({block:'nearest'});
 }
-$('#jump').innerHTML=slides.map((s,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${s.title}</option>`).join('');
-$('#jump').onchange=e=>go(Number(e.target.value));
+async function toggleFullscreen() {
+  if (document.fullscreenElement===deck) await document.exitFullscreen();
+  else if (deck.hasAttribute('data-window-mode')) deck.removeAttribute('data-window-mode');
+  else {
+    try { await deck.requestFullscreen(); }
+    catch { deck.setAttribute('data-window-mode',''); }
+  }
+  fit();
+}
+$('#lesson-picker').onchange=e=>{location.href=e.target.value;};
+$('#jump').innerHTML=slides.map((s,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+esc(s.title)+'</option>').join('');
+$('#jump').onchange=e=>{go(Number(e.target.value));e.target.blur();};
 $('#previous').onclick=()=>go(index-1);
 $('#next').onclick=()=>go(index+1);
 $('#notes-toggle').onclick=toggleNotes;
 $('#reading-toggle').onclick=()=>{
   const state=document.body.classList.toggle('reading');
-  $('#reading-toggle').setAttribute('aria-pressed',String(state));fit();
+  $('#reading-toggle').setAttribute('aria-pressed',String(state));
+  fit();
 };
-$('#fullscreen').onclick=async()=>{
-  try {if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen();}
-  catch {$('#fullscreen').textContent='Use browser fullscreen';}
-};
+$('#fullscreen').onclick=toggleFullscreen;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+window.addEventListener('hashchange',route);
 window.addEventListener('resize',fit);
+document.addEventListener('fullscreenchange',fit);
+new ResizeObserver(fit).observe(slide);
+slide.addEventListener('toggle',fit,true);
 document.addEventListener('keydown',e=>{
-  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
-  if(e.key.toLowerCase()==='n'){e.preventDefault();toggleNotes();return;}
-  if(e.target.closest('button,summary,a'))return;
-  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1);}
-  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1);}
+  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(key==='escape' && deck.hasAttribute('data-window-mode')) return toggleFullscreen();
+  if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+  if(key==='n' && !e.repeat) {e.preventDefault();toggleNotes();return;}
+  if(key==='f' && !e.repeat) {e.preventDefault();toggleFullscreen();return;}
+  if(key===' ' && e.target.closest('button,summary,a'))return;
+  if(e.target.closest('figure.wide') && ['arrowleft','arrowright'].includes(key))return;
+  if(['arrowright','pagedown',' '].includes(key)){e.preventDefault();go(index+1);}
+  if(['arrowleft','pageup'].includes(key)){e.preventDefault();go(index-1);}
 });
+$('#questions').addEventListener('toggle',()=>{
+  $('#all-answers').textContent=$('#questions details:not([open])')?'Show all answers':'Hide all answers';
+},true);
 $('#all-answers').onclick=()=>{
   const ds=[...$('#questions').querySelectorAll('details')];
   const show=!ds.every(d=>d.open);ds.forEach(d=>d.open=show);
@@ -154,10 +694,7 @@ window.addEventListener('afterprint',()=>{
 $('#print-student').onclick=()=>printSheet(false);
 $('#print-key').onclick=()=>printSheet(true);
 renderHomework();
-const match=location.hash.match(/^#slide-(\d+)$/);
-if(match)index=Math.max(0,Math.min(slides.length-1,Number(match[1])-1));
 renderSlide();
-if(location.hash==='#homework')setView('homework');
-else if(location.hash==='#guide')setView('guide');
+route();
 </script>
 </body></html>

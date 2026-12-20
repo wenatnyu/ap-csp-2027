@@ -1,0 +1,40 @@
+/* Supplementary controls sit outside the horizontally scrollable figure. */
+.slide .demo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  row-gap: .3em;
+  color: #566173;
+  font-size: max(16px, .86em);
+  line-height: 1.35;
+}
+.slide .demo-actions button {
+  min-height: 44px;
+  padding: .15em 0;
+  font: inherit;
+  font-weight: 500;
+  color: #344ec1;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slide .demo-actions button:is(:hover:not(:disabled), [aria-pressed=true]) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.slide .demo-actions button[aria-pressed=true] { color: #182d54; font-weight: 600; }
+.slide .demo-actions button:disabled { opacity: .52; color: #566173; cursor: default; }
+.slide .demo-actions button:focus-visible { outline: 2px solid #344ec1; outline-offset: 3px; }
+.slide .demo-actions output {
+  color: #007466;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .slide .demo-actions { column-gap: 1em; }
+  .slide .demo-actions output { width: 100%; }
+}
+@media print {
+  .slide .demo-actions { display: none; }
+}

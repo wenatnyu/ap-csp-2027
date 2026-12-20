@@ -1,0 +1,451 @@
+{
+  "L03": [
+    {
+      "chapter": 1,
+      "chapterTitle": "Input, print and numbers",
+      "chapterUrl": "https://snakify.org/en/lessons/print_input_numbers/",
+      "problem": "Sum of three numbers",
+      "url": "https://snakify.org/en/lessons/print_input_numbers/problems/aplusbplusc/",
+      "why": "Read each number on its own line and convert the text to an integer before adding.",
+      "questions": [
+        "Q11"
+      ],
+      "slides": [
+        16
+      ]
+    },
+    {
+      "chapter": 1,
+      "chapterTitle": "Input, print and numbers",
+      "chapterUrl": "https://snakify.org/en/lessons/print_input_numbers/",
+      "problem": "Square",
+      "url": "https://snakify.org/en/lessons/print_input_numbers/problems/square/",
+      "why": "Read one number, store a calculated value and print it once.",
+      "questions": [
+        "Q12"
+      ],
+      "slides": [
+        19
+      ]
+    }
+  ],
+  "L04": [
+    {
+      "chapter": 1,
+      "chapterTitle": "Input, print and numbers",
+      "chapterUrl": "https://snakify.org/en/lessons/print_input_numbers/",
+      "problem": "Area of right-angled triangle",
+      "url": "https://snakify.org/en/lessons/print_input_numbers/problems/area_of_right_triangle/",
+      "why": "Predict the result for an odd base and height to expose accidental integer division.",
+      "questions": [
+        "Q10"
+      ],
+      "slides": [
+        17
+      ]
+    }
+  ],
+  "L09": [
+    {
+      "chapter": 1,
+      "chapterTitle": "Input, print and numbers",
+      "chapterUrl": "https://snakify.org/en/lessons/print_input_numbers/",
+      "problem": "Apple sharing",
+      "url": "https://snakify.org/en/lessons/print_input_numbers/problems/apple_sharing/",
+      "why": "Compare the whole number of groups with the remainder from Python’s % operator.",
+      "questions": [
+        "Q8"
+      ],
+      "slides": [
+        7,
+        8
+      ]
+    },
+    {
+      "chapter": 2,
+      "chapterTitle": "Integer and float numbers",
+      "chapterUrl": "https://snakify.org/en/lessons/integer_float_numbers/",
+      "problem": "Digital clock",
+      "url": "https://snakify.org/en/lessons/integer_float_numbers/problems/digital_clock/",
+      "why": "Compare elapsed hours with a clock display that needs whole hours and leftover minutes.",
+      "questions": [
+        "Q10",
+        "Q11"
+      ],
+      "slides": [
+        16
+      ]
+    },
+    {
+      "chapter": 5,
+      "chapterTitle": "Strings",
+      "chapterUrl": "https://snakify.org/en/lessons/strings_str/",
+      "problem": "Slices",
+      "url": "https://snakify.org/en/lessons/strings_str/problems/slices/",
+      "why": "Translate positions to zero-based Python indices and check where each slice stops.",
+      "questions": [
+        "Q9",
+        "Q12"
+      ],
+      "slides": [
+        11,
+        19
+      ]
+    }
+  ],
+  "L10": [
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Rook move",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/rook_move/",
+      "why": "Decide whether a shared row or a shared column allows the move.",
+      "questions": [
+        "Q4",
+        "Q8"
+      ],
+      "slides": [
+        7
+      ]
+    },
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Leap year",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/leap_year/",
+      "why": "Group the divisibility tests and try two century years that give different results.",
+      "questions": [
+        "Q11"
+      ],
+      "slides": [
+        15,
+        17
+      ]
+    }
+  ],
+  "L11": [
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Minimum of two numbers",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/minimum/",
+      "why": "Choose a result with if and else, then test both input orders and a tie.",
+      "questions": [
+        "Q8",
+        "Q12"
+      ],
+      "slides": [
+        17,
+        18
+      ]
+    }
+  ],
+  "L12": [
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Sign function",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/signum/",
+      "why": "Separate three possible outcomes and test the boundary at zero from both sides.",
+      "questions": [
+        "Q8",
+        "Q9"
+      ],
+      "slides": [
+        17,
+        18
+      ]
+    },
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Minimum of three numbers",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/minimum3/",
+      "why": "Trace which comparison is needed next after the first decision.",
+      "questions": [
+        "Q7",
+        "Q11"
+      ],
+      "slides": [
+        6
+      ]
+    }
+  ],
+  "L13": [
+    {
+      "chapter": 4,
+      "chapterTitle": "For loop with range",
+      "chapterUrl": "https://snakify.org/en/lessons/for_loop_range/",
+      "problem": "Series - 1",
+      "url": "https://snakify.org/en/lessons/for_loop_range/problems/series_1/",
+      "why": "Check how Python’s exclusive range endpoint affects the last displayed number.",
+      "questions": [
+        "Q7"
+      ],
+      "slides": [
+        7
+      ]
+    },
+    {
+      "chapter": 4,
+      "chapterTitle": "For loop with range",
+      "chapterUrl": "https://snakify.org/en/lessons/for_loop_range/",
+      "problem": "Sum of N numbers",
+      "url": "https://snakify.org/en/lessons/for_loop_range/problems/suf_of_n_numbers/",
+      "why": "Read the repeat count first and update one running total for the following inputs.",
+      "questions": [
+        "Q8",
+        "Q12"
+      ],
+      "slides": [
+        17,
+        19
+      ]
+    }
+  ],
+  "L14": [
+    {
+      "chapter": 6,
+      "chapterTitle": "While loop",
+      "chapterUrl": "https://snakify.org/en/lessons/while_loop/",
+      "problem": "Morning jog",
+      "url": "https://snakify.org/en/lessons/while_loop/problems/morning_jog/",
+      "why": "Write the while condition for continuing and test a value that overshoots the goal.",
+      "questions": [
+        "Q8",
+        "Q11"
+      ],
+      "slides": [
+        7
+      ]
+    },
+    {
+      "chapter": 6,
+      "chapterTitle": "While loop",
+      "chapterUrl": "https://snakify.org/en/lessons/while_loop/",
+      "problem": "The length of the sequence",
+      "url": "https://snakify.org/en/lessons/while_loop/problems/seq_len/",
+      "why": "Count only the inputs before the first zero and test an immediate stop.",
+      "questions": [
+        "Q4"
+      ],
+      "slides": [
+        15
+      ]
+    },
+    {
+      "chapter": 6,
+      "chapterTitle": "While loop",
+      "chapterUrl": "https://snakify.org/en/lessons/while_loop/",
+      "problem": "The sum of the sequence",
+      "url": "https://snakify.org/en/lessons/while_loop/problems/eq_sum/",
+      "why": "Trace a running sum with zero as the stop signal, then compare the AP task’s sentinel.",
+      "questions": [
+        "Q10"
+      ],
+      "slides": [
+        16
+      ]
+    }
+  ],
+  "L15": [
+    {
+      "chapter": 6,
+      "chapterTitle": "While loop",
+      "chapterUrl": "https://snakify.org/en/lessons/while_loop/",
+      "problem": "The number of even elements of the sequence",
+      "url": "https://snakify.org/en/lessons/while_loop/problems/seq_num_even/",
+      "why": "Practise counting matching inputs from a supplied sequence before interpreting simulated trials.",
+      "questions": [
+        "Q9"
+      ],
+      "slides": [
+        13
+      ]
+    }
+  ],
+  "L16": [
+    {
+      "chapter": 3,
+      "chapterTitle": "Conditions: if, then, else",
+      "chapterUrl": "https://snakify.org/en/lessons/if_then_else_conditions/",
+      "problem": "Equal numbers",
+      "url": "https://snakify.org/en/lessons/if_then_else_conditions/problems/num_equal/",
+      "why": "Test the most specific case first so overlapping conditions give just one outcome.",
+      "questions": [
+        "Q8"
+      ],
+      "slides": [
+        7
+      ]
+    },
+    {
+      "chapter": 4,
+      "chapterTitle": "For loop with range",
+      "chapterUrl": "https://snakify.org/en/lessons/for_loop_range/",
+      "problem": "The number of zeros",
+      "url": "https://snakify.org/en/lessons/for_loop_range/problems/how_many_zeroes/",
+      "why": "Keep one counter across all iterations and change it only when the test succeeds.",
+      "questions": [
+        "Q11",
+        "Q12"
+      ],
+      "slides": [
+        12,
+        15
+      ]
+    }
+  ],
+  "L17": [
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "Even indices",
+      "url": "https://snakify.org/en/lessons/lists/problems/even_indices/",
+      "why": "Translate the first, third and fifth positions into Python’s zero-based indices.",
+      "questions": [
+        "Q7"
+      ],
+      "slides": [
+        5
+      ]
+    },
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "Swap neighbours",
+      "url": "https://snakify.org/en/lessons/lists/problems/swap_neighbours/",
+      "why": "Update pairs in place and check that an unpaired final element survives.",
+      "questions": [
+        "Q9",
+        "Q10"
+      ],
+      "slides": [
+        7,
+        16
+      ]
+    }
+  ],
+  "L18": [
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "Even elements",
+      "url": "https://snakify.org/en/lessons/lists/problems/even_elements/",
+      "why": "Visit each value directly and keep matching values in their original order.",
+      "questions": [
+        "Q8",
+        "Q10"
+      ],
+      "slides": [
+        9,
+        16
+      ]
+    },
+    {
+      "chapter": 6,
+      "chapterTitle": "While loop",
+      "chapterUrl": "https://snakify.org/en/lessons/while_loop/",
+      "problem": "The average of the sequence",
+      "url": "https://snakify.org/en/lessons/while_loop/problems/seq_avg/",
+      "why": "Compare averaging a stored list with tracking a sum and count until a zero sentinel.",
+      "questions": [
+        "Q9"
+      ],
+      "slides": [
+        8
+      ]
+    },
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "The largest element",
+      "url": "https://snakify.org/en/lessons/lists/problems/maximal_element/",
+      "why": "Track both the maximum and its first position, then test negative values and ties.",
+      "questions": [
+        "Q12"
+      ],
+      "slides": [
+        12,
+        13
+      ]
+    }
+  ],
+  "L19": [
+    {
+      "chapter": 8,
+      "chapterTitle": "Functions and recursion",
+      "chapterUrl": "https://snakify.org/en/lessons/functions/",
+      "problem": "The length of the segment",
+      "url": "https://snakify.org/en/lessons/functions/problems/length_of_segment/",
+      "why": "Return the calculated distance from a function and let the caller handle printing.",
+      "questions": [
+        "Q7",
+        "Q8"
+      ],
+      "slides": [
+        7,
+        16
+      ]
+    },
+    {
+      "chapter": 8,
+      "chapterTitle": "Functions and recursion",
+      "chapterUrl": "https://snakify.org/en/lessons/functions/",
+      "problem": "Uppercase",
+      "url": "https://snakify.org/en/lessons/functions/problems/capitalize/",
+      "why": "Use one helper for each word and explain how its return value is reused.",
+      "questions": [
+        "Q12"
+      ],
+      "slides": [
+        13
+      ]
+    }
+  ],
+  "L20": [
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "Neighbors of the same sign",
+      "url": "https://snakify.org/en/lessons/lists/problems/same_sign_neighbours/",
+      "why": "Search adjacent pairs in order and compare an early match with a full scan.",
+      "questions": [
+        "Q10",
+        "Q11"
+      ],
+      "slides": [
+        5,
+        7
+      ]
+    }
+  ],
+  "L22": [
+    {
+      "chapter": 7,
+      "chapterTitle": "Lists",
+      "chapterUrl": "https://snakify.org/en/lessons/lists/",
+      "problem": "Greater than neighbours",
+      "url": "https://snakify.org/en/lessons/lists/problems/greater_than_neighbours/",
+      "why": "Adapt a counting loop to test each interior item against both neighbours.",
+      "questions": [
+        "Q11",
+        "Q12"
+      ],
+      "slides": [
+        17,
+        19
+      ]
+    }
+  ]
+}

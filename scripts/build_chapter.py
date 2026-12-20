@@ -11,6 +11,7 @@ args=parser.parse_args()
 def run(script,*args):
     subprocess.run([sys.executable,str(ROOT/'scripts'/script),*map(str,args)],check=True,cwd=ROOT)
 run('build_lesson.py')
+run('build_snakify.py')
 run('build_lab.py')
 run('build_data_lab.py')
 run('build_programming_lab.py')

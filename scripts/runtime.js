@@ -4,39 +4,102 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = s => document.querySelector(s);
 let index = 0, currentView = 'slides', notesVisible = false, bitValue = 0;
 const reveals = new Map();
-function fit() {
-  const frame = $('.viewport');
-  const scale = Math.min((frame.clientWidth - 34) / 1440, (frame.clientHeight - 28) / 810);
-  $('#slide').style.transform = `translate(-50%,-50%) scale(${Math.max(.1,scale)})`;
+const lessonId = '__LESSON_ID__';
+const practice = __PRACTICE__;
+const deck = $('#deck'), slide = $('#slide');
+function presenting() {
+  return document.fullscreenElement === deck || deck.hasAttribute('data-window-mode');
 }
-function saveReveals() { reveals.set(index, [...$('#slide').querySelectorAll('details')].map(x => x.open)); }
+function fit() {
+  if (currentView !== 'slides') return;
+  const project = presenting();
+  const frame = $('.viewport');
+  for (const figure of slide.querySelectorAll('figure.visual')) {
+    figure.classList.toggle('wide',figure.scrollWidth>figure.clientWidth+2);
+  }
+  const scale = project && innerWidth > 720 ? Math.min(1,(frame.clientHeight-10)/slide.offsetHeight) : 1;
+  slide.style.setProperty('--fit', Math.max(.1,scale));
+  $('#fullscreen').textContent = project ? 'Exit full screen' : 'Full screen';
+  $('#fullscreen').setAttribute('aria-pressed',String(project));
+}
+function practiceLinks(field, id) {
+  return practice.filter(row => row[field].includes(id)).map(row => {
+    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener">Snakify '+row.chapter+' · '+esc(row.chapterTitle)+'</a>';
+    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener">'+esc(row.problem)+' ↗</a>';
+    return '<aside class="snakify"><div>'+chapter+problem+'</div>'+
+      (field==='questions' ? '<p>'+esc(row.why)+'</p>' : '')+'</aside>';
+  }).join('');
+}
+function saveReveals() {
+  reveals.set(index, Array.from(slide.querySelectorAll('details'), d=>d.open));
+}
 function renderSlide() {
   const s = slides[index];
-  $('#slide').className = 'slide' + (s.kind ? ' ' + s.kind : '');
-  $('#slide').innerHTML = `<div class="eyebrow">${s.tag}</div>${s.kind === 'dark' ? '' : `<h2>${s.title}</h2>`}${s.html}<div class="foot"><span>AP CSP · ${s.code}</span><span>${s.time} &nbsp; / &nbsp; ${String(index+1).padStart(2,'0')}</span></div>`;
-  $('#counter').textContent = `${index+1} / ${slides.length}`;
+  slide.className = index===0 ? 'slide opening' : 'slide';
+  const title = s.kind==='opening' ? '' : '<h2>'+esc(s.title)+'</h2>';
+  slide.innerHTML = title+s.html+practiceLinks('slides',index+1);
+  $('#counter').textContent = (index+1)+' / '+slides.length;
   $('#jump').value = index;
-  $('#previous').disabled = index === 0;
-  $('#next').disabled = index === slides.length-1;
-  $('#progress').style.width = `${(index+1)/slides.length*100}%`;
+  $('#previous').disabled = index===0;
+  $('#next').disabled = index===slides.length-1;
+  $('#code').textContent = s.code;
+  $('#timing').textContent = s.time;
+  $('#note-tag').textContent = s.tag+' · '+s.time;
   $('#note-text').textContent = s.note;
-  $('#slide').querySelectorAll('details').forEach((d,i) => d.open = reveals.get(index)?.[i] || false);
+  if (/ORIGINAL|AP.STYLE|SELECT TWO|MULTIPLE CHOICE|INVESTIGATE/i.test(s.tag)) {
+    const label = document.createElement('div');
+    label.className = 'task-type';
+    label.textContent = s.tag;
+    slide.prepend(label);
+  }
+  slide.querySelectorAll('details').forEach((d,i)=>d.open=reveals.get(index)?.[i]||false);
+  slide.querySelectorAll('pre.code').forEach(block=>{
+    if(block.children.length) return;
+    block.innerHTML=esc(block.textContent).replace(/\b(FOR EACH|IF|ELSE|REPEAT|TIMES|UNTIL|IN|RETURN|PROCEDURE|MOD|AND|OR|NOT|DISPLAY|INPUT|APPEND|INSERT|REMOVE|LENGTH|RANDOM)\b/g,'<strong>$1</strong>');
+  });
+  slide.querySelectorAll('figure svg').forEach(svg=>{
+    const {width,height}=svg.viewBox.baseVal;
+    if (!width) return;
+    const fonts=Array.from(svg.querySelectorAll('text[font-size]'),t=>parseFloat(t.getAttribute('font-size'))).filter(n=>n>0);
+    const minFont=fonts.length ? Math.min(...fonts) : 22;
+    svg.style.setProperty('--diagram-min',Math.ceil(width*14/minFont)+'px');
+    if(width<=500 || height/width>.55) svg.closest('figure').classList.add('compact');
+  });
   if ($('#bits')) renderBits();
+  if (typeof mountSlideDemo==='function') mountSlideDemo(lessonId,index+1,slide);
   fit();
 }
-function updateHash() { history.replaceState(null,'',currentView === 'slides' ? `#slide-${index+1}` : `#${currentView}`); }
-function go(n) { saveReveals(); index=Math.max(0,Math.min(slides.length-1,n)); renderSlide(); updateHash(); }
-function setView(v) {
-  currentView=v;
-  for (const name of ['slides','homework','guide']) {
-    $(`#${name}-view`).hidden = name !== v;
-    const b=$(`[data-view="${name}"]`);
-    b.classList.toggle('active',name === v);
-    b.setAttribute('aria-pressed',String(name === v));
+function go(n) {
+  saveReveals();
+  index=Math.max(0,Math.min(slides.length-1,n));
+  renderSlide();
+  history.replaceState(null,'','#slide-'+(index+1));
+  if(presenting()) deck.scrollTop=0;
+  else window.scrollTo(0,0);
+}
+function setView(name, target) {
+  if(name!=='slides' && presenting()) toggleFullscreen();
+  currentView=name;
+  for (const key of ['slides','homework','guide']) {
+    $('#'+key+'-view').hidden = name!==key;
+    $('[data-view="'+key+'"]').setAttribute('aria-pressed',String(name===key));
   }
+  const hash = target ? target.id : name==='slides' ? 'slide-'+(index+1) : name;
+  history.replaceState(null,'','#'+hash);
   window.scrollTo(0,0);
-  if(v === 'slides') fit();
-  updateHash();
+  if(name==='slides') fit();
+  if(target) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+}
+function route() {
+  const hash=location.hash.slice(1);
+  if(hash==='guide') return setView('guide');
+  if(/^homework(-Q\d+)?$/.test(hash)) return setView('homework',document.getElementById(hash));
+  const match=hash.match(/^slide-(\d+)$/);
+  if(match) go(Number(match[1])-1);
+  setView('slides');
 }
 function renderBits() {
   const weights=[128,64,32,16,8,4,2,1];
@@ -60,35 +123,57 @@ function formatValue(a) {
   return a;
 }
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details></article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
 }
 function toggleNotes() {
+  if(presenting()) return;
   notesVisible=!notesVisible;
   $('#notes').hidden=!notesVisible;
   $('#notes-toggle').setAttribute('aria-pressed',String(notesVisible));
+  if(notesVisible) $('#notes').scrollIntoView({block:'nearest'});
 }
-$('#jump').innerHTML=slides.map((s,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${s.title}</option>`).join('');
-$('#jump').onchange=e=>go(Number(e.target.value));
+async function toggleFullscreen() {
+  if (document.fullscreenElement===deck) await document.exitFullscreen();
+  else if (deck.hasAttribute('data-window-mode')) deck.removeAttribute('data-window-mode');
+  else {
+    try { await deck.requestFullscreen(); }
+    catch { deck.setAttribute('data-window-mode',''); }
+  }
+  fit();
+}
+$('#lesson-picker').onchange=e=>{location.href=e.target.value;};
+$('#jump').innerHTML=slides.map((s,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+esc(s.title)+'</option>').join('');
+$('#jump').onchange=e=>{go(Number(e.target.value));e.target.blur();};
 $('#previous').onclick=()=>go(index-1);
 $('#next').onclick=()=>go(index+1);
 $('#notes-toggle').onclick=toggleNotes;
 $('#reading-toggle').onclick=()=>{
   const state=document.body.classList.toggle('reading');
-  $('#reading-toggle').setAttribute('aria-pressed',String(state));fit();
+  $('#reading-toggle').setAttribute('aria-pressed',String(state));
+  fit();
 };
-$('#fullscreen').onclick=async()=>{
-  try {if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen();}
-  catch {$('#fullscreen').textContent='Use browser fullscreen';}
-};
+$('#fullscreen').onclick=toggleFullscreen;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+window.addEventListener('hashchange',route);
 window.addEventListener('resize',fit);
+document.addEventListener('fullscreenchange',fit);
+new ResizeObserver(fit).observe(slide);
+slide.addEventListener('toggle',fit,true);
 document.addEventListener('keydown',e=>{
-  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
-  if(e.key.toLowerCase()==='n'){e.preventDefault();toggleNotes();return;}
-  if(e.target.closest('button,summary,a'))return;
-  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1);}
-  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1);}
+  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(key==='escape' && deck.hasAttribute('data-window-mode')) return toggleFullscreen();
+  if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+  if(key==='n' && !e.repeat) {e.preventDefault();toggleNotes();return;}
+  if(key==='f' && !e.repeat) {e.preventDefault();toggleFullscreen();return;}
+  if(key===' ' && e.target.closest('button,summary,a'))return;
+  if(e.target.closest('figure.wide') && ['arrowleft','arrowright'].includes(key))return;
+  if(['arrowright','pagedown',' '].includes(key)){e.preventDefault();go(index+1);}
+  if(['arrowleft','pageup'].includes(key)){e.preventDefault();go(index-1);}
 });
+$('#questions').addEventListener('toggle',()=>{
+  $('#all-answers').textContent=$('#questions details:not([open])')?'Show all answers':'Hide all answers';
+},true);
 $('#all-answers').onclick=()=>{
   const ds=[...$('#questions').querySelectorAll('details')];
   const show=!ds.every(d=>d.open);ds.forEach(d=>d.open=show);
@@ -110,8 +195,5 @@ window.addEventListener('afterprint',()=>{
 $('#print-student').onclick=()=>printSheet(false);
 $('#print-key').onclick=()=>printSheet(true);
 renderHomework();
-const match=location.hash.match(/^#slide-(\d+)$/);
-if(match)index=Math.max(0,Math.min(slides.length-1,Number(match[1])-1));
 renderSlide();
-if(location.hash==='#homework')setView('homework');
-else if(location.hash==='#guide')setView('guide');
+route();
