@@ -21,10 +21,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
-from reportlab.platypus import (
-    BaseDocTemplate, Frame, KeepTogether, PageTemplate,
-    Paragraph, Spacer,
-)
+from reportlab.platypus import Paragraph
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,8 +91,7 @@ def footer(c, page, total, key=False):
     c.drawRightString(PAGE_W - MARGIN, 23, f"{page} / {total}")
 
 
-# Student layout uses the full printable A4 area. Other worksheets and the
-# marking guide keep the shared dimensions above.
+# Student pages use tighter margins than the other course worksheets.
 PAD = 32
 BODY = PAGE_W - 2*PAD
 GAP = 21
@@ -415,62 +411,218 @@ def build_student(data,destination):
     return spaces
 
 
-class NumberedCanvas(canvas.Canvas):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self._saved_pages = []
+# Teacher pages put the key in reading order across the top. Each written
+# answer shares a row with its four independently scored criteria.
+KEY_PAD = 27
+KEY_BODY = PAGE_W - 2 * KEY_PAD
+KEY_NUM = 24
+KEY_GAP = 16
+CHECK = 11.5
+KEY_END = 38
+KEY_TOP = PAGE_H - 85
+KEY_BAND = 24
+CHOICE_PAD = 6
+WRITTEN_PAD = 8
+CRITERION_GAP = 1.15
+KEY_TINT = colors.HexColor("#EAF2F4")
 
-    def showPage(self):
-        self._saved_pages.append(dict(self.__dict__))
-        self._startPage()
 
-    def save(self):
-        count = len(self._saved_pages)
-        for state in self._saved_pages:
-            self.__dict__.update(state)
-            footer(self, self._pageNumber, count, key=True)
-            super().showPage()
-        super().save()
+def key_answer(text, width, size, mono):
+    """Measure prose, indented pseudocode and test results separately."""
+    parts = []
+    if "\n" in text:
+        # A subpart may start directly after a sentence on the same line.
+        text = re.sub(r" (?=\([a-d]\) \w+ ← )", "\n", text)
+    for raw in text.splitlines():
+        code = "\n" in text and (
+            CODE.match(re.sub(r"^\([a-d]\) ", "", raw))
+            or re.match(r"^\s*(?:APPEND|MOVE_FORWARD|ROTATE_LEFT)\(", raw)
+        )
+        if code:
+            advance = pdfmetrics.stringWidth(raw, mono, 1)
+            pt = min(max(size * .98, 9), (width - 1) / advance)
+            if pt < 9:
+                return None
+            part = wrapped(raw, width, pt, size * 1.14, NAVY, mono)
+            if part.height > size * 1.14 + .01:
+                return None
+        else:
+            part = wrapped(raw, width, size, size * 1.16, NAVY)
+        parts.append(part)
+    return parts
+
+
+def key_rows(questions, size, left, mono):
+    width = KEY_BODY - KEY_NUM - left - KEY_GAP - CHECK
+    rows = []
+    for q in questions:
+        answer = key_answer(q["answer"], left, size, mono)
+        if answer is None:
+            return None
+        criteria = [wrapped(r["criterion"], width, size, size * 1.16)
+                    for r in q["rubric"]]
+        a = sum(p.height for p in answer)
+        b = sum(p.height for p in criteria) + (len(criteria) - 1) * CRITERION_GAP
+        # Line up subparts vertically when the scoring column allows it.
+        if "\n" not in q["answer"] and "(b)" in q["answer"]:
+            parts = re.split(r" (?=\([a-d]\) )", q["answer"])
+            separate = [wrapped(s, left, size, size * 1.16, NAVY) for s in parts]
+            if sum(p.height for p in separate) <= max(a, b):
+                answer = separate
+        rows.append((q["id"], answer, criteria, max(a, b)))
+    return rows
+
+
+def key_choices(questions, size, columns):
+    width = (KEY_BODY + KEY_GAP) / columns - KEY_GAP - KEY_NUM
+    cells = [(q["id"], wrapped(q["explanation"], width, size, size * 1.16))
+             for q in questions]
+    rows = [cells[i:i + columns] for i in range(0, len(cells), columns)]
+    return [(row, max(p.height for _, p in row)) for row in rows]
+
+
+def key_plan(questions):
+    """Prefer one legible page. Split dense lessons only between questions."""
+    mono = code_font()
+    capacity = KEY_TOP - KEY_END - KEY_BAND
+    candidates = []
+    for size in (11, 10.8, 10.6, 10.4, 10.2, 10, 9.8, 9.6, 9.4, 9.2, 9):
+        choices = [key_choices(questions[:6], size, n) for n in (2, 1)]
+        for left in range(168, 241, 3):
+            written = key_rows(questions[6:], size, left, mono)
+            if written is None:
+                continue
+            for mc in choices:
+                height = sum(h + CHOICE_PAD for _, h in mc)
+                height += sum(r[-1] + WRITTEN_PAD for r in written)
+                if height <= capacity:
+                    # Leave breathing room around the rules, and avoid a
+                    # narrow answer column just to gain a fraction of a point.
+                    cost = .55 * abs(left - 205) + max(0, height - capacity + 23)
+                    cost += 32 * (11 - size) + (11 if len(mc) == 6 else 0)
+                    candidates.append((cost, size, left, mc, written))
+        if candidates and min(c[0] for c in candidates) <= 32 * (11.2 - size):
+            break
+    if candidates:
+        _, size, left, mc, written = min(candidates, key=lambda x: x[0])
+        return size, left, [(mc, written)]
+
+    # Match the question numbers and the two column positions across sides.
+    for size in (11.5, 11.2, 11, 10.8, 10.6, 10.4, 10.2, 10):
+        choices = key_choices(questions[:6], size, 2)
+        ch = sum(h + 14 for _, h in choices)
+        options = []
+        for left in range(190, 246, 5):
+            written = key_rows(questions[6:], size, left, mono)
+            if written is None:
+                continue
+            for split in (1, 2, 3):
+                first = ch + sum(r[-1] + 17 for r in written[:split])
+                back = sum(r[-1] + 17 for r in written[split:])
+                if first <= capacity and back <= capacity + KEY_BAND:
+                    cost = abs(first - back + KEY_BAND) + .6 * abs(left - 215)
+                    options.append((cost, left, written, split))
+        if options:
+            _, left, written, split = min(options, key=lambda x: x[0])
+            return size, left, [(choices, written[:split]), ([], written[split:])]
+    raise ValueError(f"Teacher key for {LESSON_LABEL} needs a new layout")
+
+
+def key_header(c, data, show_choices):
+    right = PAGE_W - KEY_PAD
+    label(c, 'AP CSP    /    TEACHER KEY  ' + LESSON_LABEL.split()[-1],
+          KEY_PAD, PAGE_H - 31, 9.2, True, TEAL)
+    label(c, LESSON_TITLE, KEY_PAD, PAGE_H - 52, 17.5, True, NAVY)
+    label(c, f"{data['totalMarks']} marks", right, PAGE_H - 31, 9.4, True, NAVY, True)
+    if not show_choices:
+        label(c, 'Written responses continued', right, PAGE_H - 51, 9.4, False, MUTED, True)
+        return KEY_TOP + KEY_BAND
+    label(c, '1 mark each. For Q5, accept only the exact pair.',
+          right, PAGE_H - 51, 9.1, False, MUTED, True)
+    c.setFillColor(KEY_TINT)
+    c.rect(KEY_PAD, KEY_TOP, KEY_BODY, KEY_BAND, stroke=0, fill=1)
+    for i, q in enumerate(data["questions"][:6]):
+        x = KEY_PAD + i * KEY_BODY / 6
+        if i:
+            rule(c, x, KEY_TOP + 5, x, LIGHT, .45, KEY_TOP + 20)
+        label(c, q['id'], x + 9, KEY_TOP + 8.5, 9.4, True, MUTED)
+        label(c, q['answer'], x + 32, KEY_TOP + 7.5, 12, True, TEAL)
+    return KEY_TOP
+
+
+def draw_key_choices(c, rows, y, size, padding):
+    for i, (row, height) in enumerate(rows):
+        if i:
+            rule(c, KEY_PAD, y, PAGE_W - KEY_PAD, LIGHT)
+        top = y - padding / 2
+        for col, (number, p) in enumerate(row):
+            x = KEY_PAD + col * (KEY_BODY + KEY_GAP) / 2
+            label(c, number, x, top - size, size, True, TEAL)
+            p.drawOn(c, x + KEY_NUM, top - p.height)
+        if len(row) == 2:
+            rule(c, PAGE_W / 2, top, PAGE_W / 2, LIGHT, .4, top - height)
+        y -= height + padding
+    return y
+
+
+def draw_key_written(c, rows, y, left, size, padding):
+    divider = KEY_PAD + KEY_NUM + left + KEY_GAP / 2
+    right = divider + KEY_GAP / 2
+    rule(c, KEY_PAD, y, PAGE_W - KEY_PAD, NAVY, 1)
+    label(c, 'Model answer', KEY_PAD, y - 16, 11.3, True, NAVY)
+    label(c, 'Scoring criteria', right, y - 16, 11.3, True, NAVY)
+    label(c, '4 marks per question  /  1 per box', PAGE_W - KEY_PAD, y - 15.5, 9.4, False, MUTED, True)
+    y -= KEY_BAND
+    for number, answer, criteria, height in rows:
+        rule(c, KEY_PAD, y, PAGE_W - KEY_PAD)
+        top = y - padding / 2
+        label(c, number, KEY_PAD, top - size, size, True, TEAL)
+        cursor = top
+        for p in answer:
+            cursor -= p.height
+            p.drawOn(c, KEY_PAD + KEY_NUM, cursor)
+        rule(c, divider, top, divider, LIGHT, .4, top - height)
+        cursor = top
+        gap = min(4.5, (height - sum(p.height for p in criteria)) / (len(criteria) - 1))
+        for p in criteria:
+            c.setStrokeColor(MUTED)
+            c.setLineWidth(.6)
+            c.rect(right, cursor - size + .1, 7.4, 7.4)
+            cursor -= p.height
+            p.drawOn(c, right + CHECK, cursor)
+            cursor -= gap
+        y -= height + padding
+    return y
 
 
 def build_key(data, destination):
-    doc = BaseDocTemplate(str(destination), pagesize=A4, leftMargin=MARGIN,
-                          rightMargin=MARGIN, topMargin=MARGIN, bottomMargin=51,
-                          title=f"AP CSP {LESSON_LABEL} - Teacher Answer Key", author="Teacher-created AP-style practice")
-    frame = Frame(MARGIN, 51, CONTENT_W, PAGE_H - MARGIN - 51,
-                  leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-    doc.addPageTemplates(PageTemplate(id="normal", frames=frame))
-    heading = style("key-heading", size=14.3, leading=18, spaceAfter=6)
-    heading.fontName = "CSP-Bold"
-    subhead = style("key-subhead", size=11, leading=14, spaceBefore=8, spaceAfter=6)
-    subhead.fontName = "CSP-Bold"
-    body = style("key-body", size=9.5, leading=12.5, spaceAfter=4)
-    small = style("key-small", size=8.8, leading=11.5, spaceAfter=6)
-    story = [
-        Paragraph(f"AP CSP | {LESSON_LABEL}: {LESSON_TITLE}", heading),
-        Paragraph("Teacher answer key and marking guide", subhead),
-        Paragraph(markup(f"{data['totalMarks']} teacher marks. Original AP-style practice; this worksheet does not predict an AP score."), small),
-        Paragraph("Award each written-response point independently. Accept equivalent correct wording and valid alternative methods. For Q5, award its one mark only for both correct choices and no others.", small),
-        Paragraph("Questions 1-6 | 1 mark each", subhead),
-    ]
-    for q in data["questions"][:6]:
-        block = [
-            Paragraph(f"<b>{escape(q['id'])}. Answer: {markup(q['answer'])}</b>", body),
-            Paragraph(markup(q["explanation"]), body),
-            Spacer(1, 6),
-        ]
-        story.append(KeepTogether(block))
-    story += [Paragraph("Written-response answers | Questions 7-12", subhead)]
-    for q in data["questions"][6:]:
-        block = [Paragraph(f"<b>{escape(q['id'])}. {q['marks']} marks</b>", body)]
-        block.append(Paragraph(f"<b>Answer:</b> {markup(q['answer'])}", body))
-        # The worked answer plus point-by-point rubric is complete for marking.
-        # Longer teaching explanations remain available in the shared source.
-        for item in q.get("rubric", []):
-            block.append(Paragraph(f"<b>{item['marks']} mark:</b> {markup(item['criterion'])}", body))
-        block.append(Spacer(1, 7))
-        story.append(KeepTogether(block))
-    doc.build(story, canvasmaker=NumberedCanvas)
+    qs = data["questions"]
+    assert len(qs) == 12 and all(q["marks"] == 1 for q in qs[:6])
+    assert [q["id"] for q in qs[:6] if q["type"] == "multi"] == ["Q5"]
+    assert all(q["marks"] == 4 and len(q["rubric"]) == 4 and
+               all(r["marks"] == 1 for r in q["rubric"]) for q in qs[6:])
+    size, left, pages = key_plan(qs)
+    c = canvas.Canvas(str(destination), pagesize=A4, pageCompression=1, invariant=True)
+    c.setTitle(f"AP CSP {LESSON_LABEL} - {LESSON_TITLE} - Teacher Answer Key")
+    c.setAuthor('Teacher-created AP-style practice')
+    for page, (choices, written) in enumerate(pages, 1):
+        y = key_header(c, data, bool(choices))
+        spare = y - KEY_END - KEY_BAND
+        spare -= sum(h + CHOICE_PAD for _, h in choices)
+        spare -= sum(r[-1] + WRITTEN_PAD for r in written)
+        assert spare >= -.01
+        extra = spare / (.8 * len(choices) + len(written))
+        y = draw_key_choices(c, choices, y, size, CHOICE_PAD + .8 * extra)
+        end = draw_key_written(c, written, y, left, size, WRITTEN_PAD + extra)
+        assert abs(end - KEY_END) < .01
+        rule(c, KEY_PAD, 34, PAGE_W - KEY_PAD, NAVY, .7)
+        note = 'Score each criterion independently. Accept equivalent wording and valid alternative methods.'
+        label(c, note, KEY_PAD, 21, 8.5, False, MUTED)
+        label(c, 'Classroom marks only', PAGE_W - KEY_PAD - 39, 21, 8.5, False, MUTED, True)
+        label(c, f'{page} / {len(pages)}', PAGE_W - KEY_PAD, 21, 8.7, True, NAVY, True)
+        c.showPage()
+    c.save()
+    return size, left, len(pages)
 
 
 def main():
