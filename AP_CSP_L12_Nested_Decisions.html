@@ -22,7 +22,7 @@ li::marker {color:var(--accent);font-weight:600}
 li+li {margin-top:.32em}
 strong,b {font-weight:600}
 .appbar,#slides-view {width:var(--width);margin:auto}
-.appbar,.tabs,.reader-options,.pager,.sheet-tools,.homework-heading,.qhead,.demo-bottom,.snakify>div {
+.appbar,.tabs,.pager,.sheet-tools,.homework-heading,.qhead,.demo-bottom,.snakify {
   display:flex;align-items:center;gap:1.4em;
 }
 .appbar {min-height:65px;border-bottom:1px solid var(--hairline);font-size:15px}
@@ -31,22 +31,41 @@ strong,b {font-weight:600}
 #lesson-picker {min-width:0;width:min(31vw,340px);text-overflow:ellipsis;color:var(--subtle);min-height:42px}
 .tabs {margin-left:auto;align-self:stretch;white-space:nowrap}
 .tabs>* {color:var(--subtle);padding:0 .05em}
-.tabs button {height:100%;border-bottom:2px solid transparent;padding-top:2px}
-.tabs button[aria-pressed=true] {color:var(--accent);border-color:currentColor;font-weight:600}
-.tabs a {color:var(--teal)}
+.tabs>button {height:100%;border-bottom:2px solid transparent;padding-top:2px}
+.tabs>button[aria-pressed=true] {color:var(--accent);border-color:currentColor;font-weight:600}
+.tabs>a {color:var(--teal)}
+.icon {width:40px;height:40px;display:grid;place-items:center;line-height:1;color:var(--subtle)}
+.icon:hover,.icon[aria-pressed=true],.menu[open]>summary {color:var(--accent)}
+.icon svg {width:21px;height:21px}
+button.icon svg {stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.menu {position:relative}
+.menu>summary {list-style:none}
+.menu>summary::-webkit-details-marker {display:none}
+.menu-panel {position:absolute;z-index:5;top:calc(100% + 5px);right:0;
+  width:min(230px,85vw);max-height:min(58dvh,440px);overflow:auto;
+  padding:.4em;background:#fff;border:1px solid var(--hairline);border-radius:10px;
+  box-shadow:0 6px 22px #172d5412;font-size:15px;line-height:1.35;white-space:normal}
+.menu-panel :is(a,button),.references summary {display:flex;align-items:center;width:100%;min-height:42px;
+  padding:.5em .75em;text-align:left;color:var(--type);border-radius:6px}
+.menu-panel :is(a,button,summary):hover {background:#f4f6fb;text-decoration:none;color:var(--accent)}
+.menu-panel button[aria-pressed=true] {color:var(--accent);font-weight:550}
+.menu-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto}
+.references summary::after,#print-menu summary::after {content:"";width:.4em;height:.4em;transform:rotate(45deg);
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:-.22em 0 0 auto}
+.references[open] summary::after,#print-menu[open] summary::after {transform:rotate(225deg);margin-top:.22em}
+.references p {padding:.6em .85em;color:var(--subtle);font-size:.9em}
+.references p a {display:inline;padding:0;color:var(--accent)}
 #deck {container-type:inline-size;background:white}
-.viewport {display:flex;align-items:center;min-height:clamp(370px,100dvh - 216px,660px);padding:2.4rem 0}
+.viewport {display:flex;align-items:center;min-height:clamp(370px,100dvh - 137px,760px);padding:2.4rem 0}
 .slide {width:100%;min-width:0;line-height:1.4;font-size:clamp(19px,2.08cqi,32px);overflow-wrap:anywhere}
 .slide h1,.opening h2 {font-size:2.08em;letter-spacing:-.034em}
 .slide h2 {font-size:1.72em}
 .slide h3 {font-size:1.1em}
 .slide :is(h1,h2)+* {margin-top:.9em}
 .slide>:not(:first-child),.slide :is(.columns,.visual-row)>div>*+* {margin-top:.72em}
-.slide .task-type {font-size:max(.56em,13px);font-weight:600;color:var(--warm);letter-spacing:.05em}
-.slide .task-type+h2 {margin-top:.32em}
 .slide .prompt,.opening .big {color:var(--teal);font-size:1.18em;line-height:1.34;text-wrap:pretty}
 .opening .visual {margin-top:1.25em}
-.slide .zh,.small,figcaption,.sub,.subtitle,.references {color:var(--subtle)}
+.slide .zh,.small,figcaption,.sub {color:var(--subtle)}
 .slide .zh,.slide .small,.visual-note {font-size:.87em}
 .slide .lead,.equation {font-size:1.12em}
 .slide strong,.concept-card h3 {color:var(--accent)}
@@ -87,30 +106,23 @@ th {color:var(--heading);font-weight:600;border-bottom-color:#a9b6ce}
 .bit-controls button[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
 .demo-bottom {gap:1em;flex-wrap:wrap}
 #bit-value {color:var(--teal);font-size:1.2em}
-.snakify {font-size:max(.78em,15px);line-height:1.4}
-.snakify>div {flex-wrap:wrap;gap:.25em 1.25em}
+.snakify {font-size:max(.76em,15px);line-height:1.4;flex-wrap:wrap;gap:.25em .65em}
 .snakify a:first-child {color:var(--teal)}
-.snakify a:last-child {font-weight:550}
-.snakify p {margin-top:.22em;color:var(--subtle)}
+.snakify a:first-child::after {content:"/";margin-left:.65em;color:#a5afbf}
+.snakify a:last-child {font-weight:500}
 /* Keep projection controls out of the teaching material. */
 .toolbar {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1em;
   min-height:60px;border-top:1px solid var(--hairline);font-size:15px;flex-shrink:0}
-.reference {color:var(--subtle);font-size:13px;line-height:1.4;display:flex;gap:.12em .8em;flex-wrap:wrap}
-#timing {font-variant-numeric:tabular-nums;white-space:nowrap}
 .pager {gap:.6em}
 .pager button {font-size:30px;width:42px;line-height:1}
 .position {position:relative;display:flex;gap:.65em;align-items:center;height:40px;font-variant-numeric:tabular-nums}
 .position::after {content:"";border:solid var(--subtle);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:5px;height:5px;margin-top:-3px}
 #jump {position:absolute;inset:0;opacity:0;width:100%;height:100%}
-#fullscreen {justify-self:end;white-space:nowrap}
-.reader-options,.sheet-tools {font-size:15px;flex-wrap:wrap;gap:.3em 1.55em}
-.reader-options>* {color:var(--subtle)}
-.reader-options [aria-pressed=true] {color:var(--accent);font-weight:600}
-#notes {margin:1em 0;max-width:52em;line-height:1.8}
-#notes h3 {margin-bottom:.4em;font-size:1em}
-.references {font-size:14px;margin:.65em 0 2.5em}
-.references summary {color:inherit}
-.references p {margin-top:.6em}
+#fullscreen {justify-self:end}
+#fullscreen[aria-pressed=false] path:last-child,#fullscreen[aria-pressed=true] path:first-child {display:none}
+#deck:is(:fullscreen,[data-window-mode]) #notes-toggle {visibility:hidden}
+#notes {margin:1em 0 2em;max-width:52em;line-height:1.8}
+#notes h3 {margin-bottom:.4em;font-size:.9em}
 .reading #deck:not(:fullscreen,[data-window-mode]) .slide {font-size:clamp(21px,2.48cqi,30px);line-height:1.55}
 #deck:is(:fullscreen,[data-window-mode]) {position:fixed;inset:0;width:100%;height:100dvh;display:flex;flex-direction:column;
   padding-inline:6vw;overflow:auto;z-index:10;background:white}
@@ -124,14 +136,14 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
 .sheet h1 {font-size:clamp(28px,3.4vw,43px)}
 .sheet :is(h2,h3) {margin:1.4em 0 .6em}
 .sheet :is(p,ul,ol,pre,table) {margin-top:.72em}
-.sheet .tagline,.homework-heading span {color:var(--teal);font-size:.95em;font-weight:550;margin-bottom:.5em}
+.sheet .tagline {color:var(--teal);font-weight:550;margin-bottom:.5em}
 .homework-heading,.qhead {justify-content:space-between;gap:.35em;flex-wrap:wrap}
-.homework-heading span {margin-bottom:0}
-.sheet .subtitle {font-size:1.2em;margin:.3em 0 .7em}
-.sheet-tools {border-bottom:1px solid var(--hairline);padding-bottom:.5em}
-.sheet-tools a {color:var(--teal)}
-.instructions,.practice-note,.sheet .sub {font-size:.92em}
-.practice-note {color:var(--subtle)}
+.homework-heading h1 span {display:none}
+.sheet-tools {font-size:15px;gap:1.4em}
+#all-answers {color:var(--subtle)}
+#print-menu>summary {display:flex;align-items:center;gap:.7em;min-height:40px}
+.sheet .marks {color:var(--teal);font-size:.92em;margin-top:.45em}
+.instructions,.sheet .sub {font-size:.92em;color:var(--subtle)}
 .question {padding:1.35em 0;border-top:1px solid var(--hairline);scroll-margin-top:1em}
 #questions {margin-top:1.3em}
 .question:focus {outline:0}
@@ -141,7 +153,7 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
 .question>p,.hw-options span,.hw-answer :is(b,p) {white-space:pre-wrap}
 .hw-options>div {display:flex;gap:.8em;margin:.35em 0}
 .hw-options b {color:var(--accent)}
-.question details,.question .snakify {margin-top:.8em}
+.question details,.question .snakify {margin-top:.7em}
 .hw-answer p {margin-top:.3em}
 .question summary {font-size:.94em}
 .working {display:none}
@@ -149,7 +161,8 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   .appbar {flex-wrap:wrap;gap:0 1.2em;padding-top:.6em}
   #lesson-picker {flex:1}
   .tabs {width:100%;margin-left:0}
-  .tabs button {height:46px}
+  .tabs>button {height:46px}
+  #lesson-menu {margin-left:auto}
   .toolbar {min-height:56px}
   .visual svg {min-width:var(--diagram-min,0)}
   .opening .visual.compact svg {min-width:0}
@@ -157,7 +170,7 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
     margin-top:.45em;color:var(--subtle);font-size:13px;text-align:center}
 }
 @media (max-width:720px) {
-  .tabs {justify-content:space-between;gap:.55em;font-size:clamp(13px,3.6vw,15px)}
+  .tabs {gap:clamp(12px,5vw,24px);font-size:clamp(13px,3.8vw,15px)}
   .tabs>* {padding-inline:0}
   .viewport {min-height:0;display:block;padding:1.65rem 0;flex:1}
   .slide h1,.opening h2 {font-size:1.8em}
@@ -174,11 +187,12 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   .bit-controls label {font-size:14px}
   .bit-controls button {font-size:21px}
   .demo-bottom {gap:.25em .95em;font-size:16px}
-  .toolbar {grid-template-columns:1fr auto;gap:.15em .5em;padding:.55em 0;font-size:14px}
-  .reference {grid-column:1/-1;justify-content:space-between;font-size:12px}
+  .toolbar {gap:.4em;font-size:14px}
   .pager {gap:.35em}
   .pager button {width:32px}
-  .reader-options,.sheet-tools {gap:.2em 1em;font-size:14px}
+  .sheet-tools {gap:1em;font-size:14px;margin-left:auto}
+  .homework-heading {align-items:flex-start}
+  .homework-heading h1 {font-size:28px}
   .sheet {margin-top:1.75em}
   #deck:is(:fullscreen,[data-window-mode]) {padding-inline:5vw}
 }
@@ -186,10 +200,11 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   @page {margin:12mm}
   :root {font:10.5pt/1.28 Arial,sans-serif}
   * {background:white!important;color:black!important;box-shadow:none!important}
-  .appbar,.reader-options,.toolbar,.references,.notes,.sheet-tools,.practice-note,.snakify,.question summary,
+  .appbar,.toolbar,.notes,.sheet-tools,.snakify,.question summary,
   body:not(.print-answers) .question details {display:none!important}
   .sheet,#slides-view {width:100%;margin:0}
   .sheet h1 {font-size:16pt}
+  .homework-heading h1 span {display:inline}
   .sheet :is(p,ul,ol,pre,table),.hw-options>div {margin-top:.25em}
   .question {padding:.55em 0;break-inside:avoid}
   .working {display:block;margin-top:.6em}
@@ -209,7 +224,23 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
     <button data-view="slides" aria-pressed="true">Slides</button>
     <button data-view="homework" aria-pressed="false">Homework</button>
 <a href="Snakify_Practice.html#L12">Snakify</a>
-    <button data-view="guide" aria-pressed="false">Teacher Guide</button>
+    <details class="menu" id="lesson-menu">
+      <summary class="icon" title="More options" aria-label="More options">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/></svg>
+      </summary>
+      <div class="menu-panel">
+        <button data-view="guide" aria-pressed="false">Teacher guide</button>
+        <button id="reading-toggle" aria-pressed="false">Reading view</button>
+        <a href="Chapter_3_Programming_Lab.html">Lab</a>
+        <a href="Chapter_3.html">Chapter 3</a>
+        <details class="references">
+          <summary>References</summary>
+          <p>Course and Exam Description · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=82" target="_blank" rel="noopener">3.7 Nested Conditionals</a></p>
+          <a href="Course_Audit.html#coverage">Course coverage</a>
+          <a href="Official_Exam_Resources.html">Official questions</a>
+        </details>
+      </div>
+    </details>
   </nav>
 </header>
 <main>
@@ -217,36 +248,41 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   <div id="deck">
     <div class="viewport"><article class="slide" id="slide"></article></div>
     <footer class="toolbar">
-      <div class="reference"><span id="code"></span><span id="timing"></span></div>
+      <button id="notes-toggle" class="icon" aria-pressed="false" aria-controls="notes" aria-label="Teacher notes" title="Teacher notes (N)" aria-keyshortcuts="N">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11l-5 5H4zM15 20v-5h5M8 9h8M8 13h3"/></svg>
+      </button>
       <div class="pager">
-        <button id="previous" aria-label="Previous slide">‹</button>
+        <button id="previous" aria-label="Previous slide" title="Previous slide (←)">‹</button>
         <label class="position"><span id="counter" aria-live="polite"></span><select id="jump" aria-label="Go to slide"></select></label>
-        <button id="next" aria-label="Next slide">›</button>
+        <button id="next" aria-label="Next slide" title="Next slide (→)">›</button>
       </div>
-      <button id="fullscreen" aria-pressed="false" title="F">Full screen</button>
+      <button id="fullscreen" class="icon" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" aria-keyshortcuts="F">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg>
+      </button>
     </footer>
   </div>
-  <nav class="reader-options" aria-label="Lesson options">
-    <a href="Chapter_3.html">Chapter 3</a>
-    <a href="Chapter_3_Programming_Lab.html">Lab</a>
-    <button id="notes-toggle" aria-pressed="false" aria-controls="notes" title="N">Teacher notes</button>
-    <button id="reading-toggle" aria-pressed="false">Reading view</button>
-  </nav>
   <aside class="notes" id="notes" lang="zh-CN" hidden>
-    <h3 id="note-tag"></h3><p id="note-text"></p>
+    <h3 id="note-tag" lang="en"></h3><p id="note-text"></p>
   </aside>
-  <details class="references"><summary>Sources and references</summary>
-    <p>Course and Exam Description · <a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=82" target="_blank" rel="noopener">3.7 Nested Conditionals</a></p>
-    <p><a href="Course_Audit.html#coverage">Course coverage</a> · <a href="Official_Exam_Resources.html">Official questions and scoring guides</a></p>
-    <p>Use the arrow keys to change slides, F for full screen and N for teacher notes. Select the page number to jump to a slide.</p>
-  </details>
 </section>
 <section id="homework-view" hidden class="sheet">
-  <div class="homework-heading"><h1>Homework 12</h1><span>30 marks · 40 min</span></div>
-  <p class="subtitle">Nested Decisions</p>
-  <div class="sheet-tools"><button id="all-answers">Show all answers</button><button id="print-student">Print questions</button><button id="print-key">Print with answers</button><a href="output/pdf/AP_CSP_L12_Homework.pdf" target="_blank" rel="noopener">Student PDF</a><a href="output/pdf/AP_CSP_L12_Answer_Key.pdf" target="_blank" rel="noopener">Answer Key PDF</a></div>
-  <p class="sub">Original AP-style practice · Classroom marks</p><p class="instructions">Complete all 12 original questions (30 marks, about 40 minutes). Q5 requires exactly TWO choices. Trace statements in their execution order. Each program statement and each brace occupies its own line. Show reasoning and use the stated valid input range.</p>
-<p class="practice-note">Try the AP question first. For optional Python practice, choose a linked exercise or browse this lesson on <a href="Snakify_Practice.html#L12">Snakify</a>.</p>
+  <div class="homework-heading">
+    <h1>Homework 12<span> · Nested Decisions</span></h1>
+    <div class="sheet-tools">
+      <button id="all-answers">Show answers</button>
+      <details class="menu" id="print-menu">
+        <summary>Print &amp; PDF</summary>
+        <div class="menu-panel">
+          <button id="print-student">Print questions</button>
+          <button id="print-key">Print with answers</button>
+          <a href="output/pdf/AP_CSP_L12_Homework.pdf" target="_blank" rel="noopener">Student PDF</a>
+          <a href="output/pdf/AP_CSP_L12_Answer_Key.pdf" target="_blank" rel="noopener">Answer key PDF</a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <p class="marks">30 marks · 40 min</p>
+  <p class="instructions">Complete all 12 original questions (30 marks, about 40 minutes). Q5 requires exactly TWO choices. Trace statements in their execution order. Each program statement and each brace occupies its own line. Show reasoning and use the stated valid input range.</p>
   <div id="questions"></div>
 </section>
 <section id="guide-view" hidden class="sheet"><div class="tagline">Teacher Guide</div><h1>Lesson 12 · Nested Decisions &amp; Boundary Tests</h1><p class="sub">Chapter 3 · 90 minutes · Preparing for May 2027</p><p><a href="Chapter_3.html">Chapter 3</a> · <a href="Chapter_3_Programming_Lab.html#nested">Programming lab</a></p><h3>Purpose &amp; Scope</h3><p>从一个外层IF和其ELSE中的内层IF实现三个互斥结果。学生能指出哪些条件被执行、ELSE的归属及两个边界的行为；暂不使用循环、列表和自定义过程。</p><h3>Curriculum Alignment</h3><p>Topic 3.7 Nested Conditionals：<strong>AAP-2.I.a / I.b、I.1</strong>，CED印刷75页/PDF82，技能2.B、4.B。复习Topic3.6 AAP-2.G/H；分段规则与路径比较联系AAP-2.L.2、修改联系AAP-2.M.1；测试输入、预期输出与边界联系CRD-2.J.1–3。所有年龄收费标准为教学设定，不是现实政策。</p><p><a href="resources/AP_CSP_Course_and_Exam_Description.pdf#page=82">Local CED: Topic 3.7</a></p><h3>90-minute Teaching Sequence</h3><table><tr><th>Time</th><th>Slides</th><th>Focus</th></tr><tr><td>0–8</td><td>1–3</td><td>提取复习与目标，识别前置误区。</td></tr><tr><td>8–28</td><td>4–8</td><td>图解建立概念，示范当前值与执行路径。</td></tr><tr><td>28–48</td><td>9–13</td><td>比较变式、逐步追踪、独立预测和解释。</td></tr><tr><td>48–55</td><td>14–15</td><td>按要求设计步骤和测试，准备实际编程。</td></tr><tr><td>55–80</td><td>16–20</td><td>25分钟真实编程：预测、编写、运行、测试、修改、同伴核验。</td></tr><tr><td>80–90</td><td>21–23</td><td>选择题辨析、作业说明、退出诊断。</td></tr></table><h3>Lab Contract &amp; Teacher Reference</h3><p>打开本课对应页签。每条语句和每个大括号单独占一行；缩进表现嵌套。输入队列每行放一个 JSON 标量，例如数字 <code>30</code>、布尔值 <code>true</code> 或带双引号的文字。一次运行按 INPUT 调用顺序消耗队列；重置后再做下一测试。数字输入不加引号，假设符合题目范围。程序用 AP 伪代码，不依赖 Python。保留原始版本、预测表与修改后代码，不以工具显示答案代替纸面预测。</p><pre class="code">age ← INPUT()
@@ -288,15 +324,17 @@ function fit() {
   }
   const scale = project && innerWidth > 720 ? Math.min(1,(frame.clientHeight-10)/slide.offsetHeight) : 1;
   slide.style.setProperty('--fit', Math.max(.1,scale));
-  $('#fullscreen').textContent = project ? 'Exit full screen' : 'Full screen';
+  const action = project ? 'Exit full screen' : 'Full screen';
+  $('#fullscreen').title = action+' (F)';
+  $('#fullscreen').setAttribute('aria-label', action);
   $('#fullscreen').setAttribute('aria-pressed',String(project));
 }
 function practiceLinks(field, id) {
   return practice.filter(row => row[field].includes(id)).map(row => {
-    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener">Snakify '+row.chapter+' · '+esc(row.chapterTitle)+'</a>';
-    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener">'+esc(row.problem)+' ↗</a>';
-    return '<aside class="snakify"><div>'+chapter+problem+'</div>'+
-      (field==='questions' ? '<p>'+esc(row.why)+'</p>' : '')+'</aside>';
+    const title = esc('Snakify '+row.chapter+' · '+row.chapterTitle);
+    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener" title="'+title+'" aria-label="'+title+'">Snakify '+row.chapter+'</a>';
+    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener" title="'+esc(row.why)+'">'+esc(row.problem)+' ↗</a>';
+    return '<aside class="snakify">'+chapter+problem+'</aside>';
   }).join('');
 }
 function saveReveals() {
@@ -311,16 +349,8 @@ function renderSlide() {
   $('#jump').value = index;
   $('#previous').disabled = index===0;
   $('#next').disabled = index===slides.length-1;
-  $('#code').textContent = s.code;
-  $('#timing').textContent = s.time;
-  $('#note-tag').textContent = s.tag+' · '+s.time;
+  $('#note-tag').textContent = [s.tag,s.time,s.code].join(' · ');
   $('#note-text').textContent = s.note;
-  if (/ORIGINAL|AP.STYLE|SELECT TWO|MULTIPLE CHOICE|INVESTIGATE/i.test(s.tag)) {
-    const label = document.createElement('div');
-    label.className = 'task-type';
-    label.textContent = s.tag;
-    slide.prepend(label);
-  }
   slide.querySelectorAll('details').forEach((d,i)=>d.open=reveals.get(index)?.[i]||false);
   slide.querySelectorAll('pre.code').forEach(block=>{
     if(block.children.length) return;
@@ -349,6 +379,7 @@ function go(n) {
 function setView(name, target) {
   if(name!=='slides' && presenting()) toggleFullscreen();
   currentView=name;
+  $('#reading-toggle').hidden = name!=='slides';
   for (const key of ['slides','homework','guide']) {
     $('#'+key+'-view').hidden = name!==key;
     $('[data-view="'+key+'"]').setAttribute('aria-pressed',String(name===key));
@@ -392,7 +423,7 @@ function formatValue(a) {
   return a;
 }
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
 }
 function toggleNotes() {
   if(presenting()) return;
@@ -423,14 +454,35 @@ $('#reading-toggle').onclick=()=>{
 };
 $('#fullscreen').onclick=toggleFullscreen;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+// Leave the lesson visible when a user dismisses a disclosure.
+function closeMenu(menu, returnFocus) {
+  menu.open=false;
+  if(returnFocus) menu.querySelector('summary').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+  for(const menu of document.querySelectorAll('.menu[open]')) {
+    if(!menu.contains(e.target)) closeMenu(menu,false);
+    else if(e.target.closest('a,button')) closeMenu(menu,true);
+  }
+});
+document.addEventListener('focusin',e=>{
+  for(const menu of document.querySelectorAll('.menu[open]')) {
+    if(!menu.contains(e.target)) closeMenu(menu,false);
+  }
+});
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',fit);
 document.addEventListener('fullscreenchange',fit);
 new ResizeObserver(fit).observe(slide);
 slide.addEventListener('toggle',fit,true);
 document.addEventListener('keydown',e=>{
-  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=e.key.toLowerCase();
+  const menu=$('.menu[open]');
+  if(menu) {
+    if(key==='escape') closeMenu(menu,true);
+    return;
+  }
+  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(key==='escape' && deck.hasAttribute('data-window-mode')) return toggleFullscreen();
   if(e.target.closest('input,select,textarea,[contenteditable]'))return;
   if(key==='n' && !e.repeat) {e.preventDefault();toggleNotes();return;}
@@ -441,12 +493,12 @@ document.addEventListener('keydown',e=>{
   if(['arrowleft','pageup'].includes(key)){e.preventDefault();go(index-1);}
 });
 $('#questions').addEventListener('toggle',()=>{
-  $('#all-answers').textContent=$('#questions details:not([open])')?'Show all answers':'Hide all answers';
+  $('#all-answers').textContent=$('#questions details:not([open])')?'Show answers':'Hide answers';
 },true);
 $('#all-answers').onclick=()=>{
   const ds=[...$('#questions').querySelectorAll('details')];
   const show=!ds.every(d=>d.open);ds.forEach(d=>d.open=show);
-  $('#all-answers').textContent=show?'Hide all answers':'Show all answers';
+  $('#all-answers').textContent=show?'Hide answers':'Show answers';
 };
 let printRestore=[];
 function printSheet(withAnswers) {

@@ -1,11 +1,263 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP CSP · Chapter 4 Algorithms Lab</title><style>:root{--ink:#193148;--blue:#225a83;--teal:#28766f;--gold:#c69d50;--muted:#607382;--line:#ccd6de;--paper:#fcfcfa}*{box-sizing:border-box}body{margin:0;background:#eef2f4;color:var(--ink);font:16px/1.55 "Helvetica Neue","PingFang SC",Arial,sans-serif}a{color:var(--blue);text-underline-offset:4px}header{background:var(--ink);color:white;padding:18px max(24px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;gap:20px}header a{color:white}main{max-width:1290px;padding:34px 25px 60px;margin:auto}h1{font-size:44px;line-height:1.1;letter-spacing:-.035em;margin:0 0 14px}h2{font-size:24px;line-height:1.25;margin:0 0 14px}h3{font-size:17px;margin:22px 0 10px}p{margin:9px 0 16px}.intro{max-width:970px;color:var(--muted)}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:8px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0}.tabs a{padding:10px 16px;border:1px solid var(--line);background:white;text-decoration:none;font-size:14px;font-weight:600}.tabs a[aria-current]{background:var(--ink);color:white}.panel{background:white;border:1px solid var(--line);padding:25px;min-width:0}.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}.wide{margin-top:22px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}.row select{max-width:100%;flex:1;min-width:160px}button,select,input,textarea{font:inherit;border:1px solid #a6b6c4;border-radius:4px;padding:9px;color:var(--ink);background:white}button{cursor:pointer}button:hover{background:#e9f1f7}button:disabled{opacity:.45;cursor:default}.primary{background:var(--ink);color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}label{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}textarea{width:100%;resize:vertical;font:15px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;background:#f5f8fa;tab-size:2}.code{min-height:380px;white-space:pre}.reflection{font-family:inherit;min-height:96px}.queue{min-height:90px}.hint,figcaption{font-size:13px;color:var(--muted)}.status{padding:13px 16px;background:#eaf2ee;border-left:4px solid var(--teal);overflow-wrap:anywhere;margin:18px 0}.status.error{background:#fff0ed;border-color:#aa4433;color:#793123}.snapshot{background:#f4f7f9;padding:16px;margin:18px 0}.snapshot h3{margin-top:0}.state{font-size:15px;overflow-wrap:anywhere}.state.true{color:#16624d}.state.false{color:#865b12}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f7;padding:16px;max-height:230px;overflow:auto;margin:0;font:16px/1.6 ui-monospace,Consolas,monospace;min-height:55px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #d3dde4;padding:10px 12px;text-align:left;vertical-align:top}th{background:#f2f5f6;font-size:12px}td{overflow-wrap:anywhere}.trace{max-height:430px;overflow:auto}.trace table{min-width:630px}.trace thead{position:sticky;top:0}.trace td{font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}.table-wrap{overflow:auto}details{margin-top:20px}summary{cursor:pointer;font-weight:600}.figure{margin:15px 0;padding:15px;border:1px solid var(--line);background:var(--paper);overflow:auto}.figure svg{display:block;width:100%;height:auto;min-width:520px}.figure.compact svg{min-width:260px;max-width:450px;margin:auto}.figure figcaption{margin-top:8px}.list-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.list-cell{background:#edf4f8;border:1px solid #9bb1c3;text-align:center;min-width:58px;padding:8px;overflow-wrap:anywhere;max-width:160px}.list-cell small{display:block;font-size:11px;color:var(--muted)}.list-cell b{display:block;font-size:19px}.list-cell.current{background:#f5e4bd;border:2px solid #8f641d}.list-cell.discarded{background:#f0f1f2;color:#69747a;border-style:dashed}.list-cell.found{background:#ddf1e8;border:2px solid #28766f}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{background:#f0f4f7;padding:16px}.metric b{display:block;font-size:27px;line-height:1.2;margin-top:7px}.metric small{color:var(--muted)}.check-row{display:flex;gap:10px;flex-wrap:wrap}.check-row label{margin:3px 0;border:1px solid var(--line);padding:7px 10px;font-size:13px}.check-row input{margin-right:6px}.task{border-left:4px solid var(--gold);padding-left:18px;margin-top:20px}.task li{margin:9px 0}.result{font-size:19px;overflow-wrap:anywhere;white-space:pre-wrap}.log{max-height:200px;overflow:auto;font-size:14px;padding-left:24px}.controls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.controls-grid input,.controls-grid select{width:100%}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:20px}[hidden]{display:none!important}@media(max-width:800px){main{padding:25px 16px 40px}.columns{grid-template-columns:1fr}.panel{padding:20px}header{font-size:13px;padding:17px}h1{font-size:34px}.tabs a{padding:9px 12px}.metric-row{grid-template-columns:1fr}.metric b{font-size:24px}.controls-grid{grid-template-columns:1fr}.figure{padding:8px}textarea{font-size:14px}td,th{padding:9px}.row select{width:100%}}@media print{header,.tabs,button{display:none}main{padding:0}body{background:white}.columns{display:block}.panel{border:0;margin-bottom:14px}.trace{max-height:none}h1{font-size:26px}textarea{background:white}.code{min-height:0}.figure svg{min-width:0}}
-</style></head><body><header><strong>AP CSP / CHAPTER 04</strong><a href="Chapter_4.html">← Back to chapter</a></header><main><div class="eyebrow">DATA · ABSTRACTION · ALGORITHMS</div><h1>Organise the data.<br>Explain the algorithm.</h1><p class="intro">Follow each list change and procedure call. Compare searches, trace a robot, and explore how work grows with input size. 从图解到代码：先预测，再执行，再说明证据。</p><nav class="tabs" aria-label="Lab workspaces"><a href="#lists">L17 · Lists</a><a href="#traversal">L18 · Traversal</a><a href="#procedures">L19 · Procedures</a><a href="#search">L20 · Search</a><a href="#robot">L21 · Robot</a><a href="#efficiency">L22 · Efficiency</a><a href="#project">Chapter project</a></nav>
-<section id="workspace-program"><div class="columns"><section class="panel"><h2>1 / Write and modify</h2><div class="row"><select id="a-example" aria-label="Example program"></select><button id="a-load">Load example</button></div><p class="hint" id="a-activity"></p><label for="a-code">Pseudocode · one statement per line</label><textarea id="a-code" class="code" spellcheck="false" autocapitalize="off"></textarea><p class="hint">List indices start at 1. Put every statement, brace and ELSE on its own line. Procedure definitions go at the top level.</p><label for="a-inputs">Input queue · one scalar per line</label><textarea id="a-inputs" class="queue" spellcheck="false"></textarea><p class="hint">Enter a number, true/false or a double-quoted string. Create lists in your code using [ ... ].</p><div class="row"><button class="primary" id="a-step">Step one statement</button><button id="a-run">Run all</button><button id="a-reset">Reset execution</button></div><div class="row"><button id="a-save">Save my code</button><button id="a-record">Save work record</button></div></section><section class="panel"><h2>2 / Predict and explain</h2><label for="a-prediction">My prediction and reason</label><textarea id="a-prediction" class="reflection" placeholder="Which values, list elements and returned results will change?"></textarea><div id="a-status" class="status" role="status" aria-live="polite"></div><div class="snapshot"><h3>Execution snapshot</h3><div id="a-last" class="state"></div><p class="hint" id="a-next"></p><p class="hint" id="a-scope"></p></div><h3>Program output</h3><pre id="a-output"></pre><h3>Values in the current procedure</h3><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody id="a-vars"></tbody></table></div><div id="a-lists"></div><label for="a-reflection">My explanation and revision</label><textarea id="a-reflection" class="reflection" placeholder="Explain a list change, a returned value, and one useful test."></textarea></section></div><section class="panel wide"><h2>3 / Read the trace</h2><p class="hint">Calls enter a new local frame. RETURN sends a value to the caller; only DISPLAY produces output. The table shows up to 120 recent steps; saved records include every step.</p><div class="trace"><table><thead><tr><th>Step / line</th><th>Procedure</th><th>Code</th><th>Effect</th><th>Values after the step</th></tr></thead><tbody id="a-trace"></tbody></table></div></section>
-<section class="panel wide"><h2>Study Session Analyzer / 章末项目</h2><p>Complete the project starter with your own implementation of <code>countGoals(sessions, goal)</code>. The list stores valid study minutes (whole numbers 0–180); goal is a whole number in 0–180.</p><ol><li>Inside the procedure, initialise a local counter, traverse sessions, and increase the counter for each minutes ≥ goal.</li><li>Return the count. The main program displays it, then displays "On track" for a count of at least 2, otherwise "Try again".</li><li>Test [20,30,45,10] at goal 30 and 50; [29,30,31] at 30; [0,0] at 30. Extension: test an empty list.</li><li>Explain why a list handles changing numbers of sessions and why the parameter makes the procedure reusable.</li></ol><p>The feedback rule counts qualifying sessions; it is not a proportion of days. The basic input contract assumes a nonempty valid list. <a href="output/pdf/AP_CSP_Chapter_4_Project_Sheet.pdf">Project record PDF</a> · <a href="AP_CSP_L22_Algorithm_Limits_and_Project.html#guide">Teacher guidance</a></p></section></section>
-<section id="workspace-search" class="panel" hidden><h2>Compare the inspected elements</h2><p>One comparison here means inspecting one list element against the target. Binary search uses the lower middle index when two middle positions are possible.</p><div class="controls-grid"><div><label for="s-values">List · comma-separated numbers</label><input id="s-values" value="3,8,12,19,27,34,50"></div><div><label for="s-target">Target number</label><input id="s-target" type="number" value="34"></div><div><label for="s-mode">Search method</label><select id="s-mode"><option value="binary">Binary search</option><option value="linear">Linear search</option></select></div></div><div class="row"><button id="s-reset">Load / reset search</button><button class="primary" id="s-step">Inspect next element</button><button id="s-run">Finish search</button></div><div id="s-status" class="status" role="status"></div><div id="s-list" class="list-row" aria-label="List with one-based positions"></div><div class="metric-row"><div class="metric"><small>Element inspections</small><b id="s-count">0</b></div><div class="metric"><small>Next candidate interval</small><b id="s-range">1–7</b></div><div class="metric"><small>Result</small><b id="s-result">Predict first</b></div></div><ol id="s-log" class="log"></ol><div class="task"><h3>Try these tests</h3><p>Compare both methods for targets 34 and 28. Try the first and last elements. Then reorder the list and observe why the binary-search method refuses an unsorted input. With duplicates, this model returns a matching position; it does not promise the first match.</p></div></section>
-<section id="workspace-robot" hidden><div class="columns"><section class="panel"><h2>Trace a robot algorithm</h2><div class="row"><select id="r-example" aria-label="Robot example"><option value="path">Six moves to the goal</option><option value="check">Check an open direction</option><option value="blocked">Investigate a blocked move</option></select><button id="r-load">Load robot example</button></div><label for="r-code">Robot pseudocode</label><textarea id="r-code" class="code" spellcheck="false"></textarea><div class="row"><button class="primary" id="r-step">Step robot program</button><button id="r-run">Run robot program</button><button id="r-reset">Reset robot</button><button id="r-save">Save robot code</button></div><p class="hint">MOVE_FORWARD(), ROTATE_LEFT(), ROTATE_RIGHT(), and CAN_MOVE(forward / backward / left / right) use the official relative-direction model. Turning does not change the square.</p></section><section class="panel"><h2>Grid and orientation</h2><figure class="figure compact"><div id="r-grid"></div><figcaption>Rows count top to bottom; columns count left to right. Start: (4,1), east. Goal: (1,4). A blocked move keeps the position and terminates execution.</figcaption></figure><div id="r-status" class="status" role="status"></div><p id="r-last" class="state"></p><p id="r-next" class="hint"></p><p class="hint">Arriving at the goal does not automatically stop an AP program. Check where the entire program ends.</p><label for="r-prediction">My robot prediction</label><textarea id="r-prediction" class="reflection" placeholder="Predict the final row, column and direction. Identify any condition checks."></textarea></section></div><section class="panel wide"><h2>Robot trace</h2><div class="trace"><table><thead><tr><th>Step / line</th><th>Code</th><th>Effect / condition</th></tr></thead><tbody id="r-trace"></tbody></table></div></section></section>
-<section id="workspace-efficiency" class="panel" hidden><h2>Compare growth, then discuss limits</h2><p>These are hypothetical step-count models, not measured timings. Under the stated rate of 1,000,000 steps per second, compare how quickly the work changes as n grows.</p><label for="e-size">Input size n · 1 to 60</label><input id="e-size" type="range" min="1" max="60" value="10"><b id="e-label">10</b><figure class="figure"><svg id="e-chart" viewBox="0 0 720 240" role="img" aria-label="Work growth for linear, quadratic and exponential models"></svg><figcaption>Bar length uses a logarithmic scale: each tick is ten times as many steps. Read the exact model values in the table.</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Model</th><th>Steps</th><th>Time at the stated rate</th></tr></thead><tbody id="e-table"></tbody></table></div><div class="task"><h3>Make two different claims carefully</h3><p>In AP CSP, polynomial growth is treated as reasonable time; exponential or factorial growth is treated as unreasonable time. That classification does not guarantee a particular program will be fast on a particular computer.</p><p>An undecidable problem has no algorithm that always returns the correct yes/no answer for every input. It is a different limitation from an existing algorithm taking too much time. A heuristic may help with some instances but does not create a universal decision algorithm.</p></div></section>
-<details class="panel wide"><summary>Language model and teaching boundaries / 使用说明</summary><p>The programming workspace supports flat lists, 1-based indexing, APPEND, INSERT, REMOVE, LENGTH(list), FOR EACH, procedures with positional parameters, RETURN, and the Chapter 3 expression/control subset. Procedures use separate local variables; data is passed explicitly. Lists are copied on assignment and on entry/return in this teaching model. Do not rely on mutating a parameter to change the caller's list.</p><p>Keep the list being traversed unchanged; construct a separate result list. INSERT uses an existing valid index 1 through LENGTH(list); APPEND adds at the end, including to an empty list. Recursion, nested lists and global-variable access from a procedure are outside this lab subset. CONCAT and SUBSTRING remain explicitly supplied teaching procedures; LENGTH here requires a list.</p><p>The tool stops at 5,000 visible steps, limits lists to 100 elements and uses finite browser numbers. These are tool limits, not AP rules. DISPLAY values appear on separate lines for readability. Editing source or inputs resets execution; predictions remain. Save code and work records before closing the page.</p><p><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf">Official reference sheet</a> · Version consulted: 2026. This project is classroom practice before the formal Create task.</p></details><footer>Chapter 4 · Lessons 17–22 · Original classroom materials with a bounded teaching interpreter and visual models.</footer></main><script>/* Chapter 4 AP-style teaching VM. Explicit bytecode, local procedure frames and copied lists; no eval. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP CSP · Chapter 4 Algorithms Lab</title><style>/* Shared by all six standalone labs. */
+:root {
+  --ink:#1c2431; --heading:#182d54; --blue:#344ec1; --teal:#007466;
+  --muted:#566173; --line:#e0e4eb; --surface:#f7f8fb;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --width:min(1120px,90vw);
+  font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  color:var(--ink); background:white; -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,p,h1,h2,h3,figure,pre,ol,ul {margin:0}
+header, main {width:var(--width);margin:auto}
+header {min-height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;font-size:15px}
+header a {color:var(--muted);white-space:nowrap}
+header a:first-child {font-size:17px;font-weight:650;color:var(--heading);letter-spacing:-.02em}
+header a:first-child::after {content:"/";margin-left:18px;font-weight:400;color:#a3abb9}
+h1 {margin-left:auto;font-size:16px;color:var(--heading);font-weight:600;letter-spacing:-.02em;text-align:right}
+main {padding:28px 0 64px;overflow-wrap:anywhere}
+h2,h3,legend {color:var(--heading);font-weight:600;line-height:1.3;letter-spacing:-.018em}
+h2 {font-size:23px;margin-bottom:14px}
+h3,legend {font-size:17px;margin:20px 0 8px}
+p,ol,ul {margin:10px 0}
+ol,ul {padding-left:1.3em}
+li+li {margin-top:.5em}
+li::marker, strong {color:var(--blue)}
+a,summary {color:var(--blue);text-decoration:none;text-underline-offset:4px}
+a:hover,summary:hover {text-decoration:underline}
+button,select,summary,label:has(input[type=checkbox]) {cursor:pointer}
+:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+details {margin:14px 0}
+summary {font-size:15px;font-weight:500;width:fit-content}
+summary::marker {font-size:.8em}
+.hint,figcaption,footer,.log,.legend {color:var(--muted);font-size:14px}
+footer,.wide,.task,.security-stack>*+*,.panel+.panel#analysis {
+  border-top:1px solid var(--line);margin-top:24px;padding-top:20px
+}
+.task>h3:first-child,.snapshot h3,.task>ol:first-child {margin-top:0}
+.columns {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4.5%}
+.panel,.columns>* {min-width:0}
+.tabs,.row,.controls {display:flex;align-items:center;flex-wrap:wrap}
+.tabs {gap:0 clamp(15px,2vw,30px);margin:-14px 0 24px;border-bottom:1px solid var(--line)}
+.tabs :is(a,button) {
+  padding:11px 0;min-height:44px;font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;
+  color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;background:white;
+}
+.tabs :is(a,button):hover {color:var(--blue);background:white;text-decoration:none}
+.tabs :is([aria-current],[aria-pressed=true]) {color:var(--blue);border-color:var(--blue);font-weight:600}
+.row,.controls {gap:8px 12px;margin:12px 0}
+.controls {gap:10px 20px}
+button,select,input,textarea {
+  color:var(--ink);background:white;padding:8px 10px;border:1px solid #bcc5d5;
+  border-radius:4px;font:inherit;min-width:0;max-width:100%;accent-color:var(--blue)
+}
+button,select,input:not([type=range],[type=checkbox]) {min-height:40px}
+button {color:var(--blue);font-size:15px;font-weight:500;padding-inline:14px}
+button.primary {background:var(--blue);color:white;border-color:var(--blue)}
+button:hover:enabled {background:#f4f6ff}
+button.primary:hover:enabled {background:#283ea5}
+:disabled {opacity:.5;cursor:default}
+label {display:block;font-size:14px;font-weight:550;margin:16px 0 6px}
+.row label,.controls label {display:flex;align-items:center;gap:8px;margin:0}
+.row select {flex:1}
+input[type=checkbox] {flex:none;width:16px;height:16px;margin:0;vertical-align:middle}
+input[type=range] {padding:0;width:min(460px,80%);vertical-align:middle;margin:8px 14px 8px 0}
+textarea {width:100%;resize:vertical;min-height:84px;display:block}
+.mono,pre,code,output,textarea:is(.code,.queue,#program,#inputs,#draws),#rle-input {font-family:var(--mono)}
+textarea:is(.code,.queue,#program,#inputs,#draws) {background:var(--surface);font-size:15px;line-height:1.55;tab-size:2}
+.code,#program {min-height:300px;white-space:pre}
+.queue,textarea#inputs,#draws {min-height:64px}
+#inputs,#rle-input,.controls-grid :is(select,input),.keys-grid select {width:100%}
+#program[rows="7"] {min-height:175px}
+#r-code {min-height:290px}
+#prediction,#a-prediction {min-height:80px}
+pre,.encoded,#sample-codes {display:block;background:var(--surface);padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:300px;min-height:48px;color:var(--heading);font-size:16px}
+#code-help,#input-help,.snapshot .hint {margin-top:6px}
+.status,.callout {color:var(--teal);font-size:15px;margin:14px 0;overflow-wrap:anywhere}
+.state {font-size:15px;overflow-wrap:anywhere}
+.state.true {color:var(--teal)}
+.error,.state.false {color:#a04814}
+.snapshot {margin:18px 0}
+.status:empty,.hint:empty,.error:empty,.log:empty,.list-row:empty {display:none}
+/* Reveal the trace, snapshot and variable table as execution begins. */
+main:has(:is(#trace,#a-trace):empty) :is(.snapshot,#status:not(.error),#a-status:not(.error)),
+.wide:has(:is(#trace,#a-trace,#r-trace):empty),table:has(:is(#variables,#a-vars):empty),
+.table-wrap:has(#a-vars:empty),h3:has(+ .table-wrap #a-vars:empty) {display:none}
+.controls-grid,.keys-grid,.note-grid,.field-flow {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
+}
+.note-grid,.keys-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#e-label {color:var(--teal)}
+table {width:100%;border-collapse:collapse;font-size:14px}
+td,th {text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 8px}
+th {font-weight:600;background:white;color:var(--heading);overflow-wrap:normal}
+.table-wrap,.trace,.trace-wrap,.log {overflow:auto;max-width:100%}
+.trace,.trace-wrap {max-height:430px}
+.trace table,.trace-wrap table {min-width:570px}
+.trace thead,.trace-wrap thead {position:sticky;top:0}
+.trace td,.trace-wrap td {font:14px/1.45 var(--mono);white-space:pre-wrap}
+.trace td:nth-child(3) {min-width:125px}
+.trace-wrap td:nth-child(2) {min-width:150px}
+.log {max-height:220px}
+.figure,.diagram,.graph {margin:16px 0;overflow:auto;max-width:100%}
+svg {display:block;width:100%;height:auto}
+.figure svg,.diagram svg {min-width:min(100%,520px)}
+#a-chart,#b-chart {min-width:min(100%,620px)}
+#e-chart,.diagram svg {min-width:620px}
+.figure.compact svg {min-width:240px;max-width:360px;margin:auto}
+#n-graph svg,#f-graph svg {min-width:0}
+.graph svg {font:14px Arial,sans-serif;fill:var(--heading)}
+.figure figcaption,.diagram figcaption {margin-top:8px}
+svg [fill="#225a83"] {fill:var(--blue)}
+svg [stroke="#225a83"] {stroke:var(--blue)}
+svg [fill="#28766f"] {fill:var(--teal)}
+svg [stroke="#28766f"] {stroke:var(--teal)}
+.list-row {display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.list-cell {background:var(--surface);border:1px solid #b5bfd3;text-align:center;min-width:60px;padding:7px;max-width:160px}
+.list-cell small {display:block;font-size:12px;color:var(--muted)}
+.list-cell b {display:block;font-size:18px}
+.list-cell.current {background:#fff3d8;border:2px solid #966212}
+.list-cell.discarded {background:#f7f7f8;color:#646a75;border-style:dashed}
+.list-cell.found {background:#f0fbf9;border-color:var(--teal);color:var(--teal)}
+.numbers,.metric-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.metric,.number {display:flex;flex-direction:column;gap:5px}
+.metric b,.number strong {color:var(--teal);font-size:23px;font-weight:600;line-height:1.25;margin-top:auto}
+.metric small,.number span {color:var(--muted);font-size:14px}
+#f-controls {gap:10px 18px}
+#p-reset {margin-block:6px}
+#s-fields label,.intervention {display:flex;align-items:baseline;gap:9px;font-size:15px;margin:10px 0}
+.intervention small {font-weight:400;color:var(--muted);margin-left:8px}
+#b-north {width:100%}
+.case {color:var(--muted);font-size:15px;margin-bottom:22px}
+.field-flow {margin:16px 0}
+.field-flow p {font-size:14px}
+.card-source {margin:17px 0;border-left:2px solid var(--teal);padding-left:16px}
+fieldset {margin:20px 0;padding:0;border:0}
+legend {padding:0}
+.evidence-text {min-height:114px}
+@media (max-width:1040px) {
+  .columns {gap:3%}
+  .tabs {gap:0 18px}
+  .tabs :is(a,button) {font-size:14px}
+  .field-flow {grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:860px) {
+  .columns,.note-grid {grid-template-columns:1fr;gap:18px}
+  .columns>.panel+.panel {border-top:1px solid var(--line);padding-top:18px}
+  header {gap:12px}
+  header a:first-child::after {margin-left:12px}
+  .figure svg,#a-chart,#b-chart {min-width:520px}
+}
+@media (max-width:620px) {
+  :root {--width:calc(100vw - 36px)}
+  header {min-height:56px;gap:10px;font-size:14px}
+  header a:first-child {font-size:15px}
+  header a:first-child::after {margin-left:10px}
+  h1 {font-size:14px}
+  h2 {font-size:21px}
+  main {padding:20px 0 44px}
+  .controls-grid,.keys-grid {grid-template-columns:1fr;gap:6px}
+  .metric-row,.numbers {gap:10px}
+  .metric small,.number span {font-size:13px}
+  .metric b,.number strong {font-size:19px}
+  .row {gap:8px}
+  button,select {font-size:14px}
+  button {padding-inline:10px}
+  #example,#a-example,#r-example {flex:1 1 145px;min-width:0}
+  .controls label {align-items:flex-start;flex-direction:column;gap:6px}
+  .controls .checkbox {flex-direction:row;align-items:center}
+  .graph svg {min-width:620px}
+  .tabs {margin:-10px 0 18px;gap:0 16px}
+  .tabs :is(a,button) {font-size:14px;min-height:38px;padding-block:9px}
+  .intervention small {display:block;margin:0}
+}
+@media print {
+  header,.tabs,button,.row,.controls,footer {display:none}
+  main {width:100%;padding:0}
+  .columns,.note-grid {display:block}
+  .panel {margin-bottom:15px}
+  pre,.trace,.trace-wrap,.table-wrap {max-height:none}
+  textarea,pre {background:white}
+  .figure svg,.diagram svg,.graph svg {min-width:0}
+  h2,h3 {break-after:avoid}
+  tr,li {break-inside:avoid}
+}
+</style></head>
+<body>
+<header>
+  <a href="index.html">AP CSP</a>
+  <a href="Chapter_4.html">Chapter 4</a>
+  <h1>Algorithms Lab</h1>
+</header>
+<main>
+
+<nav class="tabs" aria-label="Lab workspaces"><a href="#lists">Lists</a><a href="#traversal">Traversal</a><a href="#procedures">Procedures</a><a href="#search">Search</a><a href="#robot">Robot</a><a href="#efficiency">Efficiency</a><a href="#project">Project</a></nav>
+
+<section id="workspace-program">
+<div class="columns">
+<section class="panel">
+<h2>Program</h2>
+<div class="row"><select id="a-example" aria-label="Example program"></select><button id="a-load">Load</button></div><p class="hint" id="a-activity"></p>
+<label for="a-code">Pseudocode</label>
+<textarea id="a-code" rows="12" class="code" spellcheck="false" autocapitalize="off"></textarea>
+<div class="row"><button class="primary" id="a-step">Step</button><button id="a-run">Run all</button><button id="a-reset">Reset</button></div><p class="hint">Indices start at 1. Put each statement, brace and ELSE on its own line. Define procedures at the top level.</p>
+<label for="a-inputs">Inputs · one per line</label>
+<textarea id="a-inputs" rows="3" class="queue" spellcheck="false"></textarea><p class="hint">Enter a number, true/false or a double-quoted string. Create lists in your code using [ ... ].</p>
+<div class="row"><button id="a-save">Save code</button><button id="a-record">Save record</button></div></section>
+<section class="panel">
+<h2>Results</h2>
+<label for="a-prediction">Prediction and reason</label>
+<textarea id="a-prediction" class="reflection" placeholder="Which values, list elements and returned results will change?"></textarea><div id="a-status" class="status" role="status" aria-live="polite"></div>
+<div class="snapshot">
+<h3>Execution</h3><div id="a-last" class="state"></div><p class="hint" id="a-next"></p><p class="hint" id="a-scope"></p></div>
+<h3>Output</h3><pre id="a-output"></pre>
+<h3>Local variables</h3>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody id="a-vars"></tbody></table></div><div id="a-lists"></div>
+<label for="a-reflection">Explanation</label>
+<textarea id="a-reflection" class="reflection" placeholder="Explain a list change, a returned value, and one useful test."></textarea></section></div>
+<section class="panel wide">
+<h2>Execution trace</h2><p class="hint">Calls use a new local frame. RETURN passes a value back. Only DISPLAY produces output. Only the last 120 steps are shown. Save the record for the full trace.</p><div class="trace"><table><thead><tr><th>Step / line</th><th>Procedure</th><th>Code</th><th>Effect</th><th>Values after the step</th></tr></thead><tbody id="a-trace"></tbody></table></div></section>
+
+<details class="wide"><summary>Project · Study Session Analyzer</summary><p>Complete the project starter with your own implementation of <code>countGoals(sessions, goal)</code>. The list stores valid study minutes (whole numbers 0–180); goal is a whole number in 0–180.</p><ol><li>Inside the procedure, initialise a local counter, traverse sessions, and increase the counter for each minutes ≥ goal.</li><li>Return the count. The main program displays it, then displays "On track" for a count of at least 2, otherwise "Try again".</li><li>Test [20,30,45,10] at goal 30 and 50; [29,30,31] at 30; [0,0] at 30. Extension: test an empty list.</li><li>Explain why a list handles changing numbers of sessions and why the parameter makes the procedure reusable.</li></ol><p>The feedback rule counts qualifying sessions; it is not a proportion of days. The basic input contract assumes a nonempty valid list. <a href="output/pdf/AP_CSP_Chapter_4_Project_Sheet.pdf">Project record PDF</a> · <a href="AP_CSP_L22_Algorithm_Limits_and_Project.html#guide">Teacher guidance</a></p></details></section>
+
+<section id="workspace-search" class="panel" hidden>
+<h2>Search comparison</h2><p>One comparison here means inspecting one list element against the target. Binary search uses the lower middle index when two middle positions are possible.</p>
+<div class="controls-grid"><div>
+<label for="s-values">List · comma-separated numbers</label><input id="s-values" value="3,8,12,19,27,34,50"></div><div>
+<label for="s-target">Target number</label><input id="s-target" type="number" value="34"></div><div>
+<label for="s-mode">Search method</label><select id="s-mode"><option value="binary">Binary search</option><option value="linear">Linear search</option></select></div></div>
+<div class="row"><button id="s-reset">Reset</button><button class="primary" id="s-step">Next element</button><button id="s-run">Finish</button></div><div id="s-status" class="status" role="status"></div><div id="s-list" class="list-row" aria-label="List with one-based positions"></div>
+<div class="metric-row"><div class="metric"><small>Element inspections</small><b id="s-count">0</b></div><div class="metric"><small>Next candidate interval</small><b id="s-range">1–7</b></div><div class="metric"><small>Result</small><b id="s-result">Predict first</b></div></div><ol id="s-log" class="log"></ol>
+<div class="task">
+<h3>Try these tests</h3><p>Compare both methods for targets 34 and 28. Try the first and last elements. Then reorder the list and observe why the binary-search method refuses an unsorted input. With duplicates, this model returns a matching position; it does not promise the first match.</p></div></section>
+
+<section id="workspace-robot" hidden>
+<div class="columns">
+<section class="panel">
+<h2>Robot program</h2>
+<div class="row"><select id="r-example" aria-label="Robot example"><option value="path">Six moves to the goal</option><option value="check">Check an open direction</option><option value="blocked">Investigate a blocked move</option></select><button id="r-load">Load</button></div>
+<label for="r-code">Robot pseudocode</label>
+<textarea id="r-code" class="code" spellcheck="false"></textarea>
+<div class="row"><button class="primary" id="r-step">Step</button><button id="r-run">Run all</button><button id="r-reset">Reset</button><button id="r-save">Save code</button></div><p class="hint">MOVE_FORWARD(), ROTATE_LEFT(), ROTATE_RIGHT(), and CAN_MOVE(forward / backward / left / right) use the official relative-direction model. Turning does not change the square.</p></section>
+<section class="panel">
+<h2>Grid</h2>
+<figure class="figure compact"><div id="r-grid"></div><figcaption>Rows count top to bottom; columns count left to right. Start: (4,1), east. Goal: (1,4). A blocked move keeps the position and terminates execution.</figcaption></figure><div id="r-status" class="status" role="status"></div><p id="r-last" class="state"></p><p id="r-next" class="hint"></p><p class="hint">Arriving at the goal does not automatically stop an AP program. Check where the entire program ends.</p>
+<label for="r-prediction">My robot prediction</label>
+<textarea id="r-prediction" class="reflection" placeholder="Predict the final row, column and direction. Identify any condition checks."></textarea></section></div>
+<section class="panel wide">
+<h2>Robot trace</h2><div class="trace"><table><thead><tr><th>Step / line</th><th>Code</th><th>Effect / condition</th></tr></thead><tbody id="r-trace"></tbody></table></div></section></section>
+
+<section id="workspace-efficiency" class="panel" hidden>
+<h2>Step counts</h2><p>These are hypothetical step-count models, not measured timings. Under the stated rate of 1,000,000 steps per second, compare how quickly the work changes as n grows.</p>
+<label for="e-size">Input size n · 1 to 60</label><input id="e-size" type="range" min="1" max="60" value="10"><b id="e-label">10</b>
+<figure class="figure" tabindex="0"><svg id="e-chart" viewBox="0 0 720 240" role="img" aria-label="Work growth for linear, quadratic and exponential models"></svg><figcaption>Bar length uses a logarithmic scale: each tick is ten times as many steps. Read the exact model values in the table.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Steps</th><th>Time at the stated rate</th></tr></thead><tbody id="e-table"></tbody></table></div>
+<div class="task">
+<details><summary>Reasonable time and undecidability</summary><p>In AP CSP, polynomial growth is treated as reasonable time; exponential or factorial growth is treated as unreasonable time. That classification does not guarantee a particular program will be fast on a particular computer.</p><p>An undecidable problem has no algorithm that always returns the correct yes/no answer for every input. It is a different limitation from an existing algorithm taking too much time. A heuristic may help with some instances but does not create a universal decision algorithm.</p></details></div></section>
+
+<details class="panel wide"><summary>Syntax and limits</summary><p>The programming workspace supports flat lists, 1-based indexing, APPEND, INSERT, REMOVE, LENGTH(list), FOR EACH, procedures with positional parameters, RETURN, and the Chapter 3 expression/control subset. Procedures use separate local variables; data is passed explicitly. Lists are copied on assignment and on entry/return in this teaching model. Do not rely on mutating a parameter to change the caller's list.</p><p>Keep the list being traversed unchanged; construct a separate result list. INSERT uses an existing valid index 1 through LENGTH(list); APPEND adds at the end, including to an empty list. Recursion, nested lists and global-variable access from a procedure are outside this lab subset. CONCAT and SUBSTRING remain explicitly supplied teaching procedures; LENGTH here requires a list.</p><p>The tool stops at 5,000 visible steps, limits lists to 100 elements and uses finite browser numbers. These are tool limits, not AP rules. DISPLAY values appear on separate lines for readability. Editing source or inputs resets execution; predictions remain. Save code and work records before closing the page.</p><p><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf">Official reference sheet</a> · Version consulted: 2026. This project is classroom practice before the formal Create task.</p></details></main>
+<script>/* Chapter 4 AP-style teaching VM. Explicit bytecode, local procedure frames and copied lists; no eval. */
 (function(root){
 'use strict';
 const RESERVED=new Set(['IF','ELSE','REPEAT','TIMES','UNTIL','MOD','AND','OR','NOT','TRUE','FALSE','INPUT','DISPLAY','RANDOM','CONCAT','SUBSTRING','LENGTH','PROCEDURE','RETURN','FOR','EACH','IN','APPEND','INSERT','REMOVE','MOVE_FORWARD','ROTATE_LEFT','ROTATE_RIGHT','CAN_MOVE']);
@@ -210,7 +462,8 @@ class Program{
 const api={Program,compile,parseExpression,inputQueue,format,DEFAULT_ROBOT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CSPAlgorithms=api;
 })(typeof window!=='undefined'?window:this);
-</script><script>(function(root){'use strict';
+</script>
+<script>(function(root){'use strict';
 function search(values,target,mode='binary'){
   if(!values.length||values.length>20||values.some(n=>!Number.isFinite(n))||!Number.isFinite(target))throw Error('Use 1–20 finite numbers and a numeric target.');
   if(!['linear','binary'].includes(mode))throw Error('Choose linear or binary search.');
@@ -224,7 +477,8 @@ function search(values,target,mode='binary'){
 function growth(n,rate=1000000){if(!Number.isInteger(n)||n<1||n>60||!Number.isFinite(rate)||rate<=0)throw Error('Use a whole input size from 1 to 60.');return [{name:'n',steps:n},{name:'n²',steps:n*n},{name:'2ⁿ',steps:2**n}].map(x=>({...x,seconds:x.steps/rate}));}
 const api={search,growth};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CSPAlgorithmModels=api;
 })(typeof window!=='undefined'?window:this);
-</script><script>(function(){'use strict';
+</script>
+<script>(function(){'use strict';
 const $=id=>document.getElementById(id),A=CSPAlgorithms,M=CSPAlgorithmModels;
 const presets={lists:[['Insert, remove, copy','Predict both lists after the edits. Which index changes after REMOVE?',`scores ← [10, 20, 30]
 backup ← scores

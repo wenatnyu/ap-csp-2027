@@ -19,15 +19,17 @@ function fit() {
   }
   const scale = project && innerWidth > 720 ? Math.min(1,(frame.clientHeight-10)/slide.offsetHeight) : 1;
   slide.style.setProperty('--fit', Math.max(.1,scale));
-  $('#fullscreen').textContent = project ? 'Exit full screen' : 'Full screen';
+  const action = project ? 'Exit full screen' : 'Full screen';
+  $('#fullscreen').title = action+' (F)';
+  $('#fullscreen').setAttribute('aria-label', action);
   $('#fullscreen').setAttribute('aria-pressed',String(project));
 }
 function practiceLinks(field, id) {
   return practice.filter(row => row[field].includes(id)).map(row => {
-    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener">Snakify '+row.chapter+' · '+esc(row.chapterTitle)+'</a>';
-    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener">'+esc(row.problem)+' ↗</a>';
-    return '<aside class="snakify"><div>'+chapter+problem+'</div>'+
-      (field==='questions' ? '<p>'+esc(row.why)+'</p>' : '')+'</aside>';
+    const title = esc('Snakify '+row.chapter+' · '+row.chapterTitle);
+    const chapter = '<a href="'+esc(row.chapterUrl)+'" target="_blank" rel="noopener" title="'+title+'" aria-label="'+title+'">Snakify '+row.chapter+'</a>';
+    const problem = '<a href="'+esc(row.url)+'" target="_blank" rel="noopener" title="'+esc(row.why)+'">'+esc(row.problem)+' ↗</a>';
+    return '<aside class="snakify">'+chapter+problem+'</aside>';
   }).join('');
 }
 function saveReveals() {
@@ -42,16 +44,8 @@ function renderSlide() {
   $('#jump').value = index;
   $('#previous').disabled = index===0;
   $('#next').disabled = index===slides.length-1;
-  $('#code').textContent = s.code;
-  $('#timing').textContent = s.time;
-  $('#note-tag').textContent = s.tag+' · '+s.time;
+  $('#note-tag').textContent = [s.tag,s.time,s.code].join(' · ');
   $('#note-text').textContent = s.note;
-  if (/ORIGINAL|AP.STYLE|SELECT TWO|MULTIPLE CHOICE|INVESTIGATE/i.test(s.tag)) {
-    const label = document.createElement('div');
-    label.className = 'task-type';
-    label.textContent = s.tag;
-    slide.prepend(label);
-  }
   slide.querySelectorAll('details').forEach((d,i)=>d.open=reveals.get(index)?.[i]||false);
   slide.querySelectorAll('pre.code').forEach(block=>{
     if(block.children.length) return;
@@ -80,6 +74,7 @@ function go(n) {
 function setView(name, target) {
   if(name!=='slides' && presenting()) toggleFullscreen();
   currentView=name;
+  $('#reading-toggle').hidden = name!=='slides';
   for (const key of ['slides','homework','guide']) {
     $('#'+key+'-view').hidden = name!==key;
     $('[data-view="'+key+'"]').setAttribute('aria-pressed',String(name===key));
@@ -123,7 +118,7 @@ function formatValue(a) {
   return a;
 }
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer & explanation</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
 }
 function toggleNotes() {
   if(presenting()) return;
@@ -154,14 +149,35 @@ $('#reading-toggle').onclick=()=>{
 };
 $('#fullscreen').onclick=toggleFullscreen;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+// Leave the lesson visible when a user dismisses a disclosure.
+function closeMenu(menu, returnFocus) {
+  menu.open=false;
+  if(returnFocus) menu.querySelector('summary').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+  for(const menu of document.querySelectorAll('.menu[open]')) {
+    if(!menu.contains(e.target)) closeMenu(menu,false);
+    else if(e.target.closest('a,button')) closeMenu(menu,true);
+  }
+});
+document.addEventListener('focusin',e=>{
+  for(const menu of document.querySelectorAll('.menu[open]')) {
+    if(!menu.contains(e.target)) closeMenu(menu,false);
+  }
+});
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',fit);
 document.addEventListener('fullscreenchange',fit);
 new ResizeObserver(fit).observe(slide);
 slide.addEventListener('toggle',fit,true);
 document.addEventListener('keydown',e=>{
-  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=e.key.toLowerCase();
+  const menu=$('.menu[open]');
+  if(menu) {
+    if(key==='escape') closeMenu(menu,true);
+    return;
+  }
+  if(currentView!=='slides'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(key==='escape' && deck.hasAttribute('data-window-mode')) return toggleFullscreen();
   if(e.target.closest('input,select,textarea,[contenteditable]'))return;
   if(key==='n' && !e.repeat) {e.preventDefault();toggleNotes();return;}
@@ -172,12 +188,12 @@ document.addEventListener('keydown',e=>{
   if(['arrowleft','pageup'].includes(key)){e.preventDefault();go(index-1);}
 });
 $('#questions').addEventListener('toggle',()=>{
-  $('#all-answers').textContent=$('#questions details:not([open])')?'Show all answers':'Hide all answers';
+  $('#all-answers').textContent=$('#questions details:not([open])')?'Show answers':'Hide answers';
 },true);
 $('#all-answers').onclick=()=>{
   const ds=[...$('#questions').querySelectorAll('details')];
   const show=!ds.every(d=>d.open);ds.forEach(d=>d.open=show);
-  $('#all-answers').textContent=show?'Hide all answers':'Show all answers';
+  $('#all-answers').textContent=show?'Hide answers':'Show answers';
 };
 let printRestore=[];
 function printSheet(withAnswers) {

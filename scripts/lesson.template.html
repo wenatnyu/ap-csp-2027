@@ -8,7 +8,23 @@
     <button data-view="slides" aria-pressed="true">Slides</button>
     <button data-view="homework" aria-pressed="false">Homework</button>
 __PYTHON_LINK__
-    <button data-view="guide" aria-pressed="false">Teacher Guide</button>
+    <details class="menu" id="lesson-menu">
+      <summary class="icon" title="More options" aria-label="More options">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/></svg>
+      </summary>
+      <div class="menu-panel">
+        <button data-view="guide" aria-pressed="false">Teacher guide</button>
+        <button id="reading-toggle" aria-pressed="false">Reading view</button>
+        <a href="__LAB__">Lab</a>
+        <a href="Chapter___CHAPTER__.html">Chapter __CHAPTER__</a>
+        <details class="references">
+          <summary>References</summary>
+          <p>__SOURCES__</p>
+          <a href="Course_Audit.html#coverage">Course coverage</a>
+          <a href="Official_Exam_Resources.html">Official questions</a>
+        </details>
+      </div>
+    </details>
   </nav>
 </header>
 <main>
@@ -16,36 +32,41 @@ __PYTHON_LINK__
   <div id="deck">
     <div class="viewport"><article class="slide" id="slide"></article></div>
     <footer class="toolbar">
-      <div class="reference"><span id="code"></span><span id="timing"></span></div>
+      <button id="notes-toggle" class="icon" aria-pressed="false" aria-controls="notes" aria-label="Teacher notes" title="Teacher notes (N)" aria-keyshortcuts="N">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11l-5 5H4zM15 20v-5h5M8 9h8M8 13h3"/></svg>
+      </button>
       <div class="pager">
-        <button id="previous" aria-label="Previous slide">‹</button>
+        <button id="previous" aria-label="Previous slide" title="Previous slide (←)">‹</button>
         <label class="position"><span id="counter" aria-live="polite"></span><select id="jump" aria-label="Go to slide"></select></label>
-        <button id="next" aria-label="Next slide">›</button>
+        <button id="next" aria-label="Next slide" title="Next slide (→)">›</button>
       </div>
-      <button id="fullscreen" aria-pressed="false" title="F">Full screen</button>
+      <button id="fullscreen" class="icon" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" aria-keyshortcuts="F">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg>
+      </button>
     </footer>
   </div>
-  <nav class="reader-options" aria-label="Lesson options">
-    <a href="Chapter___CHAPTER__.html">Chapter __CHAPTER__</a>
-    <a href="__LAB__">Lab</a>
-    <button id="notes-toggle" aria-pressed="false" aria-controls="notes" title="N">Teacher notes</button>
-    <button id="reading-toggle" aria-pressed="false">Reading view</button>
-  </nav>
   <aside class="notes" id="notes" lang="zh-CN" hidden>
-    <h3 id="note-tag"></h3><p id="note-text"></p>
+    <h3 id="note-tag" lang="en"></h3><p id="note-text"></p>
   </aside>
-  <details class="references"><summary>Sources and references</summary>
-    <p>__SOURCES__</p>
-    <p><a href="Course_Audit.html#coverage">Course coverage</a> · <a href="Official_Exam_Resources.html">Official questions and scoring guides</a></p>
-    <p>Use the arrow keys to change slides, F for full screen and N for teacher notes. Select the page number to jump to a slide.</p>
-  </details>
 </section>
 <section id="homework-view" hidden class="sheet">
-  <div class="homework-heading"><h1>Homework __NUMBER__</h1><span>30 marks · __DURATION__ min</span></div>
-  <p class="subtitle">__SHORT_TITLE__</p>
-  <div class="sheet-tools"><button id="all-answers">Show all answers</button><button id="print-student">Print questions</button><button id="print-key">Print with answers</button><a href="output/pdf/AP_CSP___LESSON_ID___Homework.pdf" target="_blank" rel="noopener">Student PDF</a><a href="output/pdf/AP_CSP___LESSON_ID___Answer_Key.pdf" target="_blank" rel="noopener">Answer Key PDF</a></div>
-  <p class="sub">Original AP-style practice · Classroom marks</p><p class="instructions">__INSTRUCTIONS__</p>
-__PRACTICE_GUIDE__
+  <div class="homework-heading">
+    <h1>Homework __NUMBER__<span> · __SHORT_TITLE__</span></h1>
+    <div class="sheet-tools">
+      <button id="all-answers">Show answers</button>
+      <details class="menu" id="print-menu">
+        <summary>Print &amp; PDF</summary>
+        <div class="menu-panel">
+          <button id="print-student">Print questions</button>
+          <button id="print-key">Print with answers</button>
+          <a href="output/pdf/AP_CSP___LESSON_ID___Homework.pdf" target="_blank" rel="noopener">Student PDF</a>
+          <a href="output/pdf/AP_CSP___LESSON_ID___Answer_Key.pdf" target="_blank" rel="noopener">Answer key PDF</a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <p class="marks">30 marks · __DURATION__ min</p>
+  <p class="instructions">__INSTRUCTIONS__</p>
   <div id="questions"></div>
 </section>
 <section id="guide-view" hidden class="sheet">__GUIDE__</section>

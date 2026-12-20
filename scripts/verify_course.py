@@ -42,6 +42,14 @@ def main():
     assert len(a)==(2 if q['type']=='multi' else 1) and len(a)==len(set(a)),(ident,q['id'],'answer count')
    else:assert sum(r['marks'] for r in q['rubric'])==q['marks'],(ident,q['id'],'rubric')
  pages={p:Page(p.read_text()) for p in ROOT.glob('*.html')}
+ home=pages[ROOT/'index.html']
+ for n in range(1,9):
+  assert f'Chapter_{n}.html' in home.links,('chapter link',n)
+ for ident,_,_,target in sources:
+  assert target.name in home.links and target.name+'#homework' in home.links,('directory',ident)
+  assert 'lesson-menu' in pages[target].ids and 'print-menu' in pages[target].ids,('lesson controls',ident)
+ for link in ['Official_Exam_Resources.html','Snakify_Practice.html','Course_Audit.html#coverage']:
+  assert link in home.links,('resource missing',link)
  for path,page in pages.items():
   if len(page.ids)!=len(set(page.ids)):errors.append(f'{path.name}: duplicate DOM ids')
   all_links += [(path,x) for x in page.links]
@@ -75,6 +83,8 @@ def main():
  for folder,number in [('create',6),('review',5)]:
   d=json.loads((ROOT/folder/'sessions.json').read_text());assert len(d['sessions'])==number
   for s in d['sessions']:
+   direct='Chapter_7_Create_Workspace.html#'+s['id'] if folder=='create' else 'Chapter_8_'+s['id']+'.html'
+   assert direct in home.links,('directory',direct)
    end=0
    for b in s['blocks']:assert b['start']==end and b['end']>end;end=b['end']
    assert end==90

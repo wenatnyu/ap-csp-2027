@@ -1,17 +1,234 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP CSP · R02 · Repair Code &amp; Algorithm Reasoning</title><style>:root{--ink:#193148;--muted:#5e7180;--blue:#225a83;--line:#ccd6de;--gold:#d3ad62;--paper:#f5f6f3;--teal:#28766f}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Helvetica Neue","PingFang SC",Arial,sans-serif}a{color:var(--blue);text-underline-offset:4px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bb861d;outline-offset:3px}header,main{max-width:1180px;margin:auto}header{padding:23px 28px;display:flex;justify-content:space-between;gap:18px;font-size:14px}header a{font-weight:800;text-decoration:none}main{padding:0 28px 64px}.hero{background:var(--ink);color:white;padding:40px 46px;border-top:5px solid var(--gold)}.eyebrow,.tagline{font-size:12px;font-weight:700;letter-spacing:.12em}.hero .eyebrow{color:#dec38e}h1{font-size:42px;line-height:1.2;margin:17px 0}h2{font-size:27px;line-height:1.3;margin:0 0 14px}h3{font-size:20px;line-height:1.4;margin:12px 0}h4{font-size:17px;margin:12px 0}p{margin:10px 0}.hero p{max-width:860px;color:#dce5ec}.zh,.sub{color:var(--muted)}.hero .zh{color:#dec38e}.note,.teacher-note,.source-note{background:#f6f0e4;border-left:4px solid var(--gold);padding:16px 20px;margin:20px 0}.source-note{background:#eef2f3;border-color:#7b969e;font-size:13px}.tabs,.links,.actions{display:flex;flex-wrap:wrap;gap:12px 20px}.tabs{padding:20px 0;border-bottom:1px solid var(--line)}.tabs a{font-weight:700}.tabs a[aria-current=page]{background:var(--ink);color:white;padding:2px 9px;text-decoration:none}.section,.prep-section{margin-top:30px;scroll-margin-top:18px}.grid,.prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card,.prep-card,.panel{background:white;border:1px solid var(--line);padding:25px;min-width:0}.card p{font-size:15px}.badge{font-size:12px;letter-spacing:.04em;background:#e7efec;color:#275c52;padding:3px 9px;display:inline-block;font-weight:700}.badge.prep{background:#f4ebd9;color:#7c6029}.button,button{display:inline-block;border:0;background:var(--ink);color:white;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;text-decoration:none;cursor:pointer}.button.secondary,button.secondary{background:#e6edf1;color:var(--ink)}.actions{margin-top:20px;align-items:center}.muted,.minor{color:var(--muted)}.minor{font-size:13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{background:#eaf0f4}.teacher-content table{min-width:660px}.teacher-content{background:white;padding:30px;margin-top:24px;border:1px solid var(--line);overflow-x:auto}figure{margin:20px 0}figure svg{display:block;max-width:100%;height:auto;margin:auto}figcaption{font-size:13px;color:var(--muted);margin-top:10px}.prep-figure svg{width:100%}.prep-section>h2{margin-top:26px}.prep-grid{align-items:start}details{margin:18px 0;border-top:1px solid var(--line);padding-top:14px}summary{font-weight:700;cursor:pointer}ul,ol{padding-left:24px}li{margin:7px 0}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.flow>div{padding:22px;background:#eaf0f4;border-top:3px solid var(--teal)}.flow strong{display:block;font-size:19px}.stage-label{font-weight:700;color:#856228;font-size:13px}.work-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}.plan-block{padding:16px 0;border-bottom:1px solid var(--line)}.plan-block:first-child{padding-top:0}.plan-block h3{margin:4px 0}.plan-time{font-size:13px;font-weight:700;color:#856228}.plan-block p{font-size:15px}label{display:block;font-size:14px;font-weight:600;margin:13px 0 6px}input,textarea,select{font:inherit;border:1px solid #a9bac5;border-radius:2px;padding:9px;background:white;color:var(--ink);width:100%}input[type=checkbox]{width:auto}input[type=file]{font-size:13px}textarea{min-height:100px;resize:vertical}.input-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}.metric{padding:18px;background:#eaf0f4}.metric b{display:block;font-size:27px}.metric small{font-size:13px}.status{padding:13px 16px;background:#edf3ef;border-left:4px solid var(--teal);font-size:14px;margin:16px 0}.status.error{background:#fbefeb;border-color:#ac5038}.check-list label{font-weight:400;display:flex;gap:10px;align-items:flex-start}.check-list input{margin-top:6px}.storage-actions{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}[hidden]{display:none!important}footer{margin-top:35px;border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--muted)}@media(max-width:850px){.three,.work-grid{grid-template-columns:1fr}.hero{padding:32px}}@media(max-width:650px){header{padding:18px 20px;flex-wrap:wrap;gap:6px}main{padding:0 16px 40px}.hero{padding:27px 23px}h1{font-size:31px}h2{font-size:24px}.grid,.prep-grid,.flow,.input-row{grid-template-columns:1fr}.card,.prep-card,.panel{padding:21px}.metrics{grid-template-columns:1fr}.metric{display:flex;gap:18px;align-items:center}.metric b{margin-left:auto;white-space:nowrap}.tabs{gap:12px}.teacher-content{padding:22px}.table-wrap table{min-width:620px}.actions .button{flex:1;min-width:140px;text-align:center}}@media print{body{background:white;color:black}header,.tabs,.storage-actions,.actions{display:none}.hero{color:black;background:white;border:0;padding:0}.hero p,.hero .eyebrow,.hero .zh{color:black}.grid,.three,.flow,.work-grid,.prep-grid{display:block}.card,.panel,.prep-card,.plan-block,figure{break-inside:avoid;margin-top:16px}.teacher-content{border:0;padding:0}.section{margin-top:24px}a{color:black}textarea{min-height:90px}}
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP · R02 · Repair Code &amp; Algorithm Reasoning</title><style>:root {
+  --ink:#1c2431;
+  --heading:#182d54;
+  --muted:#566173;
+  --blue:#344ec1;
+  --line:#e0e4eb;
+  --teal:#007466;
+  --warm:#a04814;
+  color:var(--ink);
+  background:#fff;
+  font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,h4,p,ul,ol,figure {margin:0}
+body {overflow-wrap:anywhere}
+header,main {width:min(1080px,90vw);margin-inline:auto}
+header,header nav,.links,.actions,.metrics,.tabs {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.5rem;
+}
+header {min-height:65px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+header nav {gap:1.1em}
+header nav a:first-child {color:var(--heading);font-size:17px;font-weight:650;letter-spacing:-.02em}
+header nav span {color:#a3abb9}
+header nav a:not(:first-child),header>a {color:var(--muted)}
+header a {display:flex;align-items:center;min-height:44px}
+main {padding:0 0 4rem}
+.reader {max-width:880px;margin-top:2.3rem;font-size:17px;line-height:1.65}
+article {min-width:0}
+a,button,summary {color:var(--blue);text-decoration:none;text-underline-offset:.24em}
+a:hover,button:enabled:hover,summary:hover {text-decoration:underline}
+:is(a,button,select,textarea,input,summary):focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h4 {color:var(--heading);line-height:1.3;text-wrap:balance;font-weight:600}
+h1 {font-size:clamp(1.75rem,3.4vw,2.45rem);letter-spacing:-.032em;margin-bottom:1.25rem}
+h2 {font-size:clamp(1.24rem,2vw,1.55rem);letter-spacing:-.018em}
+h3 {font-size:1.1em}
+strong,b {font-weight:600}
+p,ul,ol,.table-wrap,.plan-table,figure,details {margin-block:.75em}
+ul,ol {padding-left:1.35em}
+li+li {margin-top:.45em}
+li::marker {color:var(--teal)}
+summary {width:fit-content;cursor:pointer;font-weight:500}
+summary::marker {font-size:.8em}
+details[open]>summary {color:var(--teal)}
+.topic {margin:0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.topic>summary {
+  display:flex;justify-content:space-between;align-items:center;gap:1em;width:100%;min-height:64px;
+  padding:.88em .1em;color:var(--heading);list-style:none;
+}
+.topic>summary::-webkit-details-marker {display:none}
+.topic>summary::after {content:"";width:7px;height:7px;flex:none;margin-inline-end:.35em;
+  transform:rotate(45deg);border:solid var(--muted);border-width:0 1.5px 1.5px 0}
+.topic[open]>summary::after {transform:rotate(225deg);border-color:var(--blue)}
+.topic>summary h2 {font-size:1.12em;letter-spacing:-.01em}
+.topic[open]>summary h2 {color:var(--blue)}
+.topic-body {padding-bottom:.7em}
+.topic-body>*:first-child {margin-top:0}
+.topic-body>h3 {margin-top:1.2em}
+.topic .table-wrap,.plan-table,.teacher-content .visual {overflow-x:auto}
+table {border-collapse:collapse;width:100%;font-size:.93em;line-height:1.5}
+.teacher-content table {min-width:630px}
+td,th {padding:.7em .8em .7em 0;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+th {color:var(--heading);font-weight:600}
+figure {margin:1.3em 0}
+figure svg {display:block;width:100%;height:auto;margin-inline:auto}
+.teacher-content .visual svg {min-width:730px}
+figure [fill="#193148"] {fill:var(--heading)}
+figure [fill="#225a83"] {fill:var(--blue)}
+figure [fill="#28766f"] {fill:var(--teal)}
+figure [stroke="#225a83"] {stroke:var(--blue)}
+figure [stroke="#28766f"] {stroke:var(--teal)}
+figure [stroke="#d3ad62"] {stroke:#9a7b41}
+figure [fill="#fcfcfa"] {fill:white}
+figcaption,.minor,.sub,.note,.source-note,.teacher-note,.status,.sources {font-size:.9rem;color:var(--muted)}
+figcaption {margin-top:.7em;text-align:center}
+.teacher-note,.source-note {margin-block:.65em}
+.teacher-note summary,.source-note summary {color:var(--muted)}
+.answer,.answer strong {color:var(--teal)}
+.grid,.prep-grid,.work-grid,.input-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em 2em}
+.prep-grid,.grid {margin-block:1.5em}
+.prep-card h3,.card h3 {color:var(--teal)}
+.prep-card p,.card p {margin:.45em 0 0}
+.tabs {min-height:56px;gap:clamp(1rem,3.5vw,2.2rem);margin-bottom:1.25rem;border-bottom:1px solid var(--line);font-size:.98rem}
+.tabs a {display:flex;min-height:56px;align-items:center;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page] {color:var(--blue);border-color:currentColor;font-weight:600}
+label {display:block;margin-top:.9rem;font-size:.94rem;font-weight:500;color:var(--heading)}
+input,textarea,select,button {font:inherit}
+input,textarea,select {width:100%;min-width:0;max-width:100%;border:1px solid #c2ccdb;border-radius:4px;
+  background:white;color:var(--ink);padding:.54em .65em;margin-top:5px}
+input[type=date] {min-height:42px}
+input[type=file] {font-size:.91em}
+textarea {display:block;min-height:6rem;resize:vertical}
+button {border:0;background:transparent;padding:.5em 0;min-height:42px;cursor:pointer;font-weight:550}
+button.secondary {color:var(--muted)}
+button:disabled {opacity:.5;cursor:default}
+.status {color:var(--teal);margin-top:.8em}
+.status.error {color:var(--warm);font-weight:600}
+.actions,footer {border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.journal-notice {font-size:.94em;color:var(--muted);margin-bottom:1.3rem}
+.work-grid {gap:2rem 5%}
+.work-grid>div>p:first-child,.record details {margin-top:0}
+.plan-block {padding-block:.72em;margin:0;border-bottom:1px solid var(--line)}
+.plan-block>summary {color:var(--heading);font-size:1.04em}
+.plan-block>summary span {display:inline-block;min-width:6.1rem;font-size:.92rem;color:var(--teal);font-variant-numeric:tabular-nums}
+.plan-block p {margin:.65em 0 .25em}
+.input-row {gap:1.25em}
+.record summary {font-size:.94rem}
+.extra {padding-top:.85em;border-top:1px solid var(--line)}
+.extra>summary {color:var(--muted)}
+.extra p,.extra label {max-width:50rem}
+.extra input,.extra textarea {max-width:34rem;display:block}
+#extra-minutes {width:9rem}
+.metrics {margin-block:1.2em .6em;font-size:.93em}
+.metrics b {color:var(--teal);font-variant-numeric:tabular-nums}
+@media (max-width:820px) {
+  .work-grid {grid-template-columns:1fr;gap:1em}
+  .record {grid-row:1}
+  .journal {max-width:620px}
+}
+@media (max-width:640px) {
+  header {min-height:56px;gap:.5em;font-size:14px}
+  header nav {gap:.75em}
+  header nav a:first-child {font-size:16px}
+  .reader {margin-top:1.6em;font-size:16px}
+  .tabs {justify-content:space-between;gap:.6em;min-height:50px;font-size:.94rem}
+  .tabs a {min-height:50px}
+  .topic>summary {min-height:56px}
+  .topic>summary h2 {font-size:1.06em}
+  .prep-grid,.grid {grid-template-columns:1fr}
+  .work-grid {gap:1.3rem}
+  .input-row {gap:12px}
+  .metrics {gap:.4em 1em}
+  .journal input,.journal select,.journal textarea {font-size:16px}
+  .plan-block>summary span {display:block;font-size:.87rem}
+  .plan-block>summary {list-style:none}
+  .plan-block>summary::-webkit-details-marker {display:none}
+  .plan-block>summary::after {content:" ›";color:var(--blue)}
+  .plan-block[open]>summary::after {content:" ⌄"}
+}
+@media (max-width:360px) {
+  .input-row {grid-template-columns:1fr;gap:0}
+}
+@media print {
+  :root {font:10.5pt/1.38 Arial,sans-serif}
+  header,.tabs,.storage-actions,.actions,.status,footer,.topic>summary::after {display:none}
+  .reader,main {width:100%;margin:0;padding:0;font-size:inherit}
+  .topic {border:0}
+  .topic>summary {min-height:0;padding-block:.6em;break-after:avoid}
+  .grid,.work-grid,.prep-grid {display:block}
+  .plan-block,figure,table {break-inside:avoid}
+  .table-wrap table,.teacher-content .visual svg {min-width:0}
+  h1 {font-size:16pt}
+  h2 {font-size:13pt}
+  * {color:black!important}
+}
 
-.teacher-content .visual{overflow-x:auto;margin:24px 0}.teacher-content .visual svg{display:block;min-width:800px;width:100%;height:auto}.teacher-content section{margin-top:30px}
-
-.teacher-content>h2{margin-top:32px}.teacher-content .table-wrap{margin:18px 0}
-
-/* Extends the shared course palette for review lessons and timed practice. */
-.review-visual{max-width:520px;margin:24px auto}.review-visual svg,.visual svg{width:100%;height:auto}.lesson-content section{margin:32px 0}.lesson-content pre,pre{background:#edf2f5;border-left:3px solid #829bb0;padding:18px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.lesson-content details{background:white;padding:17px;border:1px solid var(--line)}.question{margin:20px 0}.question fieldset{border:0;margin:0;padding:0;min-width:0}.question legend{font-weight:800;font-size:14px;color:var(--blue)}.option{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #d2dce3;font-weight:400;margin:9px 0;background:#fcfdfb;cursor:pointer}.option input{width:18px;height:18px;flex:none;margin:5px 0 0}.option:has(input:checked){background:#eaf2f4;border-color:#477b8c}.option:has(input:disabled){cursor:default}.feedback{padding:17px 20px;margin-top:20px;border-left:4px solid #976226;background:#fbf3e6}.feedback.correct{border-color:#2c7869;background:#eef6f0}.feedback p{font-size:15px}.quiz-controls{background:white;border:1px solid var(--line);padding:22px;margin:20px 0}.quiz-controls strong{font-variant-numeric:tabular-nums;font-size:32px;margin-right:16px}.quiz-controls button{margin:5px 9px 5px 0}button:disabled{opacity:.5;cursor:default}.topic-row{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;margin:12px 0}progress{width:100%;height:17px;accent-color:#28766f}.topic-bars{max-width:700px}.result-panel{scroll-margin-top:20px}.source-type{font-size:12px;font-weight:700;letter-spacing:.07em;color:#5e736f}.plan-table{overflow-x:auto}.plan-table table{min-width:560px}.lesson-content .visual{max-width:540px;margin:25px auto}.lesson-content img{max-width:100%}.teacher-content pre{font-size:13px}.print-row{display:flex;flex-wrap:wrap;gap:12px 20px;margin:20px 0}.pill{display:inline-block;padding:3px 10px;background:#e5ede9;color:#27594f;font-size:12px;font-weight:700}.question pre{font-size:14px}@media(max-width:650px){.quiz-controls{padding:18px}.question{padding:19px}.option{padding:11px}.question pre{font-size:13px}.topic-row{grid-template-columns:100px 1fr;gap:10px}.lesson-content .visual{overflow-x:auto}.lesson-content h2{font-size:23px}}@media print{.quiz-controls,.quiz-actions,#quiz-status{display:none}.question{break-inside:avoid}.lesson-content details{display:block}.lesson-content pre{white-space:pre-wrap}.option{padding:4px;border:0}a{overflow-wrap:anywhere}}
-.teacher-content.lesson-content .visual svg{min-width:0}.lesson-content svg{max-width:100%;height:auto}
-</style></head><body><header><a href="index.html">AP CSP / COURSEBOOK</a><a href="Chapter_8.html">Chapter 8 · Review</a></header><main><section class="hero"><div class="eyebrow">CHAPTER 08 · R02 · 90 MIN</div><h1>Repair Code &amp; Algorithm Reasoning</h1><p class="zh">代码、算法与边界补弱</p><p>A 20-minute targeted set followed by original list, return-position, parameter, boundary and search comparisons.</p></section><section class="section"><h2>Learning goals / 本课目标</h2><ul><li>Trace edits using the current 1-based list indices.</li><li>Explain how RETURN placement and meaningful parameters affect execution.</li><li>Use boundary cases to test a correction.</li><li>Compare search costs under stated assumptions.</li></ul><details><summary>90-minute lesson plan / 课堂安排</summary><div class="plan-table"><table><thead><tr><th>Time</th><th>Focus</th><th>Task</th></tr></thead><tbody><tr><td>0–10 min</td><td>Choose a tracing target</td><td>Use the diagnostic record to identify one code or algorithm reasoning weakness.</td></tr><tr><td>10–30 min</td><td>Independent algorithms set</td><td>Complete Q11–Q20 in 20 minutes before opening feedback.</td></tr><tr><td>30–44 min</td><td>Repair list reasoning</td><td>Trace INSERT and REMOVE on the current list and justify both outputs.</td></tr><tr><td>44–60 min</td><td>Repair return reasoning</td><td>Trace the original buggy procedure, relocate RETURN and verify the changed behavior.</td></tr><tr><td>60–74 min</td><td>Test boundaries and compare search</td><td>Check parameter boundaries, zero iterations and sorted-search inspection counts.</td></tr><tr><td>74–85 min</td><td>Transfer the repair</td><td>Apply the explanation to an algorithms-set error or a new counterexample.</td></tr><tr><td>85–90 min</td><td>Exit explanation</td><td>Explain the distinct effects of parameter values and return position.</td></tr></tbody></table></div></details></section><div class="lesson-content"><section class="section" id="R02-focus"><h2>1. Start at the first state change</h2><p>The aim is to explain execution, not memorize a pattern. Track indices, argument values, branch decisions and the exact point at which a procedure returns. All code below is original review practice, separate from official Create work.</p><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>先用R01记录选一个代码弱点。正式Create若尚未三项Final，不在本课让教师改学生正在提交的程序；这些原创小例独立于正式作品。</aside></section><section class="section" id="R02-attempt"><h2>2. Complete Q11–Q20 in 20 minutes</h2><p><a href="Chapter_8_Quiz.html#algorithms" target="_blank" rel="noopener">Open the original algorithms set</a></p><p>Work independently. Draw a tiny list or trace table when needed. If you are unsure, record the first uncertain step rather than repeatedly changing the answer.</p><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>10–30分钟完整独立作答，剩余时间用于实际修复。不要在限时中逐题宣布对错；评分反馈留到限时结束后。</aside></section><section class="section" id="R02-list"><h2>3. List indices belong to the current list</h2><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 239" role="img" aria-label="A three-element list uses indices one, two and three. Insertion before index two changes later positions." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><text x="225" y="28" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">Initial list: [2, 5, 8]</text><rect x="55" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="107.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 1</text><text x="107.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">2</text><rect x="170" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="222.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 2</text><text x="222.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">5</text><rect x="285" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="337.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 3</text><text x="337.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">8</text><text x="225" y="184" text-anchor="middle" font-size="22" fill="#28766f" font-weight="400">INSERT before index 2</text><text x="225" y="218" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Later indices may change.</text></svg></figure><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">items ← [2, 5, 8]
+/* Review lessons and original practice */
+.lesson-content .section {margin-block:2em}
+.lesson-content figure {max-width:530px;margin-inline:auto}
+.lesson-content .plan>summary {font-size:.94em}
+.lesson-content .table-wrap,.plan-table {overflow-x:auto}
+.lesson-content table {min-width:530px}
+.plan-table th:first-child {min-width:6.5rem}
+.lesson-content .actions {justify-content:space-between;font-size:.93em}
+pre,.code {font:.94em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre {background:#f6f8fb;color:var(--heading);white-space:pre-wrap;overflow-wrap:anywhere;padding:.85em 1em}
+.quiz {max-width:860px}
+.quiz h1 {font-size:clamp(1.55rem,3vw,2rem);margin:1.8rem 0 .45rem}
+#set-info {margin:.45em 0}
+.quiz-controls {display:flex;align-items:center;flex-wrap:wrap;gap:0 1.4rem}
+.quiz-controls strong {font-size:1.32rem;font-variant-numeric:tabular-nums;color:var(--teal)}
+.rules {margin:0 0 0 auto;font-size:.91em}
+.rules summary {color:var(--muted);padding:.55em 0}
+.rules[open] {width:100%}
+.rules p {margin-top:0}
+#time-note {margin:0;font-size:.87em}
+#quiz-status:empty,#time-note:empty {display:none}
+.question {border-top:1px solid var(--line);margin-top:1.25em;padding-top:1.35em}
+.question fieldset {border:0;margin:0;padding:0;min-width:0}
+.question legend {font-size:.92em;color:var(--blue);font-weight:550;padding:0}
+.question fieldset p {font-size:1.08em;margin:.5em 0}
+.option {display:flex;align-items:flex-start;gap:.8em;min-height:42px;padding:.44em 0;margin:0;
+  font-size:1em;color:var(--ink);font-weight:400;cursor:pointer}
+.option input {width:1.08em;height:1.08em;margin:.26em 0 0;flex:none;accent-color:var(--blue)}
+.option:has(input:checked) {color:var(--blue);font-weight:550}
+.option:has(input:disabled) {cursor:default}
+.feedback {padding-left:1em;margin-top:1em;font-size:.96em;border-left:2px solid var(--warm)}
+.feedback.correct {border-color:var(--teal)}
+.feedback strong {color:var(--warm)}
+.feedback.correct strong {color:var(--teal)}
+#restart-panel {margin:1em 0}
+#restart-panel button {margin-right:1.1em}
+#confirm-restart {color:var(--warm)}
+.topic-row {display:grid;grid-template-columns:minmax(100px,130px) 1fr;gap:1em;align-items:center;margin:.6em 0}
+progress {width:100%;height:15px;accent-color:var(--teal)}
+.topic-bars {max-width:640px;margin-block:1.2em}
+.result-panel {margin-top:1.6rem;scroll-margin-top:1.35em}
+@media (max-width:640px) {
+  .quiz-controls {gap:.15rem 1rem}
+  .quiz-controls strong {font-size:1.14rem}
+  .quiz-actions {gap:.25rem 1em}
+  .question {margin-top:1em;padding-top:1em}
+  pre {font-size:.88em}
+}
+@media print {
+  .quiz-controls,#time-note,#restart-panel {display:none}
+  .question {break-inside:avoid}
+  .option {min-height:0;padding:.24em 0}
+  .lesson-content table {min-width:0}
+}
+</style></head>
+<body><header><nav aria-label="Course">
+<a href="index.html">AP CSP</a><span aria-hidden="true">/</span>
+<a href="Chapter_8.html">Chapter 8</a>
+</nav><span>R02</span></header><main class="reader"><article class="lesson-content" lang="en">
+<h1>Repair Code &amp; Algorithm Reasoning</h1>
+<details class="plan"><summary>Lesson plan · 90 min</summary>
+<p lang="zh-CN">代码、算法与边界补弱</p>
+<p>A 20-minute targeted set followed by original list, return-position, parameter, boundary and search comparisons.</p>
+<ul><li>Trace edits using the current 1-based list indices.</li><li>Explain how RETURN placement and meaningful parameters affect execution.</li><li>Use boundary cases to test a correction.</li><li>Compare search costs under stated assumptions.</li></ul>
+<div class="plan-table"><table><thead><tr><th>Time</th><th>Focus</th><th>Task</th></tr></thead>
+<tbody><tr><td>0–10 min</td><td>Choose a tracing target</td><td>Use the diagnostic record to identify one code or algorithm reasoning weakness.</td></tr><tr><td>10–30 min</td><td>Independent algorithms set</td><td>Complete Q11–Q20 in 20 minutes before opening feedback.</td></tr><tr><td>30–44 min</td><td>Repair list reasoning</td><td>Trace INSERT and REMOVE on the current list and justify both outputs.</td></tr><tr><td>44–60 min</td><td>Repair return reasoning</td><td>Trace the original buggy procedure, relocate RETURN and verify the changed behavior.</td></tr><tr><td>60–74 min</td><td>Test boundaries and compare search</td><td>Check parameter boundaries, zero iterations and sorted-search inspection counts.</td></tr><tr><td>74–85 min</td><td>Transfer the repair</td><td>Apply the explanation to an algorithms-set error or a new counterexample.</td></tr><tr><td>85–90 min</td><td>Exit explanation</td><td>Explain the distinct effects of parameter values and return position.</td></tr></tbody></table></div>
+</details>
+<section class="section" id="R02-focus"><h2>1. Start at the first state change</h2><p>The aim is to explain execution, not memorize a pattern. Track indices, argument values, branch decisions and the exact point at which a procedure returns. All code below is original review practice, separate from official Create work.</p><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>先用R01记录选一个代码弱点。正式Create若尚未三项Final，不在本课让教师改学生正在提交的程序；这些原创小例独立于正式作品。</p></details></section><section class="section" id="R02-attempt"><h2>2. Complete Q11–Q20 in 20 minutes</h2><p><a href="Chapter_8_Quiz.html#algorithms" target="_blank" rel="noopener">Open the original algorithms set</a></p><p>Work independently. Draw a tiny list or trace table when needed. If you are unsure, record the first uncertain step rather than repeatedly changing the answer.</p><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>10–30分钟完整独立作答，剩余时间用于实际修复。不要在限时中逐题宣布对错；评分反馈留到限时结束后。</p></details></section><section class="section" id="R02-list"><h2>3. List indices belong to the current list</h2><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 239" role="img" aria-label="A three-element list uses indices one, two and three. Insertion before index two changes later positions." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><text x="225" y="28" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">Initial list: [2, 5, 8]</text><rect x="55" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="107.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 1</text><text x="107.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">2</text><rect x="170" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="222.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 2</text><text x="222.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">5</text><rect x="285" y="55" width="105" height="90" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="337.5" y="88" text-anchor="middle" font-size="20" fill="#225a83" font-weight="400">index 3</text><text x="337.5" y="125" text-anchor="middle" font-size="27" fill="#193148" font-weight="700">8</text><text x="225" y="184" text-anchor="middle" font-size="22" fill="#28766f" font-weight="400">INSERT before index 2</text><text x="225" y="218" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Later indices may change.</text></svg></figure><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">items ← [2, 5, 8]
 INSERT(items, 2, 7)
 REMOVE(items, 4)
 DISPLAY(items[3])
-DISPLAY(LENGTH(items))</pre><p>Predict the list after each edit and both outputs. AP list indices start at 1; INSERT places the new element before the current element at the specified position.</p><details><summary>Show answer and reasoning / 展开答案与解释</summary><div class="answer"><p>After INSERT: [2, 7, 5, 8]. After REMOVE at the current index 4: [2, 7, 5]. The outputs are 5 and 3. REMOVE acts on the edited list, not the original positions.</p></div></details><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>图只给初始位置，不提前填修改后答案。学生应在每次编辑后重画索引；误把8的旧索引3保留下来，属于当前状态追踪错误。</aside></section><section class="section" id="R02-return"><h2>4. A return ends the procedure</h2><p>This program is intended to sum all values below limit. For values [4, 10, 7] and limit 8, predict what the buggy procedure actually returns, then locate the smallest repair.</p><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">PROCEDURE sumBelow(values, limit)
+DISPLAY(LENGTH(items))</pre><p>Predict the list after each edit and both outputs. AP list indices start at 1; INSERT places the new element before the current element at the specified position.</p><details><summary>Show answer</summary><div class="answer"><p>After INSERT: [2, 7, 5, 8]. After REMOVE at the current index 4: [2, 7, 5]. The outputs are 5 and 3. REMOVE acts on the edited list, not the original positions.</p></div></details><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>图只给初始位置，不提前填修改后答案。学生应在每次编辑后重画索引；误把8的旧索引3保留下来，属于当前状态追踪错误。</p></details></section><section class="section" id="R02-return"><h2>4. A return ends the procedure</h2><p>This program is intended to sum all values below limit. For values [4, 10, 7] and limit 8, predict what the buggy procedure actually returns, then locate the smallest repair.</p><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">PROCEDURE sumBelow(values, limit)
 {
   total ← 0
   FOR EACH item IN values
@@ -22,7 +239,7 @@ DISPLAY(LENGTH(items))</pre><p>Predict the list after each edit and both outputs
     }
     RETURN(total)
   }
-}</pre><details><summary>Show answer and reasoning / 展开答案与解释</summary><div class="answer"><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 295" role="img" aria-label="Returning inside a traversal exits the procedure early; returning after the traversal allows all elements to be processed." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><rect x="30" y="15" width="390" height="105" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="225" y="50" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">RETURN inside the loop</text><text x="225" y="84" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Leaves the entire procedure</text><text x="225" y="108" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">on the first iteration</text><rect x="30" y="165" width="390" height="110" rx="10" fill="#fcfcfa" stroke="#28766f" stroke-width="2"/><text x="225" y="201" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">RETURN after the loop</text><text x="225" y="237" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Finishes all iterations first</text></svg><figcaption>Both locations are syntactically possible. Their behavior is different.</figcaption></figure><p>It returns 4 after processing the first item. RETURN is inside the FOR EACH body, so later items are never processed. Move RETURN after the loop:</p><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">PROCEDURE sumBelow(values, limit)
+}</pre><details><summary>Show answer</summary><div class="answer"><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 295" role="img" aria-label="Returning inside a traversal exits the procedure early; returning after the traversal allows all elements to be processed." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><rect x="30" y="15" width="390" height="105" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="225" y="50" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">RETURN inside the loop</text><text x="225" y="84" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Leaves the entire procedure</text><text x="225" y="108" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">on the first iteration</text><rect x="30" y="165" width="390" height="110" rx="10" fill="#fcfcfa" stroke="#28766f" stroke-width="2"/><text x="225" y="201" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">RETURN after the loop</text><text x="225" y="237" text-anchor="middle" font-size="21" fill="#193148" font-weight="400">Finishes all iterations first</text></svg><figcaption>Both locations are syntactically possible. Their behavior is different.</figcaption></figure><p>It returns 4 after processing the first item. RETURN is inside the FOR EACH body, so later items are never processed. Move RETURN after the loop:</p><pre class="code" style="overflow:auto;white-space:pre;font-size:16px;line-height:1.5;padding:18px;background:#eef2f3">PROCEDURE sumBelow(values, limit)
 {
   total ← 0
   FOR EACH item IN values
@@ -33,4 +250,30 @@ DISPLAY(LENGTH(items))</pre><p>Predict the list after each edit and both outputs
     }
   }
   RETURN(total)
-}</pre><p>The repaired call returns 11 because 4 and 7 are below 8. The change in location, not a change in the comparison, repairs this bug.</p></div></details><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>只改一处定位并复测。RETURN不是只跳出IF或本次循环，而是结束当前过程。此例考察位置和执行含义，不让学生背“所有RETURN都只能在最后”；提前返回在别的需求下可能正确。</aside></section><section class="section" id="R02-boundary"><h2>5. Make the parameter and boundary visible</h2><p>Use the repaired sumBelow. Predict the following before checking. Changing limit must affect which items contribute; equality matters because the comparison is strict.</p><div class="table-wrap"><table><thead><tr><th>Call</th><th>Your prediction</th><th>What it tests</th></tr></thead><tbody><tr><td>sumBelow([4, 10, 7], 4)</td><td>Write first</td><td>Equality excluded</td></tr><tr><td>sumBelow([4, 10, 7], 5)</td><td>Write first</td><td>One value included</td></tr><tr><td>sumBelow([4, 10, 7], 8)</td><td>Write first</td><td>Two values included</td></tr><tr><td>sumBelow([], 8)</td><td>Write first</td><td>Zero iterations</td></tr></tbody></table></div><details><summary>Show answer and reasoning / 展开答案与解释</summary><div class="answer"><p>The results are 0, 4, 11 and 0. The empty list leaves total at its initialized value, and RETURN after the loop still runs. The parameter changes membership in the sum; merely naming a parameter would not establish this effect.</p></div></details><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>边界不是随机挑几个数字：4刚好等于列表元素，5跨过它，空列表检查零次循环。若改成≤，第一项结果会从0变4，要求学生用这个反例说明运算符的作用。</aside></section><section class="section" id="R02-search"><h2>6. Same result can have a different cost</h2><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 205" role="img" aria-label="Sorted values four, nine, sixteen, twenty-three, thirty-one, forty-two and sixty. The middle value is twenty-three." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><text x="225" y="29" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">Sorted search example</text><rect x="11" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="39" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">4</text><rect x="73" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="101" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">9</text><rect x="135" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="163" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">16</text><rect x="197" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#28766f" stroke-width="2"/><text x="225" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">23</text><rect x="259" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="287" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">31</text><rect x="321" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="349" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">42</text><rect x="383" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="411" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">60</text><text x="225" y="153" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">Inspect one element = one comparison</text><text x="225" y="185" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">Use the lower middle when needed.</text></svg></figure><p>Compare a left-to-right linear search with binary search on the displayed sorted list. The linear search stops only when it finds the target or reaches the end. Count each inspected element once. How many inspections find 4? How many find 60? What happens when searching for 30?</p><details><summary>Show answer and reasoning / 展开答案与解释</summary><div class="answer"><div class="table-wrap"><table><thead><tr><th>Target</th><th>Linear search</th><th>Binary search</th></tr></thead><tbody><tr><td>4</td><td>1 inspection</td><td>23 → 9 → 4: 3 inspections</td></tr><tr><td>60</td><td>7 inspections</td><td>23 → 42 → 60: 3 inspections</td></tr><tr><td>30</td><td>7 inspections, not found</td><td>23 → 42 → 31: 3 inspections, then interval empty</td></tr></tbody></table></div><p>For 4, linear search happens to be cheaper. This does not overturn binary search’s better worst-case growth on sorted data. Binary search needs the ordering assumption; neither method can report a missing value as found.</p></div></details><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>明确比较单位是一项元素检查，不是源码比较运算符计数。二分未命中时空区间结束；不能把31当作最近值返回。讲效率要区分具体输入与最坏情况，不背“二分每次都更快”。</aside></section><section class="section" id="R02-transfer"><h2>7. Explain one repair without copying the example</h2><p>Choose one algorithms-set error. State its first incorrect index, branch, return or comparison. Give a boundary test or counterexample that would expose the mistake, then explain why your correction changes the result.</p><p>Exit check: changing RETURN’s position and changing a parameter can both change output. Explain their different mechanisms.</p><aside class="teacher-note" lang="zh-CN"><strong>教师支持：</strong>74–85分钟让学生实际重做专项错题或自造反例；85–90分钟检验是否能把“参数决定哪些值参与”和“RETURN决定何时结束”分开解释。</aside></section></div><section class="section panel"><h2>After class / 巩固</h2><ul><li>Trace the repaired sumBelow with [3, 8, 12] and limit 8; record each running total and the return value.</li><li>Change the test from &lt; to ≤ and identify a test that distinguishes the two versions.</li><li>For the displayed sorted search list, compare inspection sequences for target 16 and justify the stopping point.</li></ul><p><a href="output/pdf/AP_CSP_Chapter_8_Review_Record.pdf">打印复盘记录单</a></p></section><details><summary>教师课后复盘与分层支持</summary><ul><li>参考课后题：sumBelow([3,8,12],8)=3；改≤则11；目标16线性3项，二分23→9→16也是3项。</li><li>空列表测试仅用于修正后的过程；错误版本可能没有返回，不能凭空赋0。</li><li>教师只讨论这些原创练习和符合反馈阶段的个人材料，不改尚在正式阶段的学生作品。</li></ul></details><div class="actions"><a class="button secondary" href="Chapter_8_R01.html">← Previous lesson</a><a class="button" href="Chapter_8_R03.html">Next lesson →</a></div><footer><a href="Chapter_8.html">综合复习目录</a> · <a href="Official_Exam_Resources.html">官方题源</a> · 2026–27 course · Checked 2026-09-13</footer></main></body></html>
+}</pre><p>The repaired call returns 11 because 4 and 7 are below 8. The change in location, not a change in the comparison, repairs this bug.</p></div></details><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>只改一处定位并复测。RETURN不是只跳出IF或本次循环，而是结束当前过程。此例考察位置和执行含义，不让学生背“所有RETURN都只能在最后”；提前返回在别的需求下可能正确。</p></details></section><section class="section" id="R02-boundary"><h2>5. Make the parameter and boundary visible</h2><p>Use the repaired sumBelow. Predict the following before checking. Changing limit must affect which items contribute; equality matters because the comparison is strict.</p><div class="table-wrap"><table><thead><tr><th>Call</th><th>Your prediction</th><th>What it tests</th></tr></thead><tbody><tr><td>sumBelow([4, 10, 7], 4)</td><td>Write first</td><td>Equality excluded</td></tr><tr><td>sumBelow([4, 10, 7], 5)</td><td>Write first</td><td>One value included</td></tr><tr><td>sumBelow([4, 10, 7], 8)</td><td>Write first</td><td>Two values included</td></tr><tr><td>sumBelow([], 8)</td><td>Write first</td><td>Zero iterations</td></tr></tbody></table></div><details><summary>Show answer</summary><div class="answer"><p>The results are 0, 4, 11 and 0. The empty list leaves total at its initialized value, and RETURN after the loop still runs. The parameter changes membership in the sum; merely naming a parameter would not establish this effect.</p></div></details><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>边界不是随机挑几个数字：4刚好等于列表元素，5跨过它，空列表检查零次循环。若改成≤，第一项结果会从0变4，要求学生用这个反例说明运算符的作用。</p></details></section><section class="section" id="R02-search"><h2>6. Same result can have a different cost</h2><figure class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 205" role="img" aria-label="Sorted values four, nine, sixteen, twenty-three, thirty-one, forty-two and sixty. The middle value is twenty-three." width="450" style="display:block;width:100%;max-width:520px;height:auto;margin:auto;font-family:Arial,sans-serif"><text x="225" y="29" text-anchor="middle" font-size="23" fill="#193148" font-weight="700">Sorted search example</text><rect x="11" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="39" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">4</text><rect x="73" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="101" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">9</text><rect x="135" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="163" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">16</text><rect x="197" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#28766f" stroke-width="2"/><text x="225" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">23</text><rect x="259" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="287" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">31</text><rect x="321" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="349" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">42</text><rect x="383" y="51" width="56" height="68" rx="10" fill="#fcfcfa" stroke="#225a83" stroke-width="2"/><text x="411" y="95" text-anchor="middle" font-size="24" fill="#193148" font-weight="700">60</text><text x="225" y="153" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">Inspect one element = one comparison</text><text x="225" y="185" text-anchor="middle" font-size="20" fill="#193148" font-weight="400">Use the lower middle when needed.</text></svg></figure><p>Compare a left-to-right linear search with binary search on the displayed sorted list. The linear search stops only when it finds the target or reaches the end. Count each inspected element once. How many inspections find 4? How many find 60? What happens when searching for 30?</p><details><summary>Show answer</summary><div class="answer"><div class="table-wrap"><table><thead><tr><th>Target</th><th>Linear search</th><th>Binary search</th></tr></thead><tbody><tr><td>4</td><td>1 inspection</td><td>23 → 9 → 4: 3 inspections</td></tr><tr><td>60</td><td>7 inspections</td><td>23 → 42 → 60: 3 inspections</td></tr><tr><td>30</td><td>7 inspections, not found</td><td>23 → 42 → 31: 3 inspections, then interval empty</td></tr></tbody></table></div><p>For 4, linear search happens to be cheaper. This does not overturn binary search’s better worst-case growth on sorted data. Binary search needs the ordering assumption; neither method can report a missing value as found.</p></div></details><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>明确比较单位是一项元素检查，不是源码比较运算符计数。二分未命中时空区间结束；不能把31当作最近值返回。讲效率要区分具体输入与最坏情况，不背“二分每次都更快”。</p></details></section><section class="section" id="R02-transfer"><h2>7. Explain one repair without copying the example</h2><p>Choose one algorithms-set error. State its first incorrect index, branch, return or comparison. Give a boundary test or counterexample that would expose the mistake, then explain why your correction changes the result.</p><p>Exit check: changing RETURN’s position and changing a parameter can both change output. Explain their different mechanisms.</p><details class="teacher-note" lang="zh-CN"><summary>教师提示</summary><p>74–85分钟让学生实际重做专项错题或自造反例；85–90分钟检验是否能把“参数决定哪些值参与”和“RETURN决定何时结束”分开解释。</p></details></section>
+<section class="section"><h2>After class</h2><ul><li>Trace the repaired sumBelow with [3, 8, 12] and limit 8; record each running total and the return value.</li><li>Change the test from &lt; to ≤ and identify a test that distinguishes the two versions.</li><li>For the displayed sorted search list, compare inspection sequences for target 16 and justify the stopping point.</li></ul>
+<a href="output/pdf/AP_CSP_Chapter_8_Review_Record.pdf">Review sheet PDF</a></section>
+<details class="teacher-note" lang="zh-CN"><summary>课后复盘与分层支持</summary><ul><li>参考课后题：sumBelow([3,8,12],8)=3；改≤则11；目标16线性3项，二分23→9→16也是3项。</li><li>空列表测试仅用于修正后的过程；错误版本可能没有返回，不能凭空赋0。</li><li>教师只讨论这些原创练习和符合反馈阶段的个人材料，不改尚在正式阶段的学生作品。</li></ul></details>
+<nav class="actions" aria-label="Review"><a href="Chapter_8_R01.html">← Previous lesson</a><a href="Official_Exam_Resources.html">Official resources</a><a href="Chapter_8_R03.html">Next lesson →</a></nav>
+</article></main>
+<script>
+// Open the relevant topic for a bookmarked heading or resource.
+function revealTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  let panel = target.closest('details');
+  while (panel) {
+    panel.open = true;
+    panel = panel.parentElement.closest('details');
+  }
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange',revealTarget);
+revealTarget();
+let closedTopics = [];
+window.addEventListener('beforeprint',()=>{
+  closedTopics = Array.from(document.querySelectorAll('details.topic:not([open])'));
+  closedTopics.forEach(item=>item.open=true);
+});
+window.addEventListener('afterprint',()=>closedTopics.forEach(item=>item.open=false));
+</script></body></html>
