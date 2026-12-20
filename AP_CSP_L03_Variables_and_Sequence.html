@@ -167,6 +167,7 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
 .sheet :is(p,ul,ol,pre,table) {margin-top:.72em}
 .sheet .tagline {color:var(--teal);font-weight:550;margin-bottom:.5em}
 .homework-heading,.qhead {justify-content:space-between;gap:.35em;flex-wrap:wrap}
+.qhead strong {font-size:.85em;color:var(--warm)}
 .homework-heading h1 span {display:none}
 .sheet-tools {font-size:15px;gap:1.4em}
 #all-answers {color:var(--subtle)}
@@ -186,6 +187,59 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
 .hw-answer p {margin-top:.3em}
 .question summary {font-size:.94em}
 .working {display:none}
+/* On screen, put neighbouring questions side by side in reading order. */
+@media screen {
+  #homework-view .print-only {display:none}
+  body:has(#homework-view:not([hidden])) {--width:min(1240px,91vw)}
+  #homework-view {width:var(--width);margin:1.35rem auto 3rem;line-height:1.45}
+  .homework-heading {justify-content:flex-start;gap:0 1.2rem}
+  .homework-heading h1 {font-size:clamp(26px,2.4vw,34px)}
+  .homework-heading .marks {font-size:15px;margin:0;white-space:nowrap}
+  .sheet-tools {margin-left:auto}
+  .sheet .instructions {font-size:15px;line-height:1.45;margin:.38rem 0 .9rem;text-wrap:pretty}
+  #questions {display:grid;grid-template-columns:minmax(0,1fr);column-gap:clamp(32px,4vw,68px);margin:0}
+  .question {position:relative;min-width:0;container-type:inline-size;padding:1rem 0 1.12rem}
+  .qhead {justify-content:flex-start;gap:.7rem;padding-right:5.5rem;min-height:26px}
+  .qhead b {font-weight:650;letter-spacing:-.02em}
+  .qhead span {font-size:14px;color:var(--subtle)}
+  .question>p {margin:.4rem 0 0}
+  .question code {font-size:.94em;line-height:1.35;color:var(--heading);font-variant-ligatures:none;white-space:break-spaces}
+  .hw-answer code {font-weight:500}
+  .hw-options {display:grid;gap:.29rem 1.05rem;margin-top:.55rem}
+  .hw-options>div {display:grid;grid-template-columns:1.24em minmax(0,1fr);gap:.38em;margin:0}
+  .hw-options b {font-weight:550}
+  .hw-options:is(.tiny,.short) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  @container (min-width:340px) {
+    .hw-options.tiny {grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @container (min-width:490px) {
+    .hw-options.short {grid-template-columns:repeat(4,minmax(0,1fr))}
+    .hw-options.medium {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .question details {margin:0}
+  .question summary {position:absolute;right:0;top:calc(1rem - 7px);display:flex;align-items:center;
+    gap:.62em;min-height:40px;padding-inline:.35em .12em;list-style:none;font-size:15px}
+  .question summary::-webkit-details-marker {display:none}
+  .question summary::after {content:"";width:.4em;height:.4em;border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-.22em}
+  .question details[open] summary::after {transform:rotate(225deg);margin-top:.22em}
+  .hw-answer {background:#f1f8f6;margin-top:.75rem;padding:.78rem 1rem;font-size:16px;color:var(--type)}
+  .hw-answer ul {margin-top:.58em;color:var(--subtle);font-size:.94em}
+  .question .snakify {margin-top:.55rem;font-size:14px}
+}
+@media screen and (min-width:1024px) {
+  #questions {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:720px) {
+  #homework-view {margin-top:.85rem}
+  .homework-heading {gap:0 .7rem;align-items:center}
+  .homework-heading h1 {font-size:24px}
+  .homework-heading .marks {font-size:14px}
+  .marks .screen-only {display:none}
+  .sheet .instructions {margin-top:0;font-size:14px}
+  .question {padding:.76rem 0 .96rem}
+  .question summary {top:calc(.76rem - 7px)}
+}
 @media (max-width:940px) {
   .appbar {flex-wrap:wrap;gap:0 1.2em;padding-top:.6em}
   #lesson-picker {flex:1}
@@ -238,8 +292,6 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   .pager {gap:.35em}
   .pager button {width:32px}
   .sheet-tools {gap:1em;font-size:14px;margin-left:auto}
-  .homework-heading {align-items:flex-start}
-  .homework-heading h1 {font-size:28px}
   .sheet {margin-top:1.75em}
   #deck:is(:fullscreen,[data-window-mode]) {padding-inline:5vw}
 }
@@ -247,13 +299,15 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   @page {margin:12mm}
   :root {font:10.5pt/1.28 Arial,sans-serif}
   * {background:white!important;color:black!important;box-shadow:none!important}
-  .appbar,.toolbar,.notes,.sheet-tools,.snakify,.question summary,
+  .appbar,.toolbar,.notes,.sheet-tools,.snakify,.question summary,.screen-only,
   body:not(.print-answers) .question details {display:none!important}
   .sheet,#slides-view {width:100%;margin:0}
   .sheet h1 {font-size:16pt}
   .homework-heading h1 span {display:inline}
   .sheet :is(p,ul,ol,pre,table),.hw-options>div {margin-top:.25em}
   .question {padding:.55em 0;break-inside:avoid}
+  .question code {font:inherit}
+  .qhead span {margin-left:auto}
   .working {display:block;margin-top:.6em}
   .response-line {height:6.6mm;border-bottom:.5pt solid #bbb}
   .print-answers .working {display:none}
@@ -315,6 +369,7 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
 <section id="homework-view" hidden class="sheet">
   <div class="homework-heading">
     <h1>Homework 03<span> · Variables &amp; Sequence</span></h1>
+    <p class="marks"><span class="screen-only">12 questions · </span>30 marks · 40 min</p>
     <div class="sheet-tools">
       <button id="all-answers">Show answers</button>
       <details class="menu" id="print-menu">
@@ -328,8 +383,7 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
       </details>
     </div>
   </div>
-  <p class="marks">30 marks · 40 min</p>
-  <p class="instructions">Complete all 12 original questions (30 marks, about 40 minutes). Predict each result on paper before using the programming lab. Q5 requires exactly two choices. Show the value after each relevant assignment and justify written answers.</p>
+  <p class="instructions"><span class="print-only">Complete all 12 original questions (30 marks, about 40 minutes). </span>Predict each result on paper before using the programming lab. <span class="print-only">Q5 requires exactly two choices. </span>Show the value after each relevant assignment and justify written answers.</p>
   <div id="questions"></div>
 </section>
 <section id="guide-view" hidden class="sheet"><div class="tagline">Teacher Guide</div><h1>Lesson 03 · Algorithms, Variables &amp; Sequence</h1>
@@ -502,8 +556,42 @@ function formatValue(a) {
   if(typeof a === 'object' && a !== null) return Object.entries(a).map(([k,v])=>`${k}: ${v}`).join('\n');
   return a;
 }
+// Keep the text and indentation of multi-line pseudocode in the prompt.
+function homeworkText(text) {
+  if (typeof text!=='string') return esc(text);
+  const lines=text.split('\n');
+  const statement=/^\s*(?:[{}]$|[a-zA-Z_]\w*(?:\[\d+\])?\s*←\s|(?:IF|DISPLAY|APPEND|INSERT|REMOVE)\s*\(|REPEAT (?:UNTIL|\d+ TIMES)|ELSE$|FOR EACH |PROCEDURE |RETURN\()/;
+  return lines.map(line=>lines.length>1 && statement.test(line)
+    ? '<code>'+esc(line)+'</code>' : esc(line)).join('\n');
+}
+function homeworkOptions(options) {
+  if (!options) return '';
+  const length=Math.max(...options.map(o=>o.text.length));
+  const size=length<=5 ? 'tiny' : length<=11 ? 'short' : length<=27 ? 'medium' : 'long';
+  return '<div class="hw-options '+size+'">'+options.map(o=>
+    '<div><b>'+esc(o.label)+'.</b><span>'+esc(o.text)+'</span></div>').join('')+'</div>';
+}
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>{
+    const text=homeworkText(q.prompt);
+    const prompt=q.type==='multi' ? text.replace(/ Select exactly TWO(?: answers)?\./,'<span class="print-only">$&</span>') : text;
+    const rubric=q.rubric ? '<ul>'+q.rubric.map(x=>
+      '<li>'+esc(typeof x==='string' ? x : x.marks+' mark: '+x.criterion)+'</li>').join('')+'</ul>' : '';
+    const space=q.type==='written'
+      ? '<div class="response-line"></div>'.repeat(q.lines || 6)
+      : '<span class="sub">Answer: __________</span>';
+    return `<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}">
+      <div class="qhead"><b>${q.id}</b>${q.type==='multi' ? '<strong>Select TWO</strong>' : ''}<span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div>
+      <p>${prompt}</p>
+      ${homeworkOptions(q.options)}
+      <div class="working">${space}</div>
+      <details>
+        <summary aria-label="Answer for ${q.id}">Answer</summary>
+        <div class="hw-answer"><b>${homeworkText(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${rubric}</div>
+      </details>
+      ${practiceLinks('questions',q.id)}
+    </article>`;
+  }).join('');
 }
 function toggleNotes() {
   if(presenting()) return;

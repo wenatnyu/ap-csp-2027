@@ -36,6 +36,19 @@ def cover(slide, question, svg):
     slide['html']=(f'<h1>{heading}</h1><p class="prompt">{html.escape(question)}</p>'
                    f'<figure class="visual" tabindex="0">{svg}</figure>')
 
+def homework_instructions(text):
+    """Print the full directions. On screen the heading and Q5 already state these rules."""
+    repeated = re.compile(
+        r'(?:Chapter \d+ Check: )?(?:(?:Answer|Complete) all )?12 (?:original )?questions'
+        r'(?: \(30 marks, about 40 minutes\)| in about 40 minutes|, 30 (?:teacher|classroom) marks(?:, about \d+ minutes)?)?\. '
+        r'|(?:For )?Q5(?: requires|: select| select) exactly (?:TWO|two)(?: choices| selections| answers)?\. '
+    )
+    if text.startswith('Q1–Q6: select the best answer, except Q5, where two answers are required.'):
+        return ('<span class="print-only">'+html.escape(text)+'</span>'
+                '<span class="screen-only">Choose one answer unless marked otherwise. Show your reasoning for Q7–Q12. '
+                'Assume nonnegative integers and no padding unless stated.</span>')
+    return repeated.sub(r'<span class="print-only">\g<0></span>',html.escape(text))
+
 def build_lesson(meta, slides_path, exercise_path, guide_path, *, picker, preview, question, practice, coverage):
     slides=json.loads(slides_path.read_text())
     exercises=json.loads(exercise_path.read_text())
@@ -65,7 +78,7 @@ def build_lesson(meta, slides_path, exercise_path, guide_path, *, picker, previe
                   '__SOURCES__':'Course and Exam Description · '+' · '.join(sources),
                   '__CHAPTER__':str(chapter), '__NUMBER__':meta['number'], '__LESSON_ID__':meta['id'], '__TITLE__':html.escape(meta['title']),
                   '__SHORT_TITLE__':html.escape(meta['shortTitle']), '__DURATION__':str(exercises['durationMinutes']),
-                  '__INSTRUCTIONS__':html.escape(meta['homeworkInstructions'])}
+                  '__INSTRUCTIONS__':homework_instructions(meta['homeworkInstructions'])}
     page=(ROOT/'scripts/lesson.template.html').read_text()
     for key,value in replacements.items(): page=page.replace(key,value)
     (ROOT/meta['filename']).write_text(page)

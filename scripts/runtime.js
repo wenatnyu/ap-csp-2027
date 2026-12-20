@@ -117,8 +117,42 @@ function formatValue(a) {
   if(typeof a === 'object' && a !== null) return Object.entries(a).map(([k,v])=>`${k}: ${v}`).join('\n');
   return a;
 }
+// Keep the text and indentation of multi-line pseudocode in the prompt.
+function homeworkText(text) {
+  if (typeof text!=='string') return esc(text);
+  const lines=text.split('\n');
+  const statement=/^\s*(?:[{}]$|[a-zA-Z_]\w*(?:\[\d+\])?\s*←\s|(?:IF|DISPLAY|APPEND|INSERT|REMOVE)\s*\(|REPEAT (?:UNTIL|\d+ TIMES)|ELSE$|FOR EACH |PROCEDURE |RETURN\()/;
+  return lines.map(line=>lines.length>1 && statement.test(line)
+    ? '<code>'+esc(line)+'</code>' : esc(line)).join('\n');
+}
+function homeworkOptions(options) {
+  if (!options) return '';
+  const length=Math.max(...options.map(o=>o.text.length));
+  const size=length<=5 ? 'tiny' : length<=11 ? 'short' : length<=27 ? 'medium' : 'long';
+  return '<div class="hw-options '+size+'">'+options.map(o=>
+    '<div><b>'+esc(o.label)+'.</b><span>'+esc(o.text)+'</span></div>').join('')+'</div>';
+}
 function renderHomework() {
-  $('#questions').innerHTML=exercises.questions.map(q=>`<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}"><div class="qhead"><b>${q.id}${q.type==='multi' ? ' · Select TWO' : ''}</b><span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div><p>${esc(q.prompt)}</p>${q.options ? `<div class="hw-options">${q.options.map(o=>`<div><b>${esc(o.label)}.</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : ''}<div class="working">${q.type==='written' ? Array.from({length:q.lines || 6},()=>'<div class="response-line"></div>').join('') : '<span class="sub">Answer: __________</span>'}</div><details><summary>Answer</summary><div class="hw-answer"><b>${esc(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${q.rubric ? `<ul>${q.rubric.map(x=>`<li>${esc(typeof x==='string' ? x : `${x.marks} mark: ${x.criterion}`)}</li>`).join('')}</ul>` : ''}</div></details>${practiceLinks("questions",q.id)}</article>`).join('');
+  $('#questions').innerHTML=exercises.questions.map(q=>{
+    const text=homeworkText(q.prompt);
+    const prompt=q.type==='multi' ? text.replace(/ Select exactly TWO(?: answers)?\./,'<span class="print-only">$&</span>') : text;
+    const rubric=q.rubric ? '<ul>'+q.rubric.map(x=>
+      '<li>'+esc(typeof x==='string' ? x : x.marks+' mark: '+x.criterion)+'</li>').join('')+'</ul>' : '';
+    const space=q.type==='written'
+      ? '<div class="response-line"></div>'.repeat(q.lines || 6)
+      : '<span class="sub">Answer: __________</span>';
+    return `<article class="question" id="homework-${q.id}" tabindex="-1" data-id="${q.id}">
+      <div class="qhead"><b>${q.id}</b>${q.type==='multi' ? '<strong>Select TWO</strong>' : ''}<span>${q.marks} ${q.marks===1?'mark':'marks'}</span></div>
+      <p>${prompt}</p>
+      ${homeworkOptions(q.options)}
+      <div class="working">${space}</div>
+      <details>
+        <summary aria-label="Answer for ${q.id}">Answer</summary>
+        <div class="hw-answer"><b>${homeworkText(formatValue(q.answer))}</b><p>${esc(formatValue(q.explanation))}</p>${rubric}</div>
+      </details>
+      ${practiceLinks('questions',q.id)}
+    </article>`;
+  }).join('');
 }
 function toggleNotes() {
   if(presenting()) return;
