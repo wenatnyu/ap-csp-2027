@@ -6,6 +6,12 @@ Create课前讲解和工具练习另排，不计入正式九小时。第八章�
 
 **[在线课程目录](https://wenatnyu.github.io/ap-csp-2027/)** · [总体课程规划](COURSE_PLAN.md) · [下载八章离线包](https://github.com/wenatnyu/ap-csp-2027/archive/refs/heads/main.zip)
 
+## 全课程审校与补充调查（2026-09-13）
+
+[审校报告与35项考纲对应](https://wenatnyu.github.io/ap-csp-2027/Course_Audit.html)列出具体页、题目、活动及教学边界。修订包括题干与解析、开放题评分、列表复制/统计算法、布尔等价改写、数据工具操作及实验器数值保护；本轮受影响的9课作业与答案PDF同步重建。
+
+新增[三次计算创新调查](Innovation_Investigations.html)：L08后OpenStreetMap、L26后eBird、L30后Google Translate，各40分钟，附10个官方来源和[3页独立记录单](output/pdf/AP_CSP_Innovation_Investigations.pdf)。额外120分钟课外另排，不包含原作业35–45分钟或41次／61.5课堂小时，也不抵扣Create九小时；学生仍需实际完成。它们是教学调查，不是新增AP提交组件。
+
 ## 官方真题与样题
 
 **[打开官方资源页](https://wenatnyu.github.io/ap-csp-2027/Official_Exam_Resources.html)**：2026年1套、2025和2024年各2套公开FRQ原卷及对应评分标准；2024/2025年另有官方学生样例与评语入口。文件直达College Board官方来源。

@@ -1,0 +1,126 @@
+{
+  "checked": "2026-09-13",
+  "baseline": "a9ff05d4b79f1c1483aeb547c11fb802bcec46cd",
+  "findings": [
+    {
+      "location": "L01 S21",
+      "lesson": "L01",
+      "slide": 21,
+      "kind": "读题说明",
+      "before": "双选要求只写在教师备注。",
+      "after": "学生题面明确标出 Select exactly TWO。"
+    },
+    {
+      "location": "L02 S4/S5/S8/S14；L03 S13；L04 S4/S19",
+      "lesson": "L02",
+      "slide": 14,
+      "kind": "教学衔接",
+      "before": "学生需要更清晰的例子来理解非实体计算创新、代码片段、事件驱动和开发过程中的文档记录。",
+      "after": "新增相关定义、图示和课堂练习。学生对比事件触发与顺序执行，解释注释的作用，并借助共享文档和测试讨论修改方案。"
+    },
+    {
+      "location": "L05 Q5",
+      "lesson": "L05",
+      "kind": "题干条件",
+      "before": "仅说可用模式从8到16，不能唯一推出存储位数变化。",
+      "after": "明确从3位改为4位。原正确组合A、C保持不变。"
+    },
+    {
+      "location": "L08 S6/S14；Q9",
+      "lesson": "L08",
+      "slide": 14,
+      "kind": "数据分析",
+      "before": "分类/聚类及工具操作证据偏弱。重复记录的删除条件不够明确。",
+      "after": "用对照例子区分分类和聚类，练习表格搜索、趋势分析和逐行换算。Q9 明确只删除后出现的完全相同记录，最后保留13条。"
+    },
+    {
+      "location": "L11 Q3",
+      "lesson": "L11",
+      "kind": "解析错误",
+      "before": "将干扰项11解释为4再加3两次，实际应为10。",
+      "after": "修正干扰项解释。本题正确答案7不变。"
+    },
+    {
+      "location": "L12 Q1",
+      "lesson": "L12",
+      "kind": "题干条件",
+      "before": "题干未明确有ELSE，正确选项却描述ELSE执行。",
+      "after": "题干明确给出IF/ELSE结构。"
+    },
+    {
+      "location": "L14 Q9",
+      "lesson": "L14",
+      "kind": "开放题评分",
+      "before": "题目允许提出正确修复，评分点却只接受增量1。",
+      "after": "接受能够有限次到达停止条件的合理修复，并按对应追踪评分。增量2也是有效方案。"
+    },
+    {
+      "location": "L17 S4/S13；Q11",
+      "lesson": "L17",
+      "slide": 13,
+      "kind": "考点补齐",
+      "before": "混合元素类型和列表赋值复制被指南排除。",
+      "after": "按AAP-1.D.5/D.7加入混合列表与独立副本追踪。修改作业验证类型、复制和后续操作。"
+    },
+    {
+      "location": "L18 S8/S12/S13；Q9/Q12",
+      "lesson": "L18",
+      "slide": 12,
+      "kind": "考点补齐",
+      "before": "求和、筛选已有活动，列表平均值与极值算法未明确教学。",
+      "after": "示范求非空列表的平均值，先用首项初始化最大值，再改写成求最小值。全负数的反例说明用0初始化会出错。"
+    },
+    {
+      "location": "L19 S10；Q9",
+      "lesson": "L19",
+      "slide": 10,
+      "kind": "考点补齐",
+      "before": "已有布尔运算和返回值例，缺少条件与布尔表达式双向等价改写。",
+      "after": "加入纯条件IF返回true/false与直接RETURN(condition)互换。作业提供完整代码作答空间。"
+    },
+    {
+      "location": "L20 Teacher Guide",
+      "lesson": "L20",
+      "kind": "活动描述",
+      "before": "把搜索模拟器实验称为真实编程，并保留不存在的INPUT说明。",
+      "after": "按实际工具改成算法实验、条件修改与追踪。25分钟实践时间保留。"
+    },
+    {
+      "location": "L23 S5/S7/S10",
+      "lesson": "L23",
+      "slide": 7,
+      "kind": "概念表述",
+      "before": "网络是计算系统的关系与可扩展性不够显性。Web内容漏列程序。",
+      "after": "在学生正文明确系统关系、scalability及互联网设计，并说明Web可链接页面、程序和文件。"
+    },
+    {
+      "location": "L26 Q7",
+      "lesson": "L26",
+      "kind": "模型前提",
+      "before": "独立题干没有完整声明后续调度计算所依赖的假设。",
+      "after": "写明先做setup、任务独立且不可拆分、没有额外开销。数值答案不变。"
+    },
+    {
+      "location": "L30 S9/S13/S15",
+      "lesson": "L30",
+      "slide": 9,
+      "kind": "情境一致",
+      "before": "署名任务缺实际作者名。接入人数措辞可能被误读成实际参与人数。",
+      "after": "补上既有虚构作者Map Art Team，明确社会/政治影响，统一使用enabled-access counts。"
+    },
+    {
+      "location": "Chapter 1 Programming Lab",
+      "href": "Chapter_1_Programming_Lab.html",
+      "kind": "实验工具",
+      "before": "超大整数可能静默丢失精度。极长数值常量可显示Infinity而不报错。",
+      "after": "对常量、输入和计算结果执行有限值/安全范围检查。明确这是浏览器教学模拟器的范围限制。"
+    },
+    {
+      "location": "I01–I03课外调查",
+      "href": "Innovation_Investigations.html",
+      "kind": "课程活动证据",
+      "before": "原有章末活动缺少三份独立的调查任务和来源记录。",
+      "after": "补上OpenStreetMap、eBird、Google Translate三次独立调查，涵盖数据、隐私/安全/存储和利弊。附10个官方来源及3页记录单。各40分钟在课外另排，学生仍需实际完成。"
+    }
+  ]
+}

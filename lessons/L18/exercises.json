@@ -234,10 +234,10 @@
       "id": "Q9",
       "type": "written",
       "marks": 4,
-      "topic": "Correct loop structure",
-      "prompt": "Write code that sets total to 0, visits each minutes value in sessions, adds it to total, and displays the final total after traversal. Assume sessions is a numeric list.",
-      "answer": "total ← 0\nFOR EACH minutes IN sessions\n{\n  total ← total + minutes\n}\nDISPLAY(total)",
-      "explanation": "total ← 0\nFOR EACH minutes IN sessions\n{\n  total ← total + minutes\n}\nDISPLAY(total)",
+      "topic": "Sum and mean of a nonempty numeric list",
+      "prompt": "Assume sessions is a nonempty numeric list. Write code to initialize total to 0, add every minutes value using FOR EACH, then calculate mean as total / LENGTH(sessions). Display the mean once after traversal.",
+      "answer": "total ← 0\nFOR EACH minutes IN sessions\n{\n  total ← total + minutes\n}\nmean ← total / LENGTH(sessions)\nDISPLAY(mean)",
+      "explanation": "The traversal adds every element, including duplicate occurrences. Dividing by the current element count gives the mean. The nonempty precondition ensures a nonzero denominator.",
       "rubric": [
         {
           "marks": 1,
@@ -245,18 +245,18 @@
         },
         {
           "marks": 1,
-          "criterion": "Uses FOR EACH to visit sessions values."
+          "criterion": "Uses FOR EACH over sessions and adds each current minutes value to the running total."
         },
         {
           "marks": 1,
-          "criterion": "Adds current minutes to the running total inside the loop."
+          "criterion": "After traversal calculates total / LENGTH(sessions), using the number of elements as denominator."
         },
         {
           "marks": 1,
-          "criterion": "Displays total after the loop."
+          "criterion": "Displays the resulting mean once after traversal."
         }
       ],
-      "lines": 8,
+      "lines": 10,
       "minLines": 8
     },
     {
@@ -321,29 +321,29 @@
       "id": "Q12",
       "type": "written",
       "marks": 4,
-      "topic": "Debug a repeated reset",
-      "prompt": "For each value in [4, 7, 2], a program first sets total=0 and then adds the value to total. (a) Give its final total. (b) State the fix. (c) Give the corrected total. (d) Explain why changing the source during a separate filtering traversal is avoided here.",
-      "answer": "(a) 2. (b) Initialize total once before traversal. (c) 13. (d) Keeping the source unchanged prevents shifts from altering which elements are visited and preserves data for checking.",
-      "explanation": "(a) 2. (b) Initialize total once before traversal. (c) 13. (d) Keeping the source unchanged prevents shifts from altering which elements are visited and preserves data for checking.",
+      "topic": "Maximum, minimum and correct initialization",
+      "prompt": "values is [-5, -2, -9]. A maximum algorithm starts largest ← 0, visits each item, and replaces largest with item only when item > largest.\n(a) Give its faulty final largest. (b) Correct the initialization using the list.\n(c) Give the corrected maximum.\n(d) To find the minimum instead, rename largest to smallest throughout. Give the new comparison and the correct minimum.",
+      "answer": "(a) 0. (b) largest ← values[1]. (c) -2. (d) Use item < smallest; the minimum is -9.",
+      "explanation": "Zero is not an element and is larger than every supplied value, so the faulty algorithm never updates it. Starting with the first element works for a nonempty numeric list. Reverse the comparison to keep the smallest value.",
       "rubric": [
         {
           "marks": 1,
-          "criterion": "Buggy final total 2."
+          "criterion": "Gives faulty final largest = 0."
         },
         {
           "marks": 1,
-          "criterion": "Moves initialization before the loop."
+          "criterion": "Uses largest ← values[1] before traversal, with the stated nonempty list."
         },
         {
           "marks": 1,
-          "criterion": "Correct full sum 13."
+          "criterion": "Gives corrected maximum -2."
         },
         {
           "marks": 1,
-          "criterion": "Explains stable visits or preserving the original data as a concrete reason."
+          "criterion": "Gives item < smallest and the corresponding minimum -9."
         }
       ],
-      "lines": 7,
+      "lines": 8,
       "minLines": 7
     }
   ]

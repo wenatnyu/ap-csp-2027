@@ -234,30 +234,30 @@
       "id": "Q9",
       "type": "written",
       "marks": 4,
-      "topic": "Generalize a Boolean test",
-      "prompt": "Write reachedGoal(minutes, goal) to return whether minutes ≥ goal. Then assign reachedGoal(20, 30) to met. Use both parameters; do not hard-code a fixed target.",
-      "answer": "PROCEDURE reachedGoal(minutes, goal)\n{\n  RETURN(minutes ≥ goal)\n}\nmet ← reachedGoal(20, 30)",
-      "explanation": "PROCEDURE reachedGoal(minutes, goal)\n{\n  RETURN(minutes ≥ goal)\n}\nmet ← reachedGoal(20, 30)",
+      "topic": "Two-way conditional and Boolean equivalence",
+      "prompt": "Write reachedGoal(minutes, goal) to return whether minutes ≥ goal. Use both parameters, without a fixed target.\n(a) Use a Boolean expression directly in RETURN.\n(b) Rewrite its body as an equivalent IF / ELSE, with one RETURN on each branch.",
+      "answer": "(a)\nPROCEDURE reachedGoal(minutes, goal)\n{\n  RETURN(minutes ≥ goal)\n}\n(b)\nIF(minutes ≥ goal)\n{\n  RETURN(true)\n}\nELSE\n{\n  RETURN(false)\n}",
+      "explanation": "For the pure comparison, both versions return true exactly when minutes is at least goal. The IF / ELSE version adds no output or other side effect. Both parameter names must be used; equivalent reversed comparisons are accepted.",
       "rubric": [
         {
           "marks": 1,
-          "criterion": "Defines both parameters in the named procedure."
+          "criterion": "Defines reachedGoal with the two named parameters."
         },
         {
           "marks": 1,
-          "criterion": "Compares minutes ≥ goal inclusively using the parameters."
+          "criterion": "Directly returns the inclusive comparison using both parameters, or an equivalent Boolean expression."
         },
         {
           "marks": 1,
-          "criterion": "Returns the Boolean result."
+          "criterion": "The expanded body uses a matching IF condition and returns true for qualifying inputs."
         },
         {
           "marks": 1,
-          "criterion": "Correct two-argument call assigned to met."
+          "criterion": "Its ELSE returns false for other inputs, with correct block structure and no added output or other side effects."
         }
       ],
-      "lines": 7,
-      "minLines": 7
+      "lines": 14,
+      "minLines": 14
     },
     {
       "id": "Q10",

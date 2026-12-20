@@ -165,7 +165,7 @@
     "tag": "ORIGINAL AP-STYLE PRACTICE",
     "time": "79–82 min",
     "code": "DAT-1.A.6 · DAT-1.C · Teaching deduction",
-    "html": "<p>A field uses six bits for nonnegative binary integers.</p><ol class=\"options\" type=\"A\"><li>There are 64 distinct six-bit patterns.</li><li>The largest represented integer is 64.</li><li>Increasing the field to seven bits gives 128 patterns.</li><li>Adding leading zeros changes an integer's value.</li></ol><details><summary>Show answer</summary><div class=\"answer\"><strong>A and C.</strong> Six bits give 64 patterns but a maximum of 63. Seven bits give 128 patterns. Leading zeros preserve the value.</div></details><p class=\"small\">Original practice item; not an official AP question.</p>",
+    "html": "<p>A field uses six bits for nonnegative binary integers. Which TWO statements are correct? Select exactly TWO.</p><ol class=\"options\" type=\"A\"><li>There are 64 distinct six-bit patterns.</li><li>The largest represented integer is 64.</li><li>Increasing the field to seven bits gives 128 patterns.</li><li>Adding leading zeros changes an integer's value.</li></ol><details><summary>Show answer</summary><div class=\"answer\"><strong>A and C.</strong> Six bits give 64 patterns but a maximum of 63. Seven bits give 128 patterns. Leading zeros preserve the value.</div></details><p class=\"small\">Original practice item; not an official AP question.</p>",
     "note": "提醒必须且只能选两项，先逐项判断再提交，不要找到一个正确选项就停。让学生用一句话反驳 B 与 D。A 正确是 2⁶ = 64；B 把最大整数与数量混淆；C 正确是 2⁷ = 128；D 错误，前导零不会改变各个 1 的位置权重。此题为原创 AP 风格练习，与上一页官方样题明确区分。"
   },
   {

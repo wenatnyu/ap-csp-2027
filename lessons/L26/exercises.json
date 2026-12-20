@@ -177,7 +177,7 @@
       "type": "written",
       "marks": 4,
       "topic": "Sequential baseline and dependency",
-      "prompt": "The fixed model has setup 2 and jobs A=6, B=4, C=3, D=3. (a) Sum the job work. (b) Give one-processor runtime. (c) Explain why setup cannot overlap jobs. (d) State a condition needed to overlap the jobs.",
+      "prompt": "After a 2-unit setup, independent, indivisible jobs A=6, B=4, C=3 and D=3 run with no extra overhead. (a) Sum the job work. (b) Give one-processor runtime. (c) Explain why setup cannot overlap jobs. (d) State a condition needed to overlap the jobs.",
       "answer": "Job sum 16; runtime 18; jobs depend on setup; the jobs must be independent with processors available.",
       "explanation": "Job sum 16; runtime 18; jobs depend on setup; the jobs must be independent with processors available.",
       "rubric": [

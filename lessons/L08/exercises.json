@@ -233,7 +233,7 @@
       "type": "written",
       "marks": 4,
       "topic": "Cleaning with an audit trail",
-      "prompt": "The raw survey has 16 rows: one repeated response ID, one missing time, one negative time, and an unusual 120-minute time. A label is also “ bus ”.\n(a) State how to standardize the label.\n(b) Under the supplied rules, how many records remain?\n(c) Explain why 120 remains.\n(d) Name one item the analysis log should preserve.",
+      "prompt": "The raw survey has 16 rows: one later identical copy of a response, one missing time, one negative time, and an unusual 120-minute time. A label is “ bus ”.\n(a) State how to standardize the label.\n(b) Exclude the identical copy and the missing/negative times. How many records remain?\n(c) Explain why 120 remains.\n(d) Name one item the analysis log should preserve.",
       "answer": "(a) Standardize “ bus ” to “Bus”. (b) Thirteen records: remove one duplicate and exclude the missing and negative times. (c) Unusual does not mean erroneous; no error is confirmed. (d) Record an exclusion with its ID and reason, or another reproducible rule or transformation.",
       "explanation": "Label normalization preserves intended meaning. Exclusions require stated rules and a log; the raw data should remain available. The 120-minute response is retained in the baseline and may be omitted only in a clearly labeled alternative sensitivity view here.",
       "rubric": [

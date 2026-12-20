@@ -1,6 +1,22 @@
 /* A deliberately small AP-style pseudocode teaching interpreter; never evals code. */
 (function(root){
 'use strict';
+const MAX_MAGNITUDE=Number.MAX_SAFE_INTEGER;
+function numericRangeError(context){
+  return new Error(context+': this simulator supports only finite numbers with magnitude at most '+MAX_MAGNITUDE+'. This is a simulator limit, not the AP definition of integers.');
+}
+function checkedNumber(value,context){
+  if(!Number.isFinite(value)||Math.abs(value)>MAX_MAGNITUDE)throw numericRangeError(context);
+  return value;
+}
+function readNumber(text,context){
+  // Check the original decimal text before Number can round an out-of-range value down to the boundary.
+  const [whole,fraction='']=text.trim().replace(/^[+-]/,'').split('.');
+  const digits=whole.replace(/^0+/,'')||'0';
+  const limit=String(MAX_MAGNITUDE);
+  if(digits.length>limit.length||(digits.length===limit.length&&(digits>limit||(digits===limit&&/[1-9]/.test(fraction)))))throw numericRangeError(context);
+  return checkedNumber(Number(text),context);
+}
 function tokens(source){
   const result=[]; let i=0;
   while(i<source.length){
@@ -20,7 +36,7 @@ function expression(source,vars,getInput){
     if(t==='+'||t==='-'){const v=atom();if(typeof v!=='number')throw new Error('Runtime error: a sign needs a number.');return t==='-'?-v:v;}
     if(t==='('){const v=sum();if(ts[p++]!==')')throw new Error('Syntax error: missing closing parenthesis.');return v;}
     if(/^"/.test(t))return JSON.parse(t);
-    if(/^(?:\d|\.)/.test(t))return Number(t);
+    if(/^(?:\d|\.)/.test(t))return readNumber(t,'Runtime error');
     if(t.toUpperCase()==='INPUT'){
       if(ts[p++]!=='('||ts[p++]!==')')throw new Error('Syntax error: write INPUT().');
       return getInput();
@@ -35,8 +51,7 @@ function expression(source,vars,getInput){
     if(typeof a!=='number'||typeof b!=='number')throw new Error('Runtime error: arithmetic requires numeric values in this lab.');
     if(op==='/'&&b===0)throw new Error('Runtime error: division by zero.');
     const v=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
-    if(!Number.isFinite(v))throw new Error('Runtime error: numeric result is outside this lab\'s range.');
-    return v;
+    return checkedNumber(v,'Runtime error');
   }
   function product(){let v=atom();while(ts[p]==='*'||ts[p]==='/'){const op=ts[p++];v=calc(v,op,atom());}return v;}
   function sum(){let v=product();while(ts[p]==='+'||ts[p]==='-'){const op=ts[p++];v=calc(v,op,product());}return v;}
@@ -49,7 +64,7 @@ class LabProgram{
     if(this.lines.length>100)throw new Error('This teaching lab supports at most 100 statements.');
     this.inputs=inputText.trim()?inputText.split(',').map(x=>{
       if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(x.trim()))throw new Error('Input error: enter numeric values separated by commas.');
-      const v=Number(x);if(!Number.isFinite(v))throw new Error('Input error: use a finite number.');return v;
+      return readNumber(x,'Input error');
     }):[];
     this.vars=Object.create(null);this.outputs=[];this.trace=[];this.position=0;this.inputPosition=0;this.error=null;
   }

@@ -235,8 +235,8 @@
       "marks": 4,
       "topic": "Debug and test",
       "prompt": "Start x = 2. Stop at x ≥ 5. The body displays x but never changes it.\n(a) Explain the failure. (b) Give a repair after DISPLAY.\n(c) Give the repaired output. (d) Give an initially true test and its body count.",
-      "answer": "(a) x stays 2, so the condition stays false. (b) x ← x + 1. (c) 2, 3, 4. (d) Start x = 5: 0 body executions.",
-      "explanation": "(a) x stays 2, so the condition stays false. (b) x ← x + 1. (c) 2, 3, 4. (d) Start x = 5: 0 body executions.",
+      "answer": "One repair: (a) x stays 2, so the condition stays false. (b) x ← x + 1 after DISPLAY. (c) 2, 3, 4. (d) Start x = 5: 0 body executions. Other updates that reach x ≥ 5 are accepted with their matching output trace.",
+      "explanation": "The update must eventually make the stopping condition true. For example, adding 2 after DISPLAY is also valid: it displays 2, 4 and stops at 6. Score the chosen repair and its output consistently.",
       "rubric": [
         {
           "marks": 1,
@@ -244,11 +244,11 @@
         },
         {
           "marks": 1,
-          "criterion": "Adds x ← x + 1 after DISPLAY in the body."
+          "criterion": "Adds an update after DISPLAY that makes the original x ≥ 5 stopping condition true after finitely many iterations, such as x ← x + 1 or x ← x + 2."
         },
         {
           "marks": 1,
-          "criterion": "Gives repaired outputs 2, 3, 4."
+          "criterion": "Gives the correct output sequence for the stated valid repair, such as 2,3,4 for +1 or 2,4 for +2."
         },
         {
           "marks": 1,

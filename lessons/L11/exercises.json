@@ -85,7 +85,7 @@
         }
       ],
       "answer": "D",
-      "explanation": "D is correct: 4 >= 4 is true, so x becomes 7 and is displayed. A skips a true branch. B reports only the increment. C applies the increment incorrectly twice or uses a value not assigned by this code.",
+      "explanation": "D is correct: 4 >= 4 is true, so x becomes 7 and is displayed. A skips a true branch. B reports only the increment. C invents a value that no statement in this code produces.",
       "lines": 0
     },
     {

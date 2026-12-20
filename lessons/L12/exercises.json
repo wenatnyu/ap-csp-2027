@@ -9,7 +9,7 @@
       "type": "mcq",
       "marks": 1,
       "topic": "Retrieve an exclusive branch",
-      "prompt": "For IF(age < 12) with age equal to 12, which statement is correct?",
+      "prompt": "An IF / ELSE tests age < 12. When age equals 12, which statement is correct?",
       "options": [
         {
           "label": "A",

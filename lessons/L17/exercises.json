@@ -292,29 +292,29 @@
       "id": "Q11",
       "type": "written",
       "marks": 4,
-      "topic": "Empty list and error",
-      "prompt": "Trace separately: a ← []; APPEND(a, 30). Give (a) final a, (b) LENGTH(a) , (c) a[1], and (d) what happens if a[0] is then accessed.",
-      "answer": "(a) [30]. (b) 1. (c) 30. (d) An invalid-index error terminates execution.",
-      "explanation": "(a) [30]. (b) 1. (c) 30. (d) An invalid-index error terminates execution.",
+      "topic": "Mixed list types and list-copy assignment",
+      "prompt": "Trace independently:\nprofile ← [\"North\", 30, true]\nbackup ← profile\nprofile[2] ← 45\n(a) Name the three original element types in order.\n(b) Give final profile. (c) Give final backup.\n(d) Explain why the update does not change backup.",
+      "answer": "(a) String, number, Boolean. (b) [\"North\", 45, true]. (c) [\"North\", 30, true]. (d) AP list assignment copies the list value; the indexed update targets profile only.",
+      "explanation": "A list can contain different types. Copying a list gives backup its own list value, so a later update to profile does not change backup.",
       "rubric": [
         {
           "marks": 1,
-          "criterion": "List[30]."
+          "criterion": "Identifies string, number and Boolean in the original element order."
         },
         {
           "marks": 1,
-          "criterion": "Length 1."
+          "criterion": "Gives profile as [\"North\",45,true]."
         },
         {
           "marks": 1,
-          "criterion": "First value 30."
+          "criterion": "Gives backup as [\"North\",30,true]."
         },
         {
           "marks": 1,
-          "criterion": "Index 0 causes an error and program termination."
+          "criterion": "Explains list-copy assignment and that only profile is updated."
         }
       ],
-      "lines": 7,
+      "lines": 8,
       "minLines": 7
     },
     {

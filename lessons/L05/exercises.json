@@ -129,7 +129,7 @@
         },
         {
           "label": "B",
-          "text": "Double the number of possible value codes from 8 to 16."
+          "text": "Change from 3 bits per sample (8 codes) to 4 bits (16 codes)."
         },
         {
           "label": "C",
@@ -141,7 +141,7 @@
         }
       ],
       "answer": "A and C",
-      "explanation": "A and C each double sample count × bits per sample. B changes the minimum code length from 3 to 4 bits, giving a factor of 4/3 if minimum lengths are used, not two; code count and bit count differ. D halves the number of samples, so it halves payload. Award one mark only for A and C, with no other selections.",
+      "explanation": "A and C each double sample count × bits per sample. B changes the code length from 3 to 4 bits, so it multiplies the payload by 4/3, not two. The number of value codes and the number of bits differ. D halves the number of samples, so it halves payload. Award one mark only for A and C, with no other selections.",
       "lines": 0
     },
     {
