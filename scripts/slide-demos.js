@@ -157,9 +157,6 @@ function mountSlideDemo(lessonId, slideNumber, slideElement) {
     controls.setAttribute('aria-label', 'Network link A–C');
     const lines = [...svg.querySelectorAll('line')];
     const cross = paint(svg.querySelector('path'), {stroke:warm, 'stroke-width':5});
-    const caption = slideElement.querySelector('.visual-note');
-    const original = caption.textContent;
-    caption.setAttribute('aria-live', 'polite');
     let failed = true;
     const toggle = button('Restore A–C', () => { failed = !failed; draw(); });
     const report = status();
@@ -174,8 +171,8 @@ function mountSlideDemo(lessonId, slideNumber, slideElement) {
       cross.style.display = failed ? '' : 'none';
       toggle.textContent = failed ? 'Restore A–C' : 'Disconnect A–C';
       report.textContent = failed ? 'S → A → D → T' : 'S → A → C → T';
-      caption.textContent = failed ? original : 'All links are available. S–A–C–T is one working route.';
-      svg.setAttribute('aria-label', 'Six-node network. ' + caption.textContent);
+      const state = failed ? 'A–C is down.' : 'All links are available.';
+      svg.setAttribute('aria-label', state + ' Working route ' + report.textContent);
     }
     draw();
   }

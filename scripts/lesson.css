@@ -72,6 +72,15 @@ button.icon svg {stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:
 .slide .big {font-size:1.65em}
 .slide .callout {border-inline-start:3px solid #86c6b9;padding-left:.8em}
 .slide .callout strong {color:var(--teal)}
+.slide .keyline {font-size:1.07em;font-weight:550;line-height:1.35;color:var(--teal);text-wrap:pretty}
+.step-flow,.pair-list {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:2em;
+  padding-block:.5em;text-align:center;color:var(--accent);font-weight:550}
+.pair-list {align-items:start;gap:.55em;background:#f6f8fc;padding:.8em .4em}
+:is(.step-flow,.pair-list)>span {position:relative;text-wrap:balance}
+.step-flow>span:last-child {color:var(--teal)}
+:is(.step-flow,.pair-list)>span>small {display:block;margin-top:.2em;color:var(--type);font-weight:400;font-size:.95em}
+.step-flow>span:not(:last-child)::after {content:"→";position:absolute;top:50%;left:calc(100% + 1em);
+  transform:translate(-50%,-50%);color:var(--subtle);font-weight:400}
 .slide .columns,.slide .visual-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8em!important}
 .slide :is(.columns,.visual-row)>* {min-width:0}
 .options {font-size:.96em}
@@ -89,10 +98,30 @@ table {width:100%;border-collapse:collapse;line-height:1.35}
 .slide table {font-size:.9em!important}
 th,td {text-align:left;vertical-align:top;padding:.38em .5em!important;border-bottom:1px solid var(--hairline);overflow-wrap:anywhere}
 th {color:var(--heading);font-weight:600;border-bottom-color:#a9b6ce}
+.slide :is(.compare,.trace) {font-variant-numeric:tabular-nums}
+.slide :is(.compare,.trace) tbody tr>:first-child {color:var(--heading);font-weight:550;border-bottom-color:var(--hairline)}
+.slide :is(.compare,.trace) thead th {color:var(--accent);background:#f3f6fc;border-bottom-color:#c7d2ea}
+.slide .trace strong {color:var(--teal);background:#e5f5f0;padding:.06em .25em}
+.exam-weights,.bit-strip {display:grid;gap:4px;color:white;text-align:center;font-variant-numeric:tabular-nums}
+.exam-weights {grid-template-columns:7fr 3fr;font-size:1.18em;font-weight:600}
+.exam-weights span {background:var(--accent);padding:.48em 0}
+.exam-weights span+span {background:var(--teal)}
+.bit-strip {grid-template-columns:repeat(6,minmax(0,1fr))}
+.bit-strip div {display:grid;background:#f3f6fc;color:var(--subtle);padding:.5em 0}
+.bit-strip .on {color:white;background:var(--accent)}
+.bit-strip span {font-size:.86em}
+.bit-strip b {font-size:1.6em}
+.bit-strip:is(.weights,.byte) {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.weights span {color:var(--subtle);font-size:.95em}
+.weights b {color:var(--accent);font-size:1.28em}
+#bit-sum:empty {display:none}
 .bit-table :is(th,td) {text-align:center}
 .visual {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .visual svg {display:block;width:100%;height:auto;margin-inline:auto}
 .visual.compact svg {max-width:26em}
+.slide .robot-check {display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:1.6em}
+.robot-check td {color:var(--teal);text-align:right}
+.robot-check th {font-weight:500;border-color:var(--hairline)}
 .visual figcaption {font-size:.8em;line-height:1.3;margin-top:.35em}
 .visual svg :where([fill="#193148"]):not([data-demo-active]) {fill:var(--heading)}
 .visual svg :where([fill="#225a83"]):not([data-demo-active]) {fill:var(--accent)}
@@ -165,8 +194,8 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   .toolbar {min-height:56px}
   .visual svg {min-width:var(--diagram-min,0)}
   .opening .visual.compact svg {min-width:0}
-  .visual.wide::after {content:"↔  Scroll to see the full diagram";display:block;position:sticky;left:0;
-    margin-top:.45em;color:var(--subtle);font-size:13px;text-align:center}
+  .visual.wide::after {content:"↔";display:block;position:sticky;left:0;color:var(--subtle);text-align:center}
+  .visual svg:is(.sample-comparison,.capacity,.routes,.shared-risk,.search-range,.robot-grid,.shift,.running-total) {min-width:0}
 }
 @media (max-width:720px) {
   .tabs {gap:clamp(12px,5vw,24px);font-size:clamp(13px,3.8vw,15px)}
@@ -175,6 +204,24 @@ body:has(#deck[data-window-mode]) {overflow:hidden}
   .slide h1,.opening h2 {font-size:1.8em}
   .slide h2 {font-size:1.53em}
   .slide .columns,.slide .visual-row {grid-template-columns:1fr;gap:.9em!important}
+  .step-flow,.pair-list {grid-auto-flow:row;gap:1.2em;text-align:left;padding:0}
+  .pair-list {gap:.45em;padding:.7em}
+  .pair-list span {display:grid;grid-template-columns:1fr 1fr;gap:.5em;font-size:.9em}
+  .pair-list span small {margin:0}
+  .step-flow>span:not(:last-child)::after {content:"↓";left:.4em;top:calc(100% + .6em)}
+  .step-flow>span>small {margin-top:0}
+  .exam-weights small {display:block;font-size:15px}
+  .slide .robot-check {grid-template-columns:1fr;gap:.45em}
+  .robot-check .robot-grid {max-width:13em}
+  .sample-comparison text,.capacity text,.shared-risk text {font-size:37px}
+  .routes text {font-size:43px;transform:translateY(4px)}
+  .routes circle {r:40px}
+  .weights span {font-size:clamp(13px,4cqi,18px)}
+  .weights b {font-size:clamp(15px,4.7cqi,23px)}
+  .running-total text {font-size:41px}
+  .shift text {font-size:35px}
+  .search-range text {font-size:38px}
+  .search-range text:first-of-type {font-size:35px}
   .slide .lead,.slide .prompt {font-size:1.05em}
   .slide .big {font-size:1.35em}
   .slide .code,.slide pre {font-size:clamp(14px,4vw,17px)!important;padding:.75em!important}

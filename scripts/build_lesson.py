@@ -30,10 +30,11 @@ def lesson_picker(lessons, current):
 
 def cover(slide, question, svg):
     heading=re.search(r'<h1>(.*?)</h1>',slide['html']).group(1).replace('<br>',' ')
-    subtitle=re.search(r'<p class="zh">.*?</p>',slide['html']).group()
+    subtitle=re.search(r'<p class="zh">(.*?)</p>',slide['html']).group(1)
+    slide['note']=html.unescape(subtitle)+'。'+slide['note']
     slide['kind']='opening'
     slide['html']=(f'<h1>{heading}</h1><p class="prompt">{html.escape(question)}</p>'
-                   f'<figure class="visual" tabindex="0">{svg}</figure>{subtitle}')
+                   f'<figure class="visual" tabindex="0">{svg}</figure>')
 
 def build_lesson(meta, slides_path, exercise_path, guide_path, *, picker, preview, question, practice, coverage):
     slides=json.loads(slides_path.read_text())

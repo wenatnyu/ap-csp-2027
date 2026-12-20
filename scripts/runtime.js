@@ -101,16 +101,16 @@ function renderBits() {
   $('#bits').innerHTML=weights.map(w=>`<div><label>${w}</label><button data-weight="${w}" aria-label="Toggle bit with value ${w}" aria-pressed="${Boolean(bitValue&w)}">${bitValue&w ? 1 : 0}</button></div>`).join('');
   $('#bits').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     bitValue ^= Number(b.dataset.weight); renderBits();
-    $('#bit-message').textContent='Fixed-width model: eight bits, unsigned values 0–255.';
   }));
   $('#bit-value').textContent=`${bitValue.toString(2).padStart(8,'0')}₂ = ${bitValue}₁₀`;
-  $('#bit-sum').textContent=`${weights.filter(w=>bitValue&w).join(' + ') || '0'} = ${bitValue}`;
-  $('#reset-bits').onclick=()=>{bitValue=0;renderBits();$('#bit-message').textContent='Reset to zero. Predict a value, then set the bits.';};
+  const active=weights.filter(w=>bitValue&w);
+  $('#bit-sum').textContent=active.length>1 ? `${active.join(' + ')} = ${bitValue}` : '';
+  $('#bit-message').textContent='8 unsigned bits · 0–255';
+  $('#reset-bits').onclick=()=>{bitValue=0;renderBits();};
   $('#increment-bits').onclick=()=>{
-    if(bitValue===255) $('#bit-message').textContent='Overflow: 256 needs 9 bits. This model keeps 255 and reports the error.';
-    else {bitValue++;renderBits();$('#bit-message').textContent='Added one. Which bits changed?';}
+    if(bitValue===255) $('#bit-message').textContent='Overflow! 256 needs 9 bits. The display stays at 255.';
+    else {bitValue++;renderBits();}
   };
-  if(!$('#bit-message').textContent) $('#bit-message').textContent='Fixed-width model: eight bits, unsigned values 0–255.';
 }
 function formatValue(a) {
   if(Array.isArray(a)) return a.join(' and ');
